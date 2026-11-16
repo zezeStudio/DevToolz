@@ -4,11 +4,12 @@ import App from './App.tsx';
 import './index.css';
 import './lib/i18n';
 
-// Remove static content for SEO bots
+// Remove static content for SEO bots before React mounts
 const staticContent = document.getElementById('static-content');
 if (staticContent) {
   staticContent.remove();
 }
+document.documentElement.classList.remove('js-loading');
 
 const rootElement = document.getElementById('root');
 const root = createRoot(rootElement!);
