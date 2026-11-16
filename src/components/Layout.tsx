@@ -259,13 +259,23 @@ export function Layout() {
               <Link to={`${basePath}/terms`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.terms')}</Link>
               <Link to={`${basePath}/contact`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.contact')}</Link>
             </div>
-            <div className="flex space-x-4 text-xs text-slate-400 dark:text-slate-400">
-              <Link to={`/${location.pathname.replace(/^\/(en|ko|ja)\/?/, '')}`} className={cn("transition-colors", currentLang === 'en' ? "text-blue-600 dark:text-blue-400 font-bold" : "hover:text-blue-600 dark:hover:text-blue-400")}>English</Link>
-              <span>•</span>
-              <Link to={`/ko/${location.pathname.replace(/^\/(en|ko|ja)\/?/, '')}`.replace(/\/$/, '')} className={cn("transition-colors", currentLang === 'ko' ? "text-blue-600 dark:text-blue-400 font-bold" : "hover:text-blue-600 dark:hover:text-blue-400")}>한국어</Link>
-              <span>•</span>
-              <Link to={`/ja/${location.pathname.replace(/^\/(en|ko|ja)\/?/, '')}`.replace(/\/$/, '')} className={cn("transition-colors", currentLang === 'ja' ? "text-blue-600 dark:text-blue-400 font-bold" : "hover:text-blue-600 dark:hover:text-blue-400")}>日本語</Link>
-            </div>
+            {(() => {
+              const cleanSubPath = location.pathname
+                .replace(/^\/(en|ko|ja)(?=\/|$)/, '')
+                .replace(/^\/+/, '');
+              const enTo = cleanSubPath ? `/${cleanSubPath}` : '/';
+              const koTo = cleanSubPath ? `/ko/${cleanSubPath}` : '/ko';
+              const jaTo = cleanSubPath ? `/ja/${cleanSubPath}` : '/ja';
+              return (
+                <div className="flex space-x-4 text-xs text-slate-400 dark:text-slate-400">
+                  <Link to={enTo} className={cn("transition-colors", currentLang === 'en' ? "text-blue-600 dark:text-blue-400 font-bold" : "hover:text-blue-600 dark:hover:text-blue-400")}>English</Link>
+                  <span>•</span>
+                  <Link to={koTo} className={cn("transition-colors", currentLang === 'ko' ? "text-blue-600 dark:text-blue-400 font-bold" : "hover:text-blue-600 dark:hover:text-blue-400")}>한국어</Link>
+                  <span>•</span>
+                  <Link to={jaTo} className={cn("transition-colors", currentLang === 'ja' ? "text-blue-600 dark:text-blue-400 font-bold" : "hover:text-blue-600 dark:hover:text-blue-400")}>日本語</Link>
+                </div>
+              );
+            })()}
           </div>
         </div>
       </footer>

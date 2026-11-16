@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import { ThemeProvider } from './components/ThemeProvider';
@@ -68,15 +68,14 @@ function LanguageWrapper() {
   const supportedLangs = ['en', 'ko', 'ja'];
   const targetLang = supportedLangs.includes(lang) ? lang : 'en';
 
-  if (i18n.language !== targetLang) {
-    i18n.changeLanguage(targetLang);
-  }
-
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (i18n.language !== targetLang) {
+      i18n.changeLanguage(targetLang);
+    }
     if (typeof document !== 'undefined') {
       document.documentElement.lang = targetLang;
     }
-  }, [targetLang]);
+  }, [i18n, targetLang]);
   
   // Extract path without lang prefix
   const pathParts = location.pathname.split('/').filter(Boolean);

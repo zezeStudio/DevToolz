@@ -1,6 +1,38 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <style>
+      .static-seo-container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.7;
+        color: #1e293b;
+      }
+      html.dark .static-seo-container {
+        color: #e2e8f0;
+      }
+      html.js-loading #static-content {
+        display: none !important;
+      }
+    </style>
+    <script>
+      (function() {
+        try {
+          document.documentElement.classList.add('js-loading');
+          var storageKey = 'devtoolz-theme';
+          var storedTheme = localStorage.getItem(storageKey);
+          if (storedTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.add('light');
+            localStorage.setItem(storageKey, 'light');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <!-- Google tag (gtag.js) -->
     <link rel="preconnect" href="https://www.googletagmanager.com" />
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
@@ -13,7 +45,6 @@
 
       gtag('config', 'G-0VN8XRP6LC');
     </script>
-    <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)" />
@@ -51,37 +82,6 @@
             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "w8jq8k3kcn");
-    </script>
-    <style>
-      .static-seo-container {
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 2rem 1.25rem;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        line-height: 1.7;
-        color: #1e293b;
-      }
-      html.dark .static-seo-container {
-        color: #e2e8f0;
-      }
-      html.js-loading #static-content {
-        display: none;
-      }
-    </style>
-    <script>
-      (function() {
-        try {
-          document.documentElement.classList.add('js-loading');
-          var storageKey = 'devtoolz-theme';
-          var storedTheme = localStorage.getItem(storageKey);
-          if (storedTheme === 'dark') {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.add('light');
-            localStorage.setItem(storageKey, 'light');
-          }
-        } catch (e) {}
-      })();
     </script>
   
     

@@ -53,20 +53,18 @@ function isEditableElement(target: EventTarget | null): boolean {
 export function ShortcutProvider({ children }: { children: React.ReactNode }) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
-  const [isMac, setIsMac] = useState(true);
+  const [isMac] = useState(() => {
+    if (typeof navigator !== 'undefined') {
+      return /(Mac|iPhone|iPod|iPad)/i.test(
+        navigator.userAgent || navigator.platform
+      );
+    }
+    return true;
+  });
 
   const navigate = useNavigate();
   const location = useLocation();
   const { theme, setTheme } = useTheme();
-
-  useEffect(() => {
-    if (typeof window !== 'undefined' && typeof navigator !== 'undefined') {
-      const isApple = /(Mac|iPhone|iPod|iPad)/i.test(
-        navigator.userAgent || navigator.platform
-      );
-      setIsMac(isApple);
-    }
-  }, []);
 
   const modKey = isMac ? '⌘' : 'Ctrl';
 
