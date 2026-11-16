@@ -9,26 +9,53 @@ import { useToolUsage } from '../hooks/useToolUsage';
 import { useShortcuts } from '../components/ShortcutProvider';
 import { SEARCHABLE_TOOLS } from '../data/searchTools';
 
-function KakaoAd() {
+function KakaoAd({
+  unit = 'DAN-bjHuQZDtMivOytId',
+  width = 728,
+  height = 90,
+}: {
+  unit?: string;
+  width?: number;
+  height?: number;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    // Check if the script is already loaded
-    if (!document.getElementById('kakao-ad-script')) {
-      const script = document.createElement('script');
-      script.id = 'kakao-ad-script';
-      script.src = '//t1.kakaocdn.net/kas/static/ba.min.js';
-      script.async = true;
-      script.type = 'text/javascript';
-      document.head.appendChild(script);
-    }
-  }, []);
+    const container = containerRef.current;
+    if (!container) return;
+
+    const script = document.createElement('script');
+    script.src = '//t1.kakaocdn.net/kas/static/ba.min.js';
+    script.async = true;
+    script.type = 'text/javascript';
+    container.appendChild(script);
+
+    return () => {
+      if (script.parentNode === container) {
+        container.removeChild(script);
+      }
+    };
+  }, [unit]);
+
+  const minHeightClass =
+    height === 250
+      ? 'min-h-[250px]'
+      : height === 50
+        ? 'min-h-[50px]'
+        : 'min-h-[90px]';
 
   return (
-    <div className="flex justify-center w-full my-8 min-h-[90px] overflow-hidden">
-      <ins className="kakao_ad_area" 
-           style={{ display: "none" }} 
-           data-ad-unit="DAN-bjHuQZDtMivOytId" 
-           data-ad-width="728" 
-           data-ad-height="90"></ins>
+    <div
+      ref={containerRef}
+      className={`flex justify-center w-full my-8 overflow-hidden ${minHeightClass}`}
+    >
+      <ins
+        className="kakao_ad_area"
+        style={{ display: 'none' }}
+        data-ad-unit={unit}
+        data-ad-width={String(width)}
+        data-ad-height={String(height)}
+      ></ins>
     </div>
   );
 }
@@ -584,7 +611,7 @@ export function Home() {
                 </h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {popularSortedTools.map((tool, index) => {
+                {popularSortedTools.slice(0, 12).map((tool, index) => {
                   const count = usageMap[tool.id] || 0;
                   return (
                     <div
@@ -628,62 +655,122 @@ export function Home() {
                   );
                 })}
               </div>
+
+              <KakaoAd unit="DAN-nzSb276heEvTGlH6" width={320} height={50} />
+
+              {popularSortedTools.length > 12 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {popularSortedTools.slice(12).map((tool, index) => {
+                    const count = usageMap[tool.id] || 0;
+                    return (
+                      <div
+                        key={`popular-${tool.id}`}
+                        className="group relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:shadow-xl hover:border-emerald-300 transition-all duration-300 flex flex-col h-full transform hover:-translate-y-1"
+                      >
+                        <div className="flex items-start justify-between mb-4 md:mb-5">
+                          <div className="flex items-center gap-2.5">
+                            <div className="inline-flex p-2.5 md:p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/50 border border-slate-300/60 dark:border-slate-800/50 text-slate-600 dark:text-slate-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/40 w-fit shadow-sm transition-colors">
+                              <tool.icon className="h-5 w-5 md:h-6 md:w-6" />
+                            </div>
+                            <span className="font-mono text-xs font-semibold text-slate-400 dark:text-slate-400 tabular-nums">
+                              {String(index + 13).padStart(2, '0')}
+                            </span>
+                          </div>
+                          <FavoriteButton toolId={tool.id} variant="icon" size="sm" />
+                        </div>
+                        <Link to={tool.path} className="flex-1 flex flex-col focus:outline-none">
+                          <h3 className="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 md:mb-3 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                            {tool.name}
+                          </h3>
+                          <p className="text-sm md:text-base text-slate-500 dark:text-slate-400 flex-1 mb-6 leading-relaxed">
+                            {tool.description}
+                          </p>
+                          <div className="flex items-center justify-between gap-3 pt-4 mt-auto border-t border-slate-100 dark:border-slate-700/60">
+                            <span className="inline-flex items-center text-sm text-emerald-600 dark:text-emerald-400 font-bold min-w-0 truncate">
+                              <span className="truncate">{t('home.useTool', { tool: tool.name })}</span>
+                              <ArrowRight className="ml-1.5 h-4 w-4 shrink-0 group-hover:translate-x-1.5 transition-transform" />
+                            </span>
+                            <span
+                              className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 dark:text-slate-400 tabular-nums whitespace-nowrap shrink-0"
+                              title={t('tool.usageTooltip', { count })}
+                              data-testid={`home-tool-usage-${tool.id}`}
+                            >
+                              <Activity className="w-3.5 h-3.5 text-emerald-600/80 dark:text-emerald-400/80 shrink-0" aria-hidden="true" />
+                              <span>{t('home.usageCount', { count })}</span>
+                            </span>
+                          </div>
+                        </Link>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           ) : (
             <div className="space-y-16">
-              {categories.map(category => {
-                const categoryTools = toolsByCategory[category.id];
-                if (!categoryTools || categoryTools.length === 0) return null;
-
-                return (
-                  <div key={category.id} id={category.id} className="scroll-mt-24">
-                    <div className="flex items-center mb-6">
-                      <category.icon className="h-6 w-6 text-slate-500 dark:text-slate-400 mr-3" />
-                      <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{category.name}</h2>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {categoryTools.map((tool) => {
-                        const count = usageMap[tool.id] || 0;
-                        return (
-                          <div
-                            key={tool.name}
-                            className="group relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:shadow-xl hover:border-emerald-300 transition-all duration-300 flex flex-col h-full transform hover:-translate-y-1"
-                          >
-                            <div className="flex items-start justify-between mb-4 md:mb-5">
-                              <div className="inline-flex p-2.5 md:p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/50 border border-slate-300/60 dark:border-slate-800/50 text-slate-600 dark:text-slate-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/40 w-fit shadow-sm transition-colors">
-                                <tool.icon className="h-5 w-5 md:h-6 md:w-6" />
-                              </div>
-                              <FavoriteButton toolId={tool.id} variant="icon" size="sm" />
-                            </div>
-                            <Link to={tool.path} className="flex-1 flex flex-col focus:outline-none">
-                              <h3 className="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 md:mb-3 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                                {tool.name}
-                              </h3>
-                              <p className="text-sm md:text-base text-slate-500 dark:text-slate-400 flex-1 mb-6 leading-relaxed">
-                                {tool.description}
-                              </p>
-                              <div className="flex items-center justify-between gap-3 pt-4 mt-auto border-t border-slate-100 dark:border-slate-700/60">
-                                <span className="inline-flex items-center text-sm text-emerald-600 dark:text-emerald-400 font-bold min-w-0 truncate">
-                                  <span className="truncate">{t('home.useTool', { tool: tool.name })}</span>
-                                  <ArrowRight className="ml-1.5 h-4 w-4 shrink-0 group-hover:translate-x-1.5 transition-transform" />
-                                </span>
-                                <span
-                                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 dark:text-slate-400 tabular-nums whitespace-nowrap shrink-0"
-                                  title={t('tool.usageTooltip', { count })}
-                                  data-testid={`home-tool-usage-${tool.id}`}
-                                >
-                                  <Activity className="w-3.5 h-3.5 text-emerald-600/80 dark:text-emerald-400/80 shrink-0" aria-hidden="true" />
-                                  <span>{t('home.usageCount', { count })}</span>
-                                </span>
-                              </div>
-                            </Link>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
+              {(() => {
+                const visibleCategories = categories.filter(
+                  cat => (toolsByCategory[cat.id]?.length || 0) > 0
                 );
-              })}
+                const midAdAfterIndex = visibleCategories.length > 1 ? Math.min(1, visibleCategories.length - 1) : 0;
+
+                return visibleCategories.map((category, catIndex) => {
+                  const categoryTools = toolsByCategory[category.id];
+                  return (
+                    <React.Fragment key={category.id}>
+                      <div id={category.id} className="scroll-mt-24">
+                        <div className="flex items-center mb-6">
+                          <category.icon className="h-6 w-6 text-slate-500 dark:text-slate-400 mr-3" />
+                          <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{category.name}</h2>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                          {categoryTools.map((tool) => {
+                            const count = usageMap[tool.id] || 0;
+                            return (
+                              <div
+                                key={tool.name}
+                                className="group relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:shadow-xl hover:border-emerald-300 transition-all duration-300 flex flex-col h-full transform hover:-translate-y-1"
+                              >
+                                <div className="flex items-start justify-between mb-4 md:mb-5">
+                                  <div className="inline-flex p-2.5 md:p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900/50 border border-slate-300/60 dark:border-slate-800/50 text-slate-600 dark:text-slate-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/40 w-fit shadow-sm transition-colors">
+                                    <tool.icon className="h-5 w-5 md:h-6 md:w-6" />
+                                  </div>
+                                  <FavoriteButton toolId={tool.id} variant="icon" size="sm" />
+                                </div>
+                                <Link to={tool.path} className="flex-1 flex flex-col focus:outline-none">
+                                  <h3 className="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 md:mb-3 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                                    {tool.name}
+                                  </h3>
+                                  <p className="text-sm md:text-base text-slate-500 dark:text-slate-400 flex-1 mb-6 leading-relaxed">
+                                    {tool.description}
+                                  </p>
+                                  <div className="flex items-center justify-between gap-3 pt-4 mt-auto border-t border-slate-100 dark:border-slate-700/60">
+                                    <span className="inline-flex items-center text-sm text-emerald-600 dark:text-emerald-400 font-bold min-w-0 truncate">
+                                      <span className="truncate">{t('home.useTool', { tool: tool.name })}</span>
+                                      <ArrowRight className="ml-1.5 h-4 w-4 shrink-0 group-hover:translate-x-1.5 transition-transform" />
+                                    </span>
+                                    <span
+                                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 dark:text-slate-400 tabular-nums whitespace-nowrap shrink-0"
+                                      title={t('tool.usageTooltip', { count })}
+                                      data-testid={`home-tool-usage-${tool.id}`}
+                                    >
+                                      <Activity className="w-3.5 h-3.5 text-emerald-600/80 dark:text-emerald-400/80 shrink-0" aria-hidden="true" />
+                                      <span>{t('home.usageCount', { count })}</span>
+                                    </span>
+                                  </div>
+                                </Link>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      {catIndex === midAdAfterIndex && (
+                        <KakaoAd unit="DAN-nzSb276heEvTGlH6" width={320} height={50} />
+                      )}
+                    </React.Fragment>
+                  );
+                });
+              })()}
             </div>
           )
         ) : (
@@ -792,6 +879,8 @@ export function Home() {
              ))}
           </div>
         </div>
+
+        <KakaoAd unit="DAN-JR6RxHemfN77CsPy" width={300} height={250} />
       </div>
     </>
   );

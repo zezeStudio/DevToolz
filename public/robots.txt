@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://www.zezelab.xyz/sitemap.xml
+#DaumWebMasterTool:49f7383889b41dcb82059be4990ef7418f6b75624197a58d77f67f7dcdd0cc99:CNSJIIGOISrSV2aL3hPlgQ==
