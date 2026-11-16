@@ -369,8 +369,6 @@ ${previewRef.current?.innerHTML || ''}
             </div>
             <div className="leading-relaxed">
               <Markdown>{t('markdown.longDesc.p3')}</Markdown>
-              <div className="mt-4"><Markdown>{t('markdown.longDesc.p4')}</Markdown></div>
-              <div className="mt-4"><Markdown>{t('markdown.longDesc.p5')}</Markdown></div>
             </div>
           </div>
         </div>

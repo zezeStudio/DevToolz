@@ -364,8 +364,6 @@ export function HashGenerator() {
             <p dangerouslySetInnerHTML={{ __html: t('hash.longDesc.p1') }}></p>
             <p dangerouslySetInnerHTML={{ __html: t('hash.longDesc.p2') }}></p>
             <p dangerouslySetInnerHTML={{ __html: t('hash.longDesc.p3') }}></p>
-            <p dangerouslySetInnerHTML={{ __html: t('hash.longDesc.p4') }} className="mt-4"></p>
-            <p dangerouslySetInnerHTML={{ __html: t('hash.longDesc.p5') }} className="mt-4"></p>
             
             <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mt-8 mb-4">{t('hash.help.title')}</h3>
             <ol className="list-decimal pl-5 space-y-2">

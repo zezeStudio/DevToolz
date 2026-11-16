@@ -111,7 +111,7 @@ export const utilityTools: ToolContentData[] = [
         ja: '正規表現テスター - リアルタイムRegex検証・キャプチャ確認ツール'
       },
       description: {
-        en: 'Test and debug regular expressions with real-time match highlighting, capture group extraction, and flag toggles (g, i, m, s). Includes a cheat sheet for common regex patterns.',
+        en: 'Test and debug regular expressions with real-time match highlighting, capture group extraction, flag toggles (g, i, m, s), and pattern examples.',
         ko: '정규표현식(Regex)을 실시간으로 테스트하고 매칭된 텍스트와 캡처 그룹을 즉시 시각화합니다. 이메일, 전화번호 등 자주 쓰는 정규식 치트시트 제공.',
         ja: '正規表現のリアルタイムマッチング検証、キャプチャグループの展開、フラグ切替（g, i, m, s）をサポート。よく使う正規表現のチートシート付き。'
       }
@@ -212,7 +212,7 @@ export const utilityTools: ToolContentData[] = [
         ja: 'Unixタイムスタンプ変換ツール - エポック秒/ミリ秒を日時に相互変換'
       },
       description: {
-        en: 'Convert Unix epoch timestamps (seconds and milliseconds) to human-readable UTC and local date-time strings, or convert calendar dates back to Unix timestamps in real time.',
+        en: 'Convert Unix epoch timestamps (seconds or milliseconds) to UTC and local dates, or convert calendar dates back to Unix timestamps in real time.',
         ko: '초 및 밀리초 단위의 Unix 타임스탬프(Epoch Time)를 현지 시각(KST) 및 표준시(UTC)로 상호 변환합니다. 백엔드 DB 시간 및 로그 타임스탬프 분석에 최적화되었습니다.',
         ja: 'エポック秒・ミリ秒とローカル日時（JST）・協定世界時（UTC）を相互変換。現在時刻のリアルタイム表示やログ解析に最適。'
       }
@@ -313,7 +313,7 @@ export const utilityTools: ToolContentData[] = [
         ja: 'テキスト分析ツール - 文字数、単語数、バイト数、読了時間計算'
       },
       description: {
-        en: 'Analyze character count (with/without spaces), word count, UTF-8 byte size, reading time, and keyword frequency in real time. Ideal for blog posts, SEO metadata, and DB string limit checks.',
+        en: 'Analyze character count (with/without spaces), word count, UTF-8 byte size, read time, and keyword frequency in real time for SEO and DB limits.',
         ko: '공백 포함/제외 글자수, 단어수, 줄(Line)수, UTF-8 바이트 크기, 예상 읽기 시간 및 키워드 출현 빈도를 실시간 분석합니다. 블로그 원고, 자소서 및 DB 컬럼 길이 검증에 필수적입니다.',
         ja: '文字数（空白込み/除外）、単語数、行数、UTF-8バイト数、読了時間、キーワード出現頻度をリアルタイム分析。SEO記事作成や文字数制限チェックに最適。'
       }
@@ -616,7 +616,7 @@ export const utilityTools: ToolContentData[] = [
         ja: 'QRコード作成ツール - 無料オンライン高画質QRコード生成'
       },
       description: {
-        en: 'Generate high-resolution QR codes for URLs, Wi-Fi networks, text, and contact cards. Customize foreground/background colors, error correction levels, and download in PNG or SVG.',
+        en: 'Generate high-resolution QR codes for URLs, Wi-Fi, text, and contacts. Customize colors, error correction levels, and export as PNG or SVG.',
         ko: '웹사이트 URL, Wi-Fi 접속, 텍스트, 명함 정보를 담은 고해상도 QR 코드를 생성합니다. 색상 커스텀, 오류 복원율(ECC) 설정, PNG/SVG 다운로드를 지원합니다.',
         ja: 'URL、Wi-Fi接続、テキスト用の高画質QRコードを無料作成。カラーカスタマイズ、誤り訂正レベル設定、PNG/SVG画像ダウンロードに対応。'
       }

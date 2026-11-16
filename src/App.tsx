@@ -66,26 +66,23 @@ function LanguageWrapper() {
   }
 
   const supportedLangs = ['en', 'ko', 'ja'];
+  const targetLang = supportedLangs.includes(lang) ? lang : 'en';
+
+  if (i18n.language !== targetLang) {
+    i18n.changeLanguage(targetLang);
+  }
 
   useEffect(() => {
-    if (lang && supportedLangs.includes(lang)) {
-      if (i18n.language !== lang) {
-        i18n.changeLanguage(lang);
-        document.documentElement.lang = lang;
-      }
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = targetLang;
     }
-  }, [lang, i18n]);
+  }, [targetLang]);
   
   // Extract path without lang prefix
   const pathParts = location.pathname.split('/').filter(Boolean);
   const hasLangPrefix = pathParts.length > 0 && supportedLangs.includes(pathParts[0]);
   const basePath = hasLangPrefix ? pathParts.slice(1).join('/') : pathParts.join('/');
   const trailingPath = basePath ? `/${basePath}` : '';
-
-  // Prevent rendering content in the wrong language during the initial client-side render
-  if (lang && supportedLangs.includes(lang) && i18n.language !== lang) {
-    return null;
-  }
 
   return (
     <>

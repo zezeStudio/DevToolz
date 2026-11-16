@@ -15,6 +15,7 @@ export function NotFound() {
         title={`${t('notfound.title')} - DevToolz`}
         description={t('notfound.desc')}
         url={`/${currentLang}/404`}
+        noindex={true}
       />
 
       <div className="flex flex-col items-center justify-center min-h-[60vh] px-4 text-center">

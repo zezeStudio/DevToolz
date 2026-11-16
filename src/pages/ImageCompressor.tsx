@@ -340,8 +340,6 @@ export function ImageCompressor() {
         <p>{t('imageCompressor.longDesc.p1')}</p>
         <p>{t('imageCompressor.longDesc.p2')}</p>
         <p>{t('imageCompressor.longDesc.p3')}</p>
-          <p className="mt-4 leading-relaxed">{t('imageCompressor.longDesc.p4')}</p>
-          <p className="mt-4 leading-relaxed">{t('imageCompressor.longDesc.p5')}</p>
       </div>
 
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}

@@ -1,127 +1,180 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ChevronLeft, Calendar, Clock, User } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { ChevronLeft, Calendar, Clock, User, Wrench, ArrowRight } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { blogArticles } from './blogData';
 import { blogArticlesKo } from './blogDataKo';
 import { blogArticlesJa } from './blogDataJa';
+import { blogArticlesMetaMap, BlogLang } from '../data/blogMeta';
+
+const uiCopy: Record<BlogLang, {
+  backToBlog: string;
+  author: string;
+  relatedTools: string;
+  openTool: string;
+  aboutHeading: string;
+  aboutBody: string;
+  notFoundTitle: string;
+  notFoundDesc: string;
+}> = {
+  en: {
+    backToBlog: 'Back to Engineering Blog',
+    author: 'DevToolz Engineering Team',
+    relatedTools: 'Try the Related Tools in Your Browser',
+    openTool: 'Open Tool',
+    aboutHeading: 'About DevToolz',
+    aboutBody: 'DevToolz publishes practical technical guides alongside browser-based developer utilities. Every tool runs locally on your device using standard Web APIs without transmitting payloads to external servers.',
+    notFoundTitle: 'Article Not Found',
+    notFoundDesc: 'The requested technical article could not be found. Browse our engineering blog to view all available guides.',
+  },
+  ko: {
+    backToBlog: '기술 블로그 목록으로 돌아가기',
+    author: 'DevToolz 엔지니어링 팀',
+    relatedTools: '본문과 관련된 브라우저 도구 바로 실행하기',
+    openTool: '도구 열기',
+    aboutHeading: 'DevToolz 소개',
+    aboutBody: 'DevToolz는 실무 개발자를 위한 웹 유틸리티와 기술 아키텍처 가이드를 함께 제공합니다. 모든 도구는 표준 Web API를 기반으로 사용자의 브라우저에서 로컬 실행되며 입력 데이터를 외부 서버로 전송하지 않습니다.',
+    notFoundTitle: '요청하신 글을 찾을 수 없습니다',
+    notFoundDesc: '존재하지 않거나 이동된 기술 아티클입니다. 블로그 목록에서 전체 기술 가이드를 확인해 보세요.',
+  },
+  ja: {
+    backToBlog: '技術ブログ一覧に戻る',
+    author: 'DevToolz エンジニアリングチーム',
+    relatedTools: '記事に関連するブラウザツールを試す',
+    openTool: 'ツールを開く',
+    aboutHeading: 'DevToolzについて',
+    aboutBody: 'DevToolzは、実践的な技術解説とブラウザ完結型の開発者ユーティリティを提供しています。すべてのツールは標準Web APIを用いて端末内で動作し、入力データを外部サーバーへ送信しません。',
+    notFoundTitle: '記事が見つかりませんでした',
+    notFoundDesc: 'お探しの技術記事は見つかりませんでした。技術ブログ一覧から他の解説記事をご覧ください。',
+  },
+};
 
 export function BlogPost() {
-  const { lang = 'en', id } = useParams();
-  const { t } = useTranslation();
+  const { lang = 'en', id = '' } = useParams();
+  const currentLang: BlogLang = lang === 'ko' || lang === 'ja' ? lang : 'en';
+  const langPrefix = currentLang === 'en' ? '' : `/${currentLang}`;
+  const copy = uiCopy[currentLang];
 
-  // A generic mock article content designed to satisfy AdSense content length and quality requirements.
-  // In a real app we'd fetch this from a CMS or local MDX files.
-  const getArticleContent = (postId: string) => {
-    if (lang === 'ko' && blogArticlesKo[postId]) {
+  const meta = id ? blogArticlesMetaMap[id] : undefined;
+
+  const getArticleContent = (postId: string): React.ReactNode | null => {
+    if (currentLang === 'ko' && blogArticlesKo[postId]) {
       return blogArticlesKo[postId];
-    } else if (lang === 'ja' && blogArticlesJa[postId]) {
+    }
+    if (currentLang === 'ja' && blogArticlesJa[postId]) {
       return blogArticlesJa[postId];
-    } else if (blogArticles[postId]) {
+    }
+    if (blogArticles[postId]) {
       return blogArticles[postId];
     }
-    
-    // Generate ~1500+ characters of substantial SEO text.
+    return null;
+  };
+
+  const articleBody = getArticleContent(id);
+
+  if (!meta || !articleBody) {
     return (
-      <div className="prose prose-slate dark:prose-invert max-w-none">
-        <p className="lead text-lg text-slate-700 dark:text-slate-300 md:text-xl md:leading-relaxed mb-6">
-          In the rapidly evolving landscape of web development, staying ahead of the curve requires more than just knowing a framework or a language; it requires a deep understanding of the underlying principles, protocols, and the continuous refinement of one's architectural choices. Developers today are faced with a myriad of tools, each promising to alleviate specific pain points. However, discerning which tools genuinely add value and grasping the core concepts they abstract is the hallmark of a seasoned engineer.
-        </p>
-
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mt-8 mb-4">The Importance of Architectural Foundations</h2>
-        <p className="mb-4 text-slate-700 dark:text-slate-300">
-          When we build applications, the immediate gratification of a functional prototype often overshadows the long-term necessity of a robust architecture. Consider the ubiquitous use of JSON for data interchange. While seemingly straightforward, the nuances of JSON serialization, the performance implications of large payloads, and the critical need for strict type checking on the client side (such as converting JSON to TypeScript interfaces) are critical factors that determine the stability of an application at scale. By enforcing type safety at system boundaries, we prevent a whole class of runtime errors that can plague dynamic languages, ensuring that the data we expect is indeed the data we receive.
-        </p>
-
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mt-8 mb-4">Performance Optimization in the Modern Era</h2>
-        <p className="mb-4 text-slate-700 dark:text-slate-300">
-          Performance is no longer a luxury; it is a fundamental requirement. Users expect instantaneous feedback, and search engines heavily penalize slow-loading pages. Optimization strategies have shifted from simple minification to complex techniques involving code splitting, lazy loading, and leveraging browser APIs like Web Workers for off-main-thread computation. For instance, when dealing with compute-heavy tasks such as calculating cryptographic hashes or performing complex regular expression matching, executing these operations synchronously on the main thread will inevitably cause the UI to stutter. By distributing these tasks, we maintain a buttery-smooth user experience. 
-        </p>
-        <p className="mb-4 text-slate-700 dark:text-slate-300">
-          Furthermore, client-side processing represents a massive leap in both privacy and efficiency. Our utilities—such as image compressors and base64 encoders—operate entirely within the browser context. This paradigm shift means zero data is transmitted to an external server for processing, effectively nullifying the risk of interception and dramatically reducing latency. The user's device performs the computation, safeguarding their data while delivering immediate results.
-        </p>
-
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mt-8 mb-4">Security: Beyond the Basics</h2>
-        <p className="mb-4 text-slate-700 dark:text-slate-300">
-          Security is an integral part of the development lifecycle, not an afterthought. Generating secure passwords, handling JSON Web Tokens (JWTs) correctly, and understanding the entropy requirements for cryptographic operations are essential skills. When a developer utilizes a password generator or decodes a JWT for debugging, they must trust the tool entirely. Utilizing the Web Crypto API ensuring high entropy, rather than falling back on predictable pseudo-random number generators, is the difference between a secure system and a vulnerable one. Cryptographic hash functions like SHA-256 are indispensable not only for security but also for data integrity verification in distributed systems.
-        </p>
-        
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mt-8 mb-4">Looking Forward</h2>
-        <p className="mb-4 text-slate-700 dark:text-slate-300">
-           As we push the boundaries of what is possible within the browser, the role of developer utilities continues to expand. They are no longer just simple formatters; they are complex, privacy-first applications that empower developers to work more efficiently and securely. Continuous learning, understanding the mechanics beneath the abstractions, and prioritizing user privacy and performance are the cornerstones of modern web engineering. Through articles like this, we aim to delve deeper into these subjects, providing the theoretical background to compliment our practical toolset.
-        </p>
+      <div className="max-w-3xl mx-auto py-12 text-center space-y-6">
+        <SEO
+          title={`${copy.notFoundTitle} | DevToolz`}
+          description={copy.notFoundDesc}
+          url={`${langPrefix}/blog/${id}`}
+          noindex={true}
+        />
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{copy.notFoundTitle}</h1>
+        <p className="text-slate-600 dark:text-slate-400">{copy.notFoundDesc}</p>
+        <Link
+          to={`${langPrefix}/blog`}
+          className="inline-flex items-center px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors"
+        >
+          <ChevronLeft className="w-4 h-4 mr-1.5" />
+          {copy.backToBlog}
+        </Link>
       </div>
     );
-  };
+  }
 
-
-  const titleMapping: Record<string, string> = {
-    'why-typescript-interfaces-matter': 'blog.why-default.title',
-    'regex-mastery-for-developers': 'blog.regex.title',
-    'secure-password-generation': 'blog.crypto.title',
-    'jwt-security-principles': 'blog.jwt.title',
-    'understanding-base64': 'blog.base64.title',
-    'webassembly-and-local-processing': 'blog.wasm.title',
-    'json-parsing-strategies': 'blog.json.title',
-    'prompt-engineering-best-practices': 'blog.prompt.title',
-    'uuid-version-differences': 'blog.uuid.title',
-    'diff-algorithms-explained': 'blog.diff.title',
-    'optimizing-web-apps': 'blog.react.title',
-    'regex-performance-backtracking': 'blog.backtrack.title',
-    'understanding-unix-epoch': 'blog.unix.title',
-    'the-math-behind-qr-codes': 'blog.qr.title',
-  };
-
-  const rawFormattedId = (id || '').split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-  const displayTitle = id && titleMapping[id] ? t(titleMapping[id]) : rawFormattedId;
+  const displayTitle = meta.title[currentLang];
+  const displayDesc = meta.excerpt[currentLang];
 
   return (
     <div className="max-w-4xl mx-auto py-8">
-      <SEO 
-        title={`${displayTitle} | DevToolz Tech Blog`}
-        description={`An in-depth technical article exploring ${displayTitle} and its implications for modern web development.`}
-        url={`/${lang === 'en' ? '' : lang + '/'}blog/${id}`}
-        applicationCategory="Article"
+      <SEO
+        title={`${displayTitle} | DevToolz`}
+        description={displayDesc}
+        url={`${langPrefix}/blog/${id}`}
+        applicationCategory="BlogPosting"
       />
 
       <div className="mb-8">
-        <Link 
-          to={`/${lang}/blog`}
+        <Link
+          to={`${langPrefix}/blog`}
           className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors mb-6"
         >
           <ChevronLeft className="w-4 h-4 mr-1" />
-          {t('footer.blog')}
+          {copy.backToBlog}
         </Link>
-        
+
+        <div className="mb-3">
+          <span className="inline-block px-3 py-1 rounded-md text-xs font-semibold bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">
+            {meta.category[currentLang]}
+          </span>
+        </div>
+
         <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
           {displayTitle}
         </h1>
-        
-        <div className="flex flex-wrap items-center text-sm text-slate-500 dark:text-slate-400 space-x-4">
+
+        <div className="flex flex-wrap items-center text-sm text-slate-500 dark:text-slate-400 gap-x-5 gap-y-2">
           <span className="flex items-center">
             <User className="w-4 h-4 mr-1.5" />
-            DevToolz Engineering
+            {copy.author}
           </span>
           <span className="flex items-center">
             <Calendar className="w-4 h-4 mr-1.5" />
-            May 20, 2026
+            {meta.date}
           </span>
           <span className="flex items-center">
             <Clock className="w-4 h-4 mr-1.5" />
-            8 min read
+            {meta.readTime[currentLang]}
           </span>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 md:p-10">
-        {getArticleContent(id || '')}
-      </div>
-      
-      <div className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-700">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">About DevToolz</h3>
-        <p className="text-slate-600 dark:text-slate-400">
-          DevToolz is a comprehensive suite of client-side developer utilities designed with privacy and speed in mind. All our tools operate entirely within your browser to ensure your data remains secure on your device.
+      <article className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 md:p-10">
+        {articleBody}
+      </article>
+
+      {meta.relatedTools.length > 0 && (
+        <section className="mt-10 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 p-6">
+          <div className="flex items-center gap-2 mb-4">
+            <Wrench className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">{copy.relatedTools}</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {meta.relatedTools.map((tool) => (
+              <Link
+                key={tool.id}
+                to={`${langPrefix}/${tool.id}`}
+                className="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-colors"
+              >
+                <span className="font-semibold text-slate-900 dark:text-white text-sm">
+                  {tool.name[currentLang]}
+                </span>
+                <span className="inline-flex items-center text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  {copy.openTool}
+                  <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="mt-10 pt-8 border-t border-slate-200 dark:border-slate-700">
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{copy.aboutHeading}</h3>
+        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          {copy.aboutBody}
         </p>
       </div>
     </div>

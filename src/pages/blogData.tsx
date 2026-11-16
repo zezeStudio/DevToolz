@@ -212,7 +212,7 @@ export const blogArticles: Record<string, React.ReactNode> = {
 
   'jwt-security-principles': (
     <div>
-      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-6">JSON Web Tokens: Structure and Security Vulnerabilities</h1>
+      <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">JSON Web Tokens: Structure and Security Vulnerabilities</h2>
       <p className="text-lg text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
         JSON Web Tokens (JWT) have become the de facto standard for securing RESTful APIs and modern single-page applications. They offer a stateless, highly scalable way to verify the identity of a client. However, this convenience comes with inherent risks if developers do not fully grasp the underlying mechanisms of token construction and cryptographic validation.
       </p>
@@ -242,7 +242,7 @@ export const blogArticles: Record<string, React.ReactNode> = {
 
   'understanding-base64': (
     <div>
-      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-6">Understanding Base64 Encoding Principles</h1>
+      <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Understanding Base64 Encoding Principles</h2>
       <p className="text-lg text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
         Base64 encoding is an omnipresent operation in modern software development—from embedding small images directly into CSS files to transporting complex binary data structures across text-only HTTP boundary channels. Yet, despite its ubiquity, many developers confuse Base64 encoding with encryption.
       </p>
@@ -266,7 +266,7 @@ export const blogArticles: Record<string, React.ReactNode> = {
 
   'json-parsing-strategies': (
     <div>
-      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-6">Advanced JSON Manipulation and Parsing</h1>
+      <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Advanced JSON Manipulation and Parsing</h2>
       <p className="text-lg text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
         JavaScript Object Notation (JSON) has revolutionized data interchange on the web, displacing complex protocols like SOAP and XML. However, handling massive, deeply nested JSON architectures across microservices presents unique performance constraints and parsing difficulties.
       </p>
@@ -291,7 +291,7 @@ export const blogArticles: Record<string, React.ReactNode> = {
 
   'uuid-version-differences': (
     <div>
-      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-6">Understanding UUID Versions and Collision Probabilities</h1>
+      <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Understanding UUID Versions and Collision Probabilities</h2>
       <p className="text-lg text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
         Universally Unique Identifiers (UUIDs) are 128-bit labels used to uniquely identify electronic information without relying on a centralized coordination authority. They are essential to distributed database architectures. However, not all UUIDs are generated utilizing the same logic; different versions serve very specific architectural goals.
       </p>
@@ -315,7 +315,7 @@ export const blogArticles: Record<string, React.ReactNode> = {
 
   'optimizing-web-apps': (
     <div>
-      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-6">Optimizing React Performance: A 2026 Guide</h1>
+      <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Optimizing React Performance: A 2026 Guide</h2>
       <p className="text-lg text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
         Building reactive, dynamic user interfaces with React is incredibly productive, but maintaining a silky smooth 60fps framerate becomes challenging as applications scale in complexity. Mastering React optimization requires a solid diagnostic mental model of how the library manages its Virtual DOM rendering cycle.
       </p>
@@ -341,7 +341,7 @@ export const blogArticles: Record<string, React.ReactNode> = {
 
   'regex-performance-backtracking': (
     <div>
-      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-6">Regex Performance: The Dangers of Catastrophic Backtracking</h1>
+      <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Regex Performance: The Dangers of Catastrophic Backtracking</h2>
       <p className="text-lg text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
         Regular Expressions (Regex) are an incredibly powerful tool for pattern matching and text extraction. However, poorly written regex patterns can suffer from a phenomenon known as "Catastrophic Backtracking," which can lock up the CPU, freeze the browser tab, or cause Denial of Service (ReDoS) attacks on backend servers.
       </p>
@@ -370,7 +370,7 @@ export const blogArticles: Record<string, React.ReactNode> = {
 
   'understanding-unix-epoch': (
     <div>
-      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-6">The Unix Epoch: Time Computations in Systems Engineering</h1>
+      <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">The Unix Epoch: Time Computations in Systems Engineering</h2>
       <p className="text-lg text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
         Time is notoriously one of the most difficult concepts to model correctly in software engineering due to leap years, leap seconds, daylight saving transitions, and geopolitical timezone shifts. The standard solution across virtually all modern computing systems is the Unix Epoch Timestamp.
       </p>
@@ -394,7 +394,7 @@ export const blogArticles: Record<string, React.ReactNode> = {
 
   'the-math-behind-qr-codes': (
     <div>
-      <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white mb-6">The Anatomy & Mathematics of Quick Response (QR) Codes</h1>
+      <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">The Anatomy &amp; Mathematics of Quick Response (QR) Codes</h2>
       <p className="text-lg text-slate-700 dark:text-slate-300 mb-6 leading-relaxed">
         Initially invented in 1994 by Denso Wave to track automotive parts through manufacturing lines, the Quick Response (QR) code has evolved into a global standard for friction-free data transfer. What appears as randomized black-and-white static is actually an incredibly resilient two-dimensional topological structure designed to combat real-world degradation.
       </p>

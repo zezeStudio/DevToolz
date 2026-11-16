@@ -212,9 +212,9 @@ export const aiTools: ToolContentData[] = [
         ja: 'プロンプトラッパー - XMLタグ・ロール別プロンプト構造化ツール'
       },
       description: {
-        en: 'Wrap and structure raw instructions into high-performing XML tags (<instructions>, <context>, <constraints>) following Anthropic Claude and OpenAI best practices.',
-        ko: '단순 텍스트 지시문을 Anthropic Claude 및 OpenAI 표준 모범 사례인 고성능 XML 태그(<instructions>, <context>, <constraints>) 구조로 자동 감싸줍니다.',
-        ja: '生の指示文を、Anthropic ClaudeやOpenAIのベストプラクティスであるXMLタグ（<instructions>、<constraints>等）で構造化・カプセル化。'
+        en: 'Wrap and structure raw instructions into XML tags (instructions, context, constraints) following Anthropic Claude and OpenAI best practices.',
+        ko: '단순 텍스트 지시문을 Anthropic Claude 및 OpenAI 표준 모범 사례인 고성능 XML 태그(instructions, context, constraints) 구조로 자동 감싸줍니다.',
+        ja: '生の指示文をAnthropic ClaudeやOpenAIのベストプラクティスであるXMLタグ（instructions、constraints等）で構造化・カプセル化。'
       }
     },
     overview: {
@@ -313,7 +313,7 @@ export const aiTools: ToolContentData[] = [
         ja: 'RAGチャンキングシミュレーター - ベクトル検索用テキスト分割の可視化'
       },
       description: {
-        en: 'Simulate and visualize text chunking strategies for Retrieval-Augmented Generation (RAG). Experiment with character vs token chunk sizes, overlap percentages, and recursive splitters.',
+        en: 'Simulate and visualize RAG text chunking strategies. Experiment with character or token chunk sizes, overlap percentages, and recursive splitters.',
         ko: '검색 증강 생성(RAG) 파이프라인의 벡터 임베딩 품질을 좌우하는 텍스트 청크 분할 및 오버랩(Overlap) 경계를 실시간 인터랙티브 시각화합니다.',
         ja: 'RAG（検索拡張生成）におけるテキスト分割戦略をシミュレーション。チャンクサイズや重複率（Overlap）の境界をリアルタイムに色分け可視化。'
       }
@@ -414,7 +414,7 @@ export const aiTools: ToolContentData[] = [
         ja: 'システムプロンプト生成ツール - 実務向け高精度AI指示文ジェネレーター'
       },
       description: {
-        en: 'Craft battle-tested system prompts with strict personas, tone guidelines, JSON output constraints, and negative prompt safeguards for OpenAI, Anthropic, and Gemini.',
+        en: 'Craft battle-tested system prompts with strict personas, tone rules, JSON output constraints, and safeguards for OpenAI, Claude, and Gemini.',
         ko: '명확한 페르소나, 어조 가이드, JSON 스키마 강제 출력 규칙, 환각 방지 및 금지어(Negative Constraints)를 탑재한 엔터프라이즈급 시스템 프롬프트를 원클릭 생성합니다.',
         ja: 'ペルソナ設定、トーン指定、JSON強制出力、ハルシネーション防止ルールを組み込んだ高品質なシステムプロンプトを簡単作成。'
       }
@@ -515,7 +515,7 @@ export const aiTools: ToolContentData[] = [
         ja: 'プロンプト変数挿入ツール - 動的テンプレート置換＆一括生成'
       },
       description: {
-        en: 'Interpolate dynamic variables like {{username}} or {{context}} into prompt templates with real-time preview, multiple variable datasets, and batch prompt generation.',
+        en: 'Interpolate dynamic variables like {{username}} or {{context}} into prompt templates with real-time preview and batch prompt generation.',
         ko: '프롬프트 템플릿 내의 {{이름}}, {{데이터}} 등 중괄호 변수를 실시간 치환하고 여러 데이터셋을 결합하여 맞춤형 프롬프트를 대량 생성합니다.',
         ja: '{{username}}や{{query}}などの動的変数をテンプレートに瞬時置換。複数データセットを用いた一括プロンプト生成に対応。'
       }
@@ -616,7 +616,7 @@ export const aiTools: ToolContentData[] = [
         ja: 'プロンプトトークン分割ツール - LLMコンテキスト上限に合わせた長文分割'
       },
       description: {
-        en: 'Divide massive books, logs, and codebases into sequential token-safe prompts with continuum headers, part counters (Part 1 of N), and overlap to prevent truncation.',
+        en: 'Divide long documents, logs, and codebases into sequential token-safe prompts with continuum headers, part counters, and context overlap.',
         ko: '초대형 문서, 로그 파일, 거대 소스코드를 LLM 컨텍스트 한도에 맞게 안전한 순차 프롬프트(Part 1 of N)로 자동 분할하고 연속성 헤더를 부여합니다.',
         ja: '長大なドキュメントやコードを、AIのコンテキスト上限に収まる連続プロンプト（Part 1/N）に自動分割。前後の文脈を維持する連結指示付き。'
       }
@@ -717,7 +717,7 @@ export const aiTools: ToolContentData[] = [
         ja: 'LLMパラメータシミュレーター - Temperature, Top-P, ペナルティの可視化'
       },
       description: {
-        en: 'Interactive visual simulator for LLM generation parameters: Temperature, Top-P (nucleus sampling), Top-K, and Frequency/Presence penalties. Master probability distributions.',
+        en: 'Interactive visual simulator for LLM generation parameters: Temperature, Top-P nucleus sampling, Top-K, and frequency or presence penalties.',
         ko: '거대언어모델의 핵심 생성 파라미터인 Temperature(온도), Top-P, Top-K, 빈도/존재 페널티가 토큰 확률 분포에 미치는 영향을 직관적인 인터랙티브 차트로 시각화합니다.',
         ja: 'Temperature、Top-P（核サンプリング）、Top-K、頻度/存在ペナルティがトークン確率分布に与える影響を視覚的にシミュレーション。'
       }
@@ -818,7 +818,7 @@ export const aiTools: ToolContentData[] = [
         ja: 'XMLガードレール生成ツール - ハルシネーション防止＆AI安全規則策定'
       },
       description: {
-        en: 'Generate production-grade safety guardrails, refusal triggers, and anti-hallucination XML rules (<safety_guardrails>, <negative_rules>) for enterprise LLM deployments.',
+        en: 'Generate production-grade safety guardrails, refusal triggers, and anti-hallucination XML rules for enterprise OpenAI and Claude deployments.',
         ko: '기업용 AI 배포 시 필수적인 환각(Hallucination) 방지 규칙, 거절 트리거(Refusal Criteria), 탈옥 차단 가드레일을 표준화된 XML 컨테이너로 손쉽게 생성합니다.',
         ja: '企業向けAI導入に不可欠なハルシネーション防止策、回答拒絶トリガー、脱獄防止ルールをXMLコンテナ形式で自動生成。'
       }
@@ -919,7 +919,7 @@ export const aiTools: ToolContentData[] = [
         ja: 'Few-Shotプロンプトビルダー - 入出力サンプル対の構造化ツール'
       },
       description: {
-        en: 'Build and format high-performing Few-Shot example pairs (Input / Output) for LLM prompts. Supports edge cases, XML encapsulation, JSON formatting, and negative demonstrations.',
+        en: 'Build and format Few-Shot input/output example pairs for LLM prompts with edge cases, XML encapsulation, JSON formatting, and negative rules.',
         ko: 'LLM의 답변 정확도와 포맷 준수율을 획기적으로 끌어올리는 Few-Shot 예시 쌍(입력과 기대 출력)을 직관적으로 작성하고 XML 표준 서식으로 패키징합니다.',
         ja: 'AIの回答精度とフォーマット遵守率を劇的に高めるFew-Shot（入出力実例）を簡単に作成。XMLカプセル化やエッジケース対応の構造化に対応。'
       }
@@ -1020,7 +1020,7 @@ export const aiTools: ToolContentData[] = [
         ja: 'Function Callingビルダー - OpenAI＆Anthropicツール定義作成'
       },
       description: {
-        en: 'Visually define function parameters, descriptions, and JSON Schemas to generate standard "tools" payload configurations for OpenAI, Anthropic Claude, and Gemini API calls.',
+        en: 'Visually define function parameters, descriptions, and JSON Schemas to generate OpenAI, Anthropic Claude, and Gemini tool calling payloads.',
         ko: '함수 이름, 상세 설명, 매개변수(Parameter) 타입을 시각적으로 설계하여 OpenAI, Claude, Gemini API에서 즉시 호출 가능한 표준 Function Calling / Tools 스키마 코드를 자동 생성합니다.',
         ja: '関数名、説明文、引数型を直感的に定義し、OpenAIやClaudeのAPIで即座に利用できる「tools」定義JSONスキーマを自動生成。'
       }

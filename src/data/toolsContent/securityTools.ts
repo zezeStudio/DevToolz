@@ -10,7 +10,7 @@ export const securityTools: ToolContentData[] = [
         ja: 'JWTデコーダー - JSON Web Token解析・検証無料ツール'
       },
       description: {
-        en: 'Securely decode and inspect JSON Web Tokens (JWT) in your browser. View Header algorithms, Payload claims, and expiration timestamps without sending your token to any server.',
+        en: 'Securely decode and inspect JSON Web Tokens (JWT) in your browser. View Header algorithms, Payload claims, and expiry without server uploads.',
         ko: '브라우저에서 JSON Web Token(JWT)의 Header와 Payload를 안전하게 디코딩합니다. 토큰 만료 시간(exp), 발급자(iss), 사용자 권한 클레임을 서버 전송 없이 즉시 확인하세요.',
         ja: 'ブラウザ上で安全にJWTトークンをデコード・解析。Header、Payload、有効期限（exp）を外部送信なしで瞬時に確認できます。'
       }
@@ -212,7 +212,7 @@ export const securityTools: ToolContentData[] = [
         ja: 'ハッシュ生成ツール - MD5, SHA-1, SHA-256, SHA-512 オンライン計算'
       },
       description: {
-        en: 'Calculate cryptographic hash checksums including MD5, SHA-1, SHA-256, and SHA-512 in real time. Perfect for data integrity verification, password digests, and commit hashing.',
+        en: 'Calculate cryptographic checksums including MD5, SHA-1, SHA-256, and SHA-512 in real time for integrity verification and password digests.',
         ko: '텍스트나 파일에 대한 MD5, SHA-1, SHA-256, SHA-512 단방향 암호화 해시를 실시간 계산합니다. 파일 무결성 체크섬 확인 및 데이터 핑거프린트 도출에 필수적인 도구입니다.',
         ja: 'テキストからMD5、SHA-1、SHA-256、SHA-512などの暗号学的ハッシュ値をリアルタイム計算。データの完全性検証やチェックサム確認に最適。'
       }
@@ -313,7 +313,7 @@ export const securityTools: ToolContentData[] = [
         ja: 'UUID生成ツール - RFC 4122 v4準拠のGUID/UUID自動生成'
       },
       description: {
-        en: 'Generate cryptographically random UUID v4 (Universally Unique Identifiers) instantly. Supports batch generation, hyphen toggling, uppercase/lowercase formatting, and JSON export.',
+        en: 'Generate cryptographically random UUID v4 identifiers instantly. Supports batch output, hyphen toggling, casing options, and JSON export.',
         ko: '암호학적 난수 기반의 RFC 4122 v4 UUID(GUID)를 실시간 생성합니다. 대량 생성(최대 100개), 하이픈 제거, 대소문자 변환 및 JSON 내보내기를 지원합니다.',
         ja: '暗号学的乱数に基づくRFC 4122 v4 UUID（GUID）を生成。一括生成、ハイフン有無、大文字/小文字切替、JSON形式エクスポートに対応。'
       }

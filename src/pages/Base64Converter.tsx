@@ -364,12 +364,6 @@ export function Base64Converter() {
                   i % 2 === 1 ? <strong key={i} className="text-gray-900 dark:text-gray-100">{part}</strong> : part
                 )}
               </p>
-              <p className="mt-4 leading-relaxed">
-                {t('base64.longDesc.p4')}
-              </p>
-              <p className="mt-4 leading-relaxed">
-                {t('base64.longDesc.p5')}
-              </p>
             </div>
           </div>
         </div>

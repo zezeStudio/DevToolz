@@ -248,14 +248,15 @@ export function Layout() {
             </p>
           </div>
           <div className="flex flex-col items-center md:items-end space-y-4">
-            <div className="flex space-x-6">
+            <div className="flex flex-wrap justify-center md:justify-end gap-x-5 gap-y-2">
+              <Link to={`${basePath}/blog`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.blog') || 'Blog'}</Link>
               <Link to={`${basePath}/about`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.about')}</Link>
               <Link to={`${basePath}/donate`} className="text-sm text-pink-500 dark:text-pink-400 hover:text-pink-600 dark:hover:text-pink-300 font-medium flex items-center gap-1">
                 <Heart className="h-4 w-4" />
                 {t('footer.donate') || 'Donate'}
               </Link>
-              <a href="/privacy.html" className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.privacy')}</a>
-              <a href="/terms-of-service.html" className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.terms')}</a>
+              <Link to={`${basePath}/privacy`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.privacy')}</Link>
+              <Link to={`${basePath}/terms`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.terms')}</Link>
               <Link to={`${basePath}/contact`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.contact')}</Link>
             </div>
             <div className="flex space-x-4 text-xs text-slate-400 dark:text-slate-400">

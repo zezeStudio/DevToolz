@@ -338,8 +338,6 @@ export function UuidGenerator() {
             <p dangerouslySetInnerHTML={{ __html: t('uuid.longDesc.p1') }}></p>
             <p dangerouslySetInnerHTML={{ __html: t('uuid.longDesc.p2') }}></p>
             <p dangerouslySetInnerHTML={{ __html: t('uuid.longDesc.p3') }}></p>
-            <p dangerouslySetInnerHTML={{ __html: t('uuid.longDesc.p4') }} className="mt-4"></p>
-            <p dangerouslySetInnerHTML={{ __html: t('uuid.longDesc.p5') }} className="mt-4"></p>
             
             <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mt-8 mb-4">{t('uuid.help.title')}</h3>
             <ol className="list-decimal pl-5 space-y-2">

@@ -15,6 +15,7 @@ export function Donate() {
         title={t('donate.title') || "Donate to DevToolz"} 
         description={t('donate.description') || "Support DevToolz. Please note that donations are currently only available within South Korea."} 
         url={`/${currentLang}/donate`} 
+        noindex={true}
       />
       <div className="max-w-3xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">

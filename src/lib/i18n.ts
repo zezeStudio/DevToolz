@@ -565,7 +565,7 @@ const resources = {
       "home.why.fast.desc": "Powered by WebAssembly (Wasm) and parallel processing for sub-millisecond execution.",
       
       "home.about.longTitle": "The Ultimate Collection of Developer Tools",
-      "home.about.longDesc": "DevToolz is a comprehensive, privacy-first platform designed to simplify the daily tasks of developers, designers, and IT professionals. Leveraging advanced Client-Side Processing architecture, including WebAssembly (Wasm) and the standard Web Crypto API (window.crypto), we ensure that resource-intensive operations—from parsing complex large JSON payloads to applying high-efficiency lossless image compression—are executed securely within your local environment.\n\nBy decentralizing computation to your local machine via Pure JS local computation, we eliminate network transmission latency and guarantee cryptographic security for your sensitive API tokens, source code, and configurations. Experience fast algorithmic processing and robust statistical text analysis without ever transmitting a single byte to remote servers. Modern engineering workflows demand uncompromised performance and verifiable zero-knowledge privacy—DevToolz delivers both by utilizing strict client-side DOM processing.",
+      "home.about.longDesc": "DevToolz brings together more than 25 browser-based utilities and technical guides built for backend engineers, frontend developers, and AI application builders. Rather than scattering sensitive payloads across dozens of ad-heavy single-purpose websites, you can format and validate JSON, inspect JWT claims, test regular expressions, generate cryptographic UUIDs and hashes, optimize images, and structure LLM prompts from one unified workspace.\n\nEvery tool runs directly inside your browser using standard Web APIs—including the Web Crypto API for secure password and hash generation, the HTML5 Canvas API for client-side image compression, and isolated JavaScript parsing for large payloads. Input data never leaves your device over the network, which you can verify anytime in your browser's Network tab.\n\nAlongside interactive utilities, DevToolz publishes original engineering articles and step-by-step usage guides covering TypeScript type contracts, JWT security pitfalls, catastrophic backtracking in regular expressions, Unix epoch transitions, and structured LLM prompt workflows.",
 
       "json.title": "JSON Formatter",
       "json.seoTitle": "JSON Formatter | Free Online Formatting Tool",
@@ -1346,7 +1346,7 @@ const resources = {
       "nav.promptInjector": "프롬프트 변수 주입기",
       "promptInjector.pageTitle": "프롬프트 변수 주입기 | DevToolz",
       "promptInjector.title": "프롬프트 변수 주입기",
-      "promptInjector.subtitle": "AI 템플릿에 동적 변수를 주입하세요.",
+      "promptInjector.subtitle": "AI 프롬프트 템플릿에 동적 변수를 손쉽게 주입하고 대량으로 생성하세요.",
       "promptInjector.variables": "변수",
       "promptInjector.addVar": "변수 추가",
       "promptInjector.template": "템플릿",
@@ -1552,7 +1552,7 @@ const resources = {
       "terms.content": "최근 업데이트: 2026년 4월 27일\n\n1. 약관의 동의\nDevToolz(https://www.zezelab.xyz)에 접속하고 사용함으로써, 귀하는 본 계약의 이용약관 및 규정에 얽매이는 것에 동의하고 이를 수락하게 됩니다. 본 약관을 준수하는 데 동의하지 않으실 경우, 본 서비스를 이용하지 마십시오.\n\n2. 서비스에 대한 설명\nDevToolz는 웹 기반 개발자 유틸리티 모음입니다. 이러한 도구는 전적으로 무료로 제공되며 매일 개발자의 워크플로를 지원하기 위해 고안되었습니다. 당사는 사전 통지 없이 언제든지 도구를 수정하거나 중단할 권리를 보유합니다.\n\n3. 데이터 프라이버시 및 보안\n당사의 개인정보처리방침에 명시된 바와 같이, 모든 도구는 귀하의 브라우저에서 로컬로 작동합니다. 당사는 귀하의 로컬 머신에 있는 데이터의 보안에 대해 책임을 지지 않습니다. 그러나 귀하의 입력을 가로채거나 저장하거나 서버로 전송하지 않음을 보장합니다.\n\n4. 보증 부인\n서비스는 상품성, 특정 목적에 대한 적합성 또는 비침해성에 대한 묵시적 보증을 포함하되 이에 국한되지 않고, 명시적이든 묵시적이든 어떠한 종류의 보증 없이 \"있는 그대로\" 및 \"사용 가능한 상태로\" 제공됩니다. 당사는 도구에 오류가 없다거나 액세스가 지속적이거나 중단되지 않을 것이라고 보장하지 않습니다.\n\n5. 책임의 한계\n어떠한 경우에도 DevToolz 또는 그 제작자는 본 사이트에서 제공되는 도구를 사용하거나 사용할 수 없음으로 인해 발생하는 모든 특수, 부수적, 간접적 또는 결과적 손해(이익 손실, 비즈니스 중단, 정보 손실에 대한 손해를 포함하되 이에 국한되지 않음)에 대해 책임을 지지 않습니다.\n\n6. 애드센스 (AdSense) 및 제3자 링크\nDevToolz는 광고를 표시하기 위해 Google 애드센스를 사용합니다. 이러한 광고는 Google 및 그 파트너에 의해 제공됩니다. 당사는 이러한 광고 내용이나 이들이 링크하는 웹사이트에 대해 책임을 지지 않습니다.",
       
       "contact.title": "문의하기",
-      "contact.desc": "DevToolz 팀에 연락하세요.",
+      "contact.desc": "도구 추가 요청, 버그 제보, 제휴 문의를 DevToolz 팀에 전달하세요.",
       "contact.needHelp": "도움이 필요하거나 피드백이 있으신가요?",
       "contact.formDesc": "안전한 처리를 위해 Google 설문지를 통해 문의와 피드백을 접수하고 있습니다. 아래 버튼을 클릭하여 새 탭에서 문의 양식을 열어주세요.",
       "contact.openForm": "문의 양식 열기",
@@ -1668,7 +1668,7 @@ const resources = {
       "home.why.fast.desc": "WebAssembly(Wasm) 기반 병렬 처리 기술을 통해 지연 시간 없는 즉각적인 결과(sub-millisecond execution)를 제공합니다.",
 
       "home.about.longTitle": "글로벌 개발자를 위한 궁극의 도구 모음",
-      "home.about.longDesc": "DevToolz는 개발자, 디자이너, IT 전문가의 일상 업무를 극적으로 간소화할 수 있도록 설계된 선도적인 프라이버시 중심(Privacy-First) 플랫폼입니다. WebAssembly(Wasm) 및 브라우저 내장 암호화 엔진(window.crypto)을 포함한 최첨단 클라이언트 측 처리(Client-Side Processing) 아키텍처를 도입하여, 10MB 크기의 대용량 JSON 페이로드 분석부터 무손실 이미지 압축 알고리즘 적용까지 리소스 집약적인 모든 연산을 클라이언트 로컬 환경에서 완벽하게 수행합니다.\n\n연산 과정을 개인 기기로 분산시키는 순수 로컬 연산(Pure JS local computation) 방식을 통해, 네트워크 전송 시 발생할 수 있는 지연 시간(Latency)을 제거하고 API 토큰이나 소스 코드 등 민감한 데이터의 암호학적 보안을 보장합니다. 단 1바이트의 데이터도 외부 서버로 전송하지 않고 서브 밀리초(Sub-millisecond) 단위의 파싱 속도와 정교한 통계적 텍스트 분석 성능을 경험해 보세요. 타협 없는 브라우저 로컬 구동 방식을 통해 진정한 제로 지식(Zero-Knowledge) 보안 및 기술적 인프라 통제를 실현합니다.",
+      "home.about.longDesc": "DevToolz는 백엔드 엔지니어, 프론트엔드 개발자, AI 애플리케이션 빌더가 매일 마주하는 실무 작업을 한곳에서 처리할 수 있도록 25종 이상의 웹 유틸리티와 기술 가이드를 제공합니다. 민감한 API 응답이나 인증 토큰을 출처가 불분명한 여러 사이트에 붙여넣을 필요 없이, JSON 포맷팅·검증, JWT 클레임 디코딩, 정규표현식 테스트, 암호학적 난수·해시 생성, 이미지 압축, LLM 프롬프트 설계를 단일 워크스페이스에서 바로 수행할 수 있습니다.\n\n모든 도구는 브라우저 표준 Web API만을 사용해 기기 내부에서 로컬로 실행됩니다. 비밀번호와 해시 생성에는 Web Crypto API를, 이미지 최적화에는 HTML5 Canvas API를 활용하며, 입력 데이터가 외부 서버로 전송되지 않는다는 점은 브라우저 개발자 도구의 네트워크 탭에서 직접 확인할 수 있습니다.\n\n또한 각 도구 페이지의 실무 예시·FAQ와 기술 블로그를 통해 TypeScript 타입 설계, JWT 서명 검증 취약점, 정규식 백트래킹 방지, Unix 시간과 2038년 문제 등 개발 현장에서 바로 활용 가능한 심층 엔지니어링 자료를 함께 제공합니다.",
 
       "json.title": "JSON 정렬 및 검사기",
       "json.seoTitle": "JSON 정렬 및 검사기 | 무료 온라인 JSON Formatter & Validator",
@@ -2449,7 +2449,7 @@ const resources = {
       "nav.promptInjector": "プロンプト変数インジェクター",
       "promptInjector.pageTitle": "プロンプト変数インジェクター | DevToolz",
       "promptInjector.title": "プロンプト変数インジェクター",
-      "promptInjector.subtitle": "AIテンプレートに動的変数を注入します。",
+      "promptInjector.subtitle": "AIプロンプトテンプレートに動的変数を挿入し、一括でプロンプトを生成します。",
       "promptInjector.variables": "変数",
       "promptInjector.addVar": "変数を追加",
       "promptInjector.template": "テンプレート",
@@ -2649,7 +2649,7 @@ const resources = {
       "terms.content": "最終更新日：2026年4月27日\n\n1. 規約への同意\nDevToolz (https://www.zezelab.xyz) にアクセスし使用することにより、本規約および条件に拘束されることに同意したものとみなされます。これらの条件に従うことに同意しない場合は、本サービスをご利用にならないでください。\n\n2. サービスの説明\nDevToolzは、ウェブベースのグローバル開発者ユーティリティのコレクションを提供します。これらのツールは完全無料で提供されており、開発者の日々のワークフローを支援することを目的としています。当社は、予告なしにいつでもツールを変更または中止する権利を留保します。\n\n3. データのプライバシーとセキュリティ\nプライバシーポリシーに記載されている通り、当社のすべてのツールはブラウザ内でローカルに実行されます。お客様のローカルマシン上のデータのセキュリティについて、当社は責任を負いません。ただし、お客様の入力をサーバーに傍受、保存、送信しないことは保証いたします。\n\n4. 保証の否認\nサービスは、「現状有姿」および「利用可能な範囲」で提供され、明示的または黙示的を問わず、商品性、特定目的への適合性、または非侵害性の黙示の保証を含むがこれらに限定されない、いかなる種類の保証もありません。ツールにエラーがないこと、またはアクセスが継続的または中断されないことを保証するものではありません。\n\n5. 責任の制限\nDevToolzまたはその作成者は、本サイトで提供されるツールの使用または使用不能から生じるいかなる特別、偶発的、間接的、または結果的な損害（利益の損失、ビジネスの中断、情報の損失に対する損害を含むがこれらに限定されない）についても、いかなる場合でも責任を負いません。\n\n6. AdSenseとサードパーティのリンク\nDevToolzは、広告を表示するためにGoogle AdSenseを利用しています。これらの広告は、Googleおよびそのパートナーによって配信されます。当社は、これらの広告のコンテンツやリンク先のウェブサイトについて責任を負いません。",
       
       "contact.title": "お問い合わせ",
-      "contact.desc": "DevToolzチームへのご連絡。",
+      "contact.desc": "ツール追加のご要望や不具合報告、広告・提携に関するDevToolzチームへの連絡窓口です。",
       "contact.needHelp": "ヘルプが必要ですか？それともフィードバックがありますか？",
       "contact.formDesc": "当社は、ユーザーからのフィードバックやお問い合わせを収集するために、Googleフォームを利用しています。下のボタンをクリックして、新しいタブでお問い合わせフォームを開いてください。",
       "contact.openForm": "お問い合わせフォームを開く",
@@ -2765,7 +2765,7 @@ const resources = {
       "home.why.fast.desc": "WebAssembly (Wasm) と並列処理技術により、ミリ秒未満の実行速度 (sub-millisecond execution) を実現します。",
 
       "home.about.longTitle": "グローバル開発者のための究極のツールコレクション",
-      "home.about.longDesc": "DevToolzは、開発者、デザイナー、IT専門家の日々のタスクを合理化するために設計された、最先端のプライバシー優先(Privacy-First)プラットフォームです。WebAssembly (Wasm) やブラウザ組み込みの暗号化エンジン (window.crypto) といった高度なクライアントサイド処理(Client-Side Processing)アーキテクチャを活用し、10MB以上の大容量JSONペイロードの解析からロスレス画像圧縮アルゴリズムの適用まで、リソース集約型のあらゆる演算をローカル環境で安全に実行します。\n\n演算を個人のデバイスに分散させるPure JS local computationにより、ネットワーク遅延(Latency)を完全に排除し、APIトークンやソースコードなどの機密データの暗号論的セキュリティを保証します。外部サーバーへ一切データを送信することなく、ミリ秒未満(sub-millisecond)のパース速度と堅牢な統計的テキスト分析パフォーマンスを体験してください。妥協のないローカルDOM処理を使用することで、真のゼロ知識(Zero-Knowledge)プライバシーと圧倒的な技術的効率を提供します。",
+      "home.about.longDesc": "DevToolzは、バックエンドエンジニア、フロントエンド開発者、AIアプリケーション開発者が日々の開発作業を効率よく進められるよう設計された、25種類以上のブラウザ完結型ユーティリティと技術ガイドの統合プラットフォームです。機密性の高いAPIレスポンスや認証トークンを複数の外部サイトへ送信することなく、JSONの整形・検証、JWTクレーム解析、正規表現テスト、暗号論的UUID・ハッシュ生成、画像圧縮、LLMプロンプト設計を一つのワークスペースで安全に行えます。\n\nすべてのツールは標準Web API（パスワード生成やハッシュ計算におけるWeb Crypto API、画像圧縮におけるHTML5 Canvas APIなど）を用いて端末内のブラウザ上で実行されます。入力データが外部サーバーに送信されないことは、ブラウザの開発者ツールのネットワークタブからいつでも確認できます。\n\nまた、各ツールの実務例・FAQに加えて技術ブログでは、TypeScriptの契約駆動開発、JWTセキュリティの注意点、正規表現のバックトラッキング対策、Unixエポックと2038年問題など、現場でそのまま役立つ実践的な技術解説を継続的に公開しています。",
 
       "json.title": "JSON整形・バリデーター",
       "json.seoTitle": "JSON整形・バリデーター | 無料オンライン JSON Formatter & Validator",
@@ -3318,10 +3318,21 @@ const resources = {
   }
 };
 
+const getInitialLanguage = (): string => {
+  if (typeof window !== 'undefined') {
+    const firstSegment = window.location.pathname.split('/').filter(Boolean)[0];
+    if (firstSegment === 'ko' || firstSegment === 'ja') {
+      return firstSegment;
+    }
+  }
+  return 'en';
+};
+
 i18n
   .use(initReactI18next)
   .init({
     resources,
+    lng: getInitialLanguage(),
     fallbackLng: "en",
     keySeparator: false,
     interpolation: {

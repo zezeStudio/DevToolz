@@ -10,7 +10,7 @@ export const dataTools: ToolContentData[] = [
         ja: 'JSON整形・検証ツール - 無料オンラインJSONフォーマッター'
       },
       description: {
-        en: 'Free online JSON Formatter and Validator. Beautify minified JSON, fix syntax errors with exact line pointers, and inspect API responses securely in your browser.',
+        en: 'Free online JSON Formatter and Validator. Beautify minified JSON, pinpoint syntax errors by line, and inspect API responses in your browser.',
         ko: '한 줄로 압축된 복잡한 JSON 데이터를 읽기 쉽게 자동 정렬하고 문법 오류 위치를 즉시 찾아주는 무료 웹 도구입니다. 100% 브라우저 처리로 데이터 유출 걱정 없이 안전합니다.',
         ja: '圧縮されたJSONデータを瞬時に見やすくインデント整形・構文チェックできる無料Webツール。完全ブラウザ完結でデータ送信なし。'
       }

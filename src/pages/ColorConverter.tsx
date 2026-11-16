@@ -741,8 +741,6 @@ export function ColorConverter() {
             </div>
             <div className="leading-relaxed">
               <Markdown>{t('color.longDesc.p3')}</Markdown>
-              <div className="mt-4"><Markdown>{t('color.longDesc.p4')}</Markdown></div>
-              <div className="mt-4"><Markdown>{t('color.longDesc.p5')}</Markdown></div>
             </div>
           </div>
         </div>

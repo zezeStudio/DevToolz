@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Link, useParams, useLocation } from 'react-router-dom';
-import { Code2, Key, Type, ArrowRight, Binary, Link as LinkIcon, Search, Shield, Terminal, FileText, FileJson, Palette, Fingerprint, Hash, Clock, QrCode, FileDiff, Image as ImageIcon, Bot, Braces, Layers, Calculator, Star, PinOff, Activity, TrendingUp } from 'lucide-react';
+import { Code2, Key, Type, ArrowRight, Binary, Link as LinkIcon, Search, Shield, Terminal, FileText, FileJson, Palette, Fingerprint, Hash, Clock, QrCode, FileDiff, Image as ImageIcon, Bot, Braces, Layers, Calculator, Star, PinOff, Activity, TrendingUp, BookOpen } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { useTranslation } from 'react-i18next';
 import { useFavorites } from '../hooks/useFavorites';
@@ -8,6 +8,7 @@ import { FavoriteButton } from '../components/FavoriteButton';
 import { useToolUsage } from '../hooks/useToolUsage';
 import { useShortcuts } from '../components/ShortcutProvider';
 import { SEARCHABLE_TOOLS } from '../data/searchTools';
+import { blogArticlesMeta, BlogLang } from '../data/blogMeta';
 
 function KakaoAd({
   unit = 'DAN-bjHuQZDtMivOytId',
@@ -869,6 +870,66 @@ export function Home() {
             </div>
           </div>
         </div>
+
+        {/* Featured Engineering Guides Section */}
+        {(() => {
+          const guideLang: BlogLang = currentLang === 'ko' || currentLang === 'ja' ? currentLang : 'en';
+          const guidePrefix = guideLang === 'en' ? '' : `/${guideLang}`;
+          const sectionTitle =
+            guideLang === 'ko'
+              ? '엔지니어링 블로그 & 기술 가이드'
+              : guideLang === 'ja'
+                ? '技術ブログ・実践ガイド'
+                : 'Engineering Guides & Technical Articles';
+          const viewAllLabel =
+            guideLang === 'ko'
+              ? '전체 기술 아티클 보기'
+              : guideLang === 'ja'
+                ? 'すべての技術記事を見る'
+                : 'View all articles';
+
+          return (
+            <section className="mt-20">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div className="flex items-center">
+                  <BookOpen className="h-6 w-6 text-blue-600 dark:text-blue-400 mr-3 shrink-0" />
+                  <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+                    {sectionTitle}
+                  </h2>
+                </div>
+                <Link
+                  to={`${guidePrefix}/blog`}
+                  className="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  <span>{viewAllLabel}</span>
+                  <ArrowRight className="w-4 h-4 ml-1" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {blogArticlesMeta.slice(0, 6).map((article) => (
+                  <Link
+                    key={article.id}
+                    to={`${guidePrefix}/blog/${article.id}`}
+                    className="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-600/50 transition-all flex flex-col"
+                  >
+                    <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
+                      <span className="font-semibold text-blue-600 dark:text-blue-400">
+                        {article.category[guideLang]}
+                      </span>
+                      <span>{article.readTime[guideLang]}</span>
+                    </div>
+                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                      {article.title[guideLang]}
+                    </h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
+                      {article.excerpt[guideLang]}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          );
+        })()}
 
         {/* SEO Detailed Text Block */}
         <div className="mt-16 text-left px-4 md:px-8 max-w-4xl mx-auto">

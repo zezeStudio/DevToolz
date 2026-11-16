@@ -1,167 +1,149 @@
-import React from 'react';
-import { useTranslation } from 'react-i18next';
+import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { BookOpen, Calendar, Clock, ChevronRight } from 'lucide-react';
+import { BookOpen, Calendar, Clock, ChevronRight, Layers } from 'lucide-react';
 import { SEO } from '../components/SEO';
+import { blogArticlesMeta, BlogLang } from '../data/blogMeta';
 
-interface BlogPostType {
-  id: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
-}
+const blogPageCopy: Record<BlogLang, {
+  seoTitle: string;
+  seoDesc: string;
+  heading: string;
+  subtitle: string;
+  allCategories: string;
+  readMore: string;
+}> = {
+  en: {
+    seoTitle: 'Engineering Blog & Technical Guides | DevToolz',
+    seoDesc: 'In-depth engineering articles on TypeScript interfaces, JWT security, regular expressions, Web Crypto entropy, and LLM prompt architecture.',
+    heading: 'DevToolz Engineering Blog',
+    subtitle: 'Original technical guides, security deep dives, and practical architecture notes written for web engineers and AI builders.',
+    allCategories: 'All Topics',
+    readMore: 'Read Full Article',
+  },
+  ko: {
+    seoTitle: '엔지니어링 블로그 & 기술 가이드 | DevToolz',
+    seoDesc: 'TypeScript 인터페이스, JWT 보안, 정규표현식 백트래킹, Web Crypto 엔트로피 및 LLM 프롬프트 설계에 대한 실무 기술 아티클.',
+    heading: 'DevToolz 기술 블로그',
+    subtitle: '웹 개발자와 AI 엔지니어를 위한 실무 아키텍처, 보안 점검 가이드, 알고리즘 심층 해설을 제공합니다.',
+    allCategories: '전체 주제',
+    readMore: '전체 글 읽기',
+  },
+  ja: {
+    seoTitle: '技術ブログ & エンジニアリングガイド | DevToolz',
+    seoDesc: 'TypeScript設計、JWTセキュリティ、正規表現バックトラッキング対策、Web Crypto、LLMプロンプト設計の実践的技術記事。',
+    heading: 'DevToolz 技術ブログ',
+    subtitle: 'WebエンジニアとAI開発者のためのアーキテクチャ解説、セキュリティ実践ガイド、アルゴリズム深掘り記事を掲載しています。',
+    allCategories: 'すべて',
+    readMore: '記事を読む',
+  },
+};
 
 export function Blog() {
-  const { t } = useTranslation();
   const { lang = 'en' } = useParams();
+  const currentLang: BlogLang = lang === 'ko' || lang === 'ja' ? lang : 'en';
+  const langPrefix = currentLang === 'en' ? '' : `/${currentLang}`;
+  const copy = blogPageCopy[currentLang];
 
-    const posts: BlogPostType[] = [
-    {
-      id: 'why-typescript-interfaces-matter',
-      title: t('blog.why-default.title'),
-      excerpt: t('blog.why-default.excerpt'),
-      date: '2026-05-20',
-      readTime: '6 min read'
-    },
-    {
-      id: 'regex-mastery-for-developers',
-      title: t('blog.regex.title'),
-      excerpt: t('blog.regex.excerpt'),
-      date: '2026-05-18',
-      readTime: '8 min read'
-    },
-    {
-      id: 'secure-password-generation',
-      title: t('blog.crypto.title'),
-      excerpt: t('blog.crypto.excerpt'),
-      date: '2026-05-15',
-      readTime: '7 min read'
-    },
-    {
-      id: 'jwt-security-principles',
-      title: t('blog.jwt.title'),
-      excerpt: t('blog.jwt.excerpt'),
-      date: '2026-05-14',
-      readTime: '8 min read'
-    },
-    {
-      id: 'understanding-base64',
-      title: t('blog.base64.title'),
-      excerpt: t('blog.base64.excerpt'),
-      date: '2026-05-12',
-      readTime: '5 min read'
-    },
-    {
-      id: 'webassembly-and-local-processing',
-      title: t('blog.wasm.title'),
-      excerpt: t('blog.wasm.excerpt'),
-      date: '2026-05-10',
-      readTime: '5 min read'
-    },
-    {
-      id: 'json-parsing-strategies',
-      title: t('blog.json.title'),
-      excerpt: t('blog.json.excerpt'),
-      date: '2026-05-08',
-      readTime: '6 min read'
-    },
-    {
-      id: 'prompt-engineering-best-practices',
-      title: t('blog.prompt.title'),
-      excerpt: t('blog.prompt.excerpt'),
-      date: '2026-05-05',
-      readTime: '9 min read'
-    },
-    {
-      id: 'uuid-version-differences',
-      title: t('blog.uuid.title'),
-      excerpt: t('blog.uuid.excerpt'),
-      date: '2026-05-03',
-      readTime: '4 min read'
-    },
-    {
-      id: 'diff-algorithms-explained',
-      title: t('blog.diff.title'),
-      excerpt: t('blog.diff.excerpt'),
-      date: '2026-05-01',
-      readTime: '11 min read'
-    },
-    {
-      id: 'optimizing-web-apps',
-      title: t('blog.react.title'),
-      excerpt: t('blog.react.excerpt'),
-      date: '2026-04-28',
-      readTime: '7 min read'
-    },
-    {
-      id: 'regex-performance-backtracking',
-      title: t('blog.backtrack.title'),
-      excerpt: t('blog.backtrack.excerpt'),
-      date: '2026-04-22',
-      readTime: '6 min read'
-    },
-    {
-      id: 'understanding-unix-epoch',
-      title: t('blog.unix.title'),
-      excerpt: t('blog.unix.excerpt'),
-      date: '2026-04-18',
-      readTime: '5 min read'
-    },
-    {
-      id: 'the-math-behind-qr-codes',
-      title: t('blog.qr.title'),
-      excerpt: t('blog.qr.excerpt'),
-      date: '2026-04-12',
-      readTime: '8 min read'
-    }
-  ];
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+
+  const categories = useMemo(() => {
+    const seen = new Set<string>();
+    blogArticlesMeta.forEach((post) => seen.add(post.category[currentLang]));
+    return Array.from(seen);
+  }, [currentLang]);
+
+  const visiblePosts = useMemo(() => {
+    if (selectedCategory === 'ALL') return blogArticlesMeta;
+    return blogArticlesMeta.filter((post) => post.category[currentLang] === selectedCategory);
+  }, [selectedCategory, currentLang]);
 
   return (
     <div className="max-w-5xl mx-auto space-y-8">
-      <SEO 
-        title="Tech Blog & Articles | DevToolz"
-        description="Read our latest articles on web development, TypeScript, productivity, and software engineering best practices."
-        url={`/${lang === 'en' ? '' : lang + '/'}blog`}
+      <SEO
+        title={copy.seoTitle}
+        description={copy.seoDesc}
+        url={`${langPrefix}/blog`}
         applicationCategory="BlogPosting"
       />
 
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">DevToolz Tech Blog</h1>
-        <p className="mt-2 text-slate-600 dark:text-slate-400">
-          In-depth technical articles, tutorials, and best practices for developers. Deep dive into algorithms, web APIs, and engineering solutions.
+      <div className="border-b border-slate-200 dark:border-slate-700 pb-6">
+        <div className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">
+          <BookOpen className="w-4 h-4" />
+          <span>DevToolz Knowledge Base</span>
+        </div>
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{copy.heading}</h1>
+        <p className="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed">
+          {copy.subtitle}
         </p>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory('ALL')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              selectedCategory === 'ALL'
+                ? 'bg-blue-600 text-white'
+                : 'bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+            }`}
+          >
+            {copy.allCategories} ({blogArticlesMeta.length})
+          </button>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                selectedCategory === cat
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {posts.map((post) => (
-          <article key={post.id} className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col items-start p-6">
-            <div className="flex items-center text-sm text-slate-500 dark:text-slate-400 mb-4 space-x-4">
+        {visiblePosts.map((post) => (
+          <article
+            key={post.id}
+            className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col items-start p-6"
+          >
+            <div className="flex flex-wrap items-center text-xs text-slate-500 dark:text-slate-400 mb-3 gap-x-4 gap-y-1">
+              <span className="inline-flex items-center font-semibold text-blue-600 dark:text-blue-400">
+                <Layers className="w-3.5 h-3.5 mr-1" />
+                {post.category[currentLang]}
+              </span>
               <span className="flex items-center">
-                <Calendar className="w-4 h-4 mr-1.5" />
+                <Calendar className="w-3.5 h-3.5 mr-1" />
                 {post.date}
               </span>
               <span className="flex items-center">
-                <Clock className="w-4 h-4 mr-1.5" />
-                {post.readTime}
+                <Clock className="w-3.5 h-3.5 mr-1" />
+                {post.readTime[currentLang]}
               </span>
             </div>
-            
+
             <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2 leading-tight">
-              <Link to={`/${lang}/blog/${post.id}`} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                {post.title}
+              <Link
+                to={`${langPrefix}/blog/${post.id}`}
+                className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              >
+                {post.title[currentLang]}
               </Link>
             </h2>
-            
-            <p className="text-slate-600 dark:text-slate-400 mb-6 flex-grow">
-              {post.excerpt}
+
+            <p className="text-slate-600 dark:text-slate-400 mb-6 flex-grow text-sm leading-relaxed">
+              {post.excerpt[currentLang]}
             </p>
-            
-            <Link 
-              to={`/${lang}/blog/${post.id}`}
+
+            <Link
+              to={`${langPrefix}/blog/${post.id}`}
               className="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 mt-auto"
             >
-              Read Full Article <ChevronRight className="w-4 h-4 ml-1" />
+              {copy.readMore} <ChevronRight className="w-4 h-4 ml-1" />
             </Link>
           </article>
         ))}

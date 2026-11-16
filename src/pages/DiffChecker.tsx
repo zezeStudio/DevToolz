@@ -287,8 +287,6 @@ export function DiffChecker() {
         <p>{t('diff.longDesc.p1')}</p>
         <p>{t('diff.longDesc.p2')}</p>
         <p>{t('diff.longDesc.p3')}</p>
-          <p className="mt-4 leading-relaxed">{t('diff.longDesc.p4')}</p>
-          <p className="mt-4 leading-relaxed">{t('diff.longDesc.p5')}</p>
       </div>
 
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}
