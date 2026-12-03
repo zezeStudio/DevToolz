@@ -719,16 +719,18 @@ function createStaticPage(route, lang) {
     `<script type="application/ld+json" data-static-seo="true">\n${formattedJsonLd}\n</script>`
   );
 
-  const noscriptHtml = staticHtml
-    .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
-    .replace(/<\/h1>/gi, '</h2>');
+  const noscriptNotices = {
+    en: 'JavaScript is recommended to run the interactive tools on DevToolz.',
+    ko: '인터랙티브 개발자 도구 기능을 사용하려면 브라우저에서 JavaScript를 활성화해 주세요.',
+    ja: '対話型の開発者ツール機能を利用するには、ブラウザでJavaScriptを有効にしてください。'
+  };
   newHtml = newHtml.replace(
     /<div id="root"><\/div>/,
     `<div id="root"><main id="static-content" class="static-seo-container">\n${staticHtml}\n</main></div>`
   );
   newHtml = newHtml.replace(
     /<noscript>[\s\S]*?<\/noscript>/,
-    `<noscript>\n<div class="static-seo-container">\n${noscriptHtml}\n</div>\n</noscript>`
+    `<noscript><p class="static-seo-container">${noscriptNotices[langKey]}</p></noscript>`
   );
 
   fs.writeFileSync(path.join(dir, 'index.html'), newHtml);
@@ -748,10 +750,6 @@ function create404Page() {
       </ul>
     </article>
   `;
-  const noscriptHtml = staticHtml
-    .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
-    .replace(/<\/h1>/gi, '</h2>');
-
   let html404 = baseHtml;
   html404 = html404.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
   html404 = html404.replace(/<meta name="robots" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="robots" content="noindex, nofollow" data-static-seo="true" />`);
@@ -770,7 +768,7 @@ function create404Page() {
   );
   html404 = html404.replace(
     /<noscript>[\s\S]*?<\/noscript>/,
-    `<noscript>\n<div class="static-seo-container">\n${noscriptHtml}\n</div>\n</noscript>`
+    `<noscript><p class="static-seo-container">JavaScript is recommended to browse DevToolz.</p></noscript>`
   );
 
   fs.writeFileSync(path.join(__dirname, 'dist', '404.html'), html404);
