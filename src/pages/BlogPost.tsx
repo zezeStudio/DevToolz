@@ -102,13 +102,14 @@ export function BlogPost() {
       <SEO
         title={`${displayTitle} | DevToolz`}
         description={displayDesc}
-        url={`${langPrefix}/blog/${id}`}
+        url={`${langPrefix}/blog/${id}/`}
         applicationCategory="BlogPosting"
+        datePublished={meta.date}
       />
 
       <div className="mb-8">
         <Link
-          to={`${langPrefix}/blog`}
+          to={`${langPrefix}/blog/`}
           className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors mb-6"
         >
           <ChevronLeft className="w-4 h-4 mr-1" />
@@ -155,7 +156,7 @@ export function BlogPost() {
             {meta.relatedTools.map((tool) => (
               <Link
                 key={tool.id}
-                to={`${langPrefix}/${tool.id}`}
+                to={`${langPrefix}/${tool.id}/`}
                 className="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-colors"
               >
                 <span className="font-semibold text-slate-900 dark:text-white text-sm">

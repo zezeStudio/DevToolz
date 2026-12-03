@@ -7,14 +7,16 @@ import { SEO } from '../components/SEO';
 export function NotFound() {
   const { t } = useTranslation();
   const { lang } = useParams();
-  const currentLang = lang || 'en';
+  const currentLang = lang === 'ko' || lang === 'ja' ? lang : 'en';
+  const langPrefix = currentLang === 'en' ? '' : `/${currentLang}`;
+  const homePath = langPrefix ? `${langPrefix}/` : '/';
 
   return (
     <>
       <SEO 
         title={`${t('notfound.title')} - DevToolz`}
         description={t('notfound.desc')}
-        url={`/${currentLang}/404`}
+        url={`${langPrefix}/404/`}
         noindex={true}
       />
 
@@ -33,7 +35,7 @@ export function NotFound() {
         </p>
 
         <Link 
-          to={`/${currentLang}`}
+          to={homePath}
           className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-emerald-600 hover:bg-emerald-700 md:py-4 md:text-lg md:px-8 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"
         >
           <ArrowLeft className="mr-2 h-5 w-5" />

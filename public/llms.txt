@@ -1,0 +1,75 @@
+# DevToolz
+
+> DevToolz (https://www.zezelab.xyz/) provides 28+ free, privacy-first browser-based developer utilities, cryptographic tools, and AI/LLM prompt engineering utilities. Every utility executes 100% locally in the user's web browser via standard Web APIs (Web Crypto API, HTML5 Canvas API, and Web Workers) without transmitting source code, tokens, or payloads to external servers.
+
+## Key Facts & Trust Guarantees
+- Canonical Domain: https://www.zezelab.xyz/
+- Execution Model: 100% client-side local computation; zero server-side payload logging or upload
+- Standards Compliance: RFC 8259 (JSON), RFC 9562 / RFC 4122 (UUID), RFC 7519 (JWT), RFC 3986 (URL encoding), W3C Web Crypto API
+- Supported Languages:
+  - English (Default): https://www.zezelab.xyz/
+  - Korean (한국어): https://www.zezelab.xyz/ko/
+  - Japanese (日本語): https://www.zezelab.xyz/ja/
+- Sitemap: https://www.zezelab.xyz/sitemap.xml
+- Contact: support@zezelab.xyz
+
+## AI & LLM Engineering Tools
+- [LLM Token Counter](https://www.zezelab.xyz/token-counter/): Calculate exact token counts and estimated API inference costs across OpenAI GPT-4o, Anthropic Claude, and Google Gemini models in real time.
+- [LLM Context Optimizer](https://www.zezelab.xyz/llm-optimizer/): Format multiple source files, directory structures, and system instructions into a single token-efficient Markdown prompt.
+- [Prompt Wrapper](https://www.zezelab.xyz/prompt-wrapper/): Structure raw instructions into XML tags (`instructions`, `context`, `constraints`) or Markdown following Anthropic Claude and OpenAI best practices.
+- [RAG Chunking Simulator](https://www.zezelab.xyz/chunking-simulator/): Simulate and visualize RAG text chunking strategies with character/token sizes, overlap percentages, and recursive splitters.
+- [System Prompt Generator](https://www.zezelab.xyz/system-prompt/): Craft production system prompts with strict personas, tone rules, JSON output constraints, and safety rules.
+- [Prompt Variable Injector](https://www.zezelab.xyz/prompt-variable-injector/): Interpolate dynamic variables like `{{username}}` or `{{context}}` into prompt templates with real-time preview and batch generation.
+- [Prompt Token Splitter](https://www.zezelab.xyz/prompt-token-splitter/): Split long documents, logs, and codebases into sequential token-safe prompts with continuum headers and overlap.
+- [LLM Parameter Playground](https://www.zezelab.xyz/llm-parameter-playground/): Interactive visual simulator for Temperature, Top-P nucleus sampling, Top-K, and frequency/presence penalties.
+- [XML Guardrail Generator](https://www.zezelab.xyz/xml-guardrail-generator/): Generate safety guardrails, refusal triggers, and anti-hallucination XML rules for production LLM deployments.
+- [Few-Shot Prompt Builder](https://www.zezelab.xyz/few-shot-builder/): Build and format Few-Shot input/output example pairs in XML, JSON, or Markdown formats.
+- [Function Calling Builder](https://www.zezelab.xyz/function-calling-builder/): Visually define function parameters and JSON Schemas to generate OpenAI, Anthropic Claude, and Gemini tool calling payloads.
+- [JSON Schema Generator](https://www.zezelab.xyz/json-schema-generator/): Generate strict JSON Schema (Draft-07 / Draft-2020-12) definitions for OpenAI and Gemini Structured Outputs.
+- [JSON to TypeScript Converter](https://www.zezelab.xyz/json-to-ts/): Instantly convert raw JSON payloads into clean, type-safe TypeScript interfaces and types.
+
+## Developer & Data Tools
+- [JSON Formatter & Validator](https://www.zezelab.xyz/json-formatter/): Beautify, minify, auto-repair, and validate JSON payloads with line-level syntax errors, tree view, YAML conversion, and PII masking.
+- [Base64 Encoder / Decoder](https://www.zezelab.xyz/base64-converter/): Convert UTF-8 text, files, and binary data to standard or URL-safe Base64 and decode back locally.
+- [URL Encoder / Decoder](https://www.zezelab.xyz/url-encoder/): Percent-encode special URL characters and decode query parameters according to RFC 3986.
+- [JWT Decoder](https://www.zezelab.xyz/jwt-decoder/): Decode and inspect JSON Web Token headers, claims, and expiration timestamps without uploading secrets.
+- [UUID Generator](https://www.zezelab.xyz/uuid-generator/): Generate cryptographically random RFC-compliant UUIDs with batch output, formatting toggles, and export.
+- [Diff Checker](https://www.zezelab.xyz/diff-checker/): Compare two text files, code snippets, or JSON documents side-by-side or inline using Myers diff highlighting.
+- [Regex Tester](https://www.zezelab.xyz/regex-tester/): Test and debug regular expressions with real-time match highlighting, capture group extraction, and flag toggles.
+- [Unix Timestamp Converter](https://www.zezelab.xyz/unix-timestamp/): Convert Unix epoch timestamps (seconds and milliseconds) between UTC, local time, and ISO 8601 dates.
+
+## Text & Markdown Tools
+- [Text Analyzer](https://www.zezelab.xyz/text-analyzer/): Measure character count (with/without spaces), word count, UTF-8 byte size, reading time, and keyword density.
+- [Markdown Editor](https://www.zezelab.xyz/markdown-editor/): Write and preview GitHub Flavored Markdown (GFM) with live split-screen rendering and HTML/Markdown export.
+
+## Design & Media Utilities
+- [Color Converter](https://www.zezelab.xyz/color-converter/): Convert colors across HEX, RGB, HSL, and CMYK with WCAG contrast ratio analysis and CSS output.
+- [QR Code Generator](https://www.zezelab.xyz/qr-code/): Generate customizable QR codes for URLs, Wi-Fi, and text with error correction levels and PNG/SVG download.
+- [Image Compressor](https://www.zezelab.xyz/image-compressor/): Compress PNG, JPEG, and WebP images locally in browser memory via HTML5 Canvas API.
+
+## Security & Cryptography Tools
+- [Password Generator](https://www.zezelab.xyz/password-generator/): Generate high-entropy random passwords using browser Web Crypto CSPRNG (`crypto.getRandomValues`).
+- [Hash Generator](https://www.zezelab.xyz/hash-generator/): Compute MD5, SHA-1, SHA-256, and SHA-512 cryptographic digests locally in real time.
+
+## Engineering Blog & Documentation
+- [Engineering Blog Index](https://www.zezelab.xyz/blog/): Technical articles on TypeScript contracts, regex backtracking, JWT architecture, cryptography, and LLM prompt engineering.
+- [Why TypeScript Interfaces Matter](https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/)
+- [Regular Expressions Mastery for Developers](https://www.zezelab.xyz/blog/regex-mastery-for-developers/)
+- [Cryptographic Entropy and Secure Password Generation](https://www.zezelab.xyz/blog/secure-password-generation/)
+- [JSON Web Token (JWT) Security Principles](https://www.zezelab.xyz/blog/jwt-security-principles/)
+- [Deep Dive into Base64 & Base64URL Encoding](https://www.zezelab.xyz/blog/understanding-base64/)
+- [The Future of Browser Compute: WebAssembly and Privacy](https://www.zezelab.xyz/blog/webassembly-and-local-processing/)
+- [Resilient JSON Parsing & Schema Validation Strategies](https://www.zezelab.xyz/blog/json-parsing-strategies/)
+- [System Prompt Engineering Best Practices for Production AI](https://www.zezelab.xyz/blog/prompt-engineering-best-practices/)
+- [Understanding UUID Versions: v1, v4, v7 and Database Performance](https://www.zezelab.xyz/blog/uuid-version-differences/)
+- [How Diff Algorithms Work: Myers Algorithm](https://www.zezelab.xyz/blog/diff-algorithms-explained/)
+- [Modern Front-End Web Application Performance Optimization](https://www.zezelab.xyz/blog/optimizing-web-apps/)
+- [Avoiding Catastrophic Backtracking in Regular Expressions](https://www.zezelab.xyz/blog/regex-performance-backtracking/)
+- [The Unix Timestamp: 1970 Epoch and Year 2038 Problem](https://www.zezelab.xyz/blog/understanding-unix-epoch/)
+- [The Mathematics and Reed-Solomon Error Correction of QR Codes](https://www.zezelab.xyz/blog/the-math-behind-qr-codes/)
+
+## Core & Legal Pages
+- [About DevToolz](https://www.zezelab.xyz/about/): Architecture, RFC compliance standards, and privacy-first philosophy.
+- [Contact Us](https://www.zezelab.xyz/contact/): Support channels and feedback form (`support@zezelab.xyz`).
+- [Privacy Policy](https://www.zezelab.xyz/privacy/): Client-side processing guarantees, analytics, and ad cookie disclosures.
+- [Terms of Service](https://www.zezelab.xyz/terms/): Usage terms and client-side verification responsibilities.

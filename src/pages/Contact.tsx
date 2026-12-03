@@ -173,13 +173,13 @@ export function Contact() {
           {details.quickLinksTitle}
         </span>
         <div className="flex flex-wrap gap-4 text-sm">
-          <Link to={`${langPrefix}/about`} className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+          <Link to={`${langPrefix}/about/`} className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
             {details.aboutLink}
           </Link>
-          <Link to={`${langPrefix}/privacy`} className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+          <Link to={`${langPrefix}/privacy/`} className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
             {details.privacyLink}
           </Link>
-          <Link to={`${langPrefix}/terms`} className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+          <Link to={`${langPrefix}/terms/`} className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
             {details.termsLink}
           </Link>
         </div>

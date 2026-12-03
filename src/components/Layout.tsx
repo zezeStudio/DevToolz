@@ -1,89 +1,106 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { Outlet, Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Code2, Key, Type, Home, Menu, X, Globe, Binary, Link as LinkIcon, FileJson, Palette, FileText, Fingerprint, Hash, Clock, QrCode, Search, Sun, Moon, FileDiff, Image as ImageIcon, Bot, Braces, Layers, Terminal, BookOpen, Heart, Keyboard } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../lib/utils';
 import { useTheme } from './ThemeProvider';
-import { CookieConsent } from './CookieConsent';
 import { Breadcrumbs } from './Breadcrumbs';
 import { GlobalSearch } from './GlobalSearch';
-import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
 import { useShortcuts } from './ShortcutProvider';
 import { useRouteToolUsageTracker } from '../hooks/useToolUsage';
 
+const CookieConsent = lazy(() =>
+  import('./CookieConsent').then((m) => ({ default: m.CookieConsent }))
+);
+const KeyboardShortcutsModal = lazy(() =>
+  import('./KeyboardShortcutsModal').then((m) => ({ default: m.KeyboardShortcutsModal }))
+);
+
 export function Layout() {
   const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
+  const [shouldRenderCookieBanner, setShouldRenderCookieBanner] = React.useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { lang } = useParams();
   const { t, i18n } = useTranslation();
   const { theme, setTheme } = useTheme();
-  const { toggleHelp } = useShortcuts();
+  const { toggleHelp, isHelpOpen } = useShortcuts();
 
   useRouteToolUsageTracker();
 
-  const currentLang = lang || 'en';
+  React.useEffect(() => {
+    try {
+      if (localStorage.getItem('devtoolz-cookie-consent')) return;
+    } catch {
+      return;
+    }
+    const timer = window.setTimeout(() => setShouldRenderCookieBanner(true), 250);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const currentLang = lang === 'ko' || lang === 'ja' ? lang : 'en';
   const basePath = currentLang === 'en' ? '' : `/${currentLang}`;
+  const homePath = basePath ? `${basePath}/` : '/';
 
   const navGroups = [
     {
       group: t('home.category.home') || 'Home',
       items: [
-        { name: t('nav.home'), path: basePath || '/', icon: Home }
+        { name: t('nav.home'), path: homePath, icon: Home }
       ]
     },
     {
       group: t('home.category.ai') || 'AI Tools',
       items: [
-        { name: t('nav.functionBuilder') || 'Function Payload Builder', path: `${basePath}/function-calling-builder`, icon: Bot },
-        { name: t('nav.jsonSchema') || 'JSON Schema Generator', path: `${basePath}/json-schema-generator`, icon: Bot },
-        { name: t('nav.jsonTs') || 'JSON to TS', path: `${basePath}/json-to-ts`, icon: Bot },
-        { name: t('nav.tokenCounter') || 'Token Counter', path: `${basePath}/token-counter`, icon: Terminal },
-        { name: t('nav.llmOptimizer'), path: `${basePath}/llm-optimizer`, icon: Bot },
-        { name: t('nav.promptWrapper'), path: `${basePath}/prompt-wrapper`, icon: Braces },
-        { name: t('nav.chunkingSimulator'), path: `${basePath}/chunking-simulator`, icon: Layers },
-        { name: t('nav.systemPrompt'), path: `${basePath}/system-prompt`, icon: Terminal },
-        { name: t('nav.promptInjector') || 'Prompt Injector', path: `${basePath}/prompt-variable-injector`, icon: Terminal },
-        { name: t('nav.promptSplitter') || 'Prompt Splitter', path: `${basePath}/prompt-token-splitter`, icon: Layers },
-        { name: t('nav.llmPlayground') || 'LLM Playground', path: `${basePath}/llm-parameter-playground`, icon: Terminal },
-        { name: t('nav.xmlGuardrail') || 'XML Guardrail', path: `${basePath}/xml-guardrail-generator`, icon: Terminal },
-        { name: t('nav.fewShotBuilder') || 'Few-Shot Builder', path: `${basePath}/few-shot-builder`, icon: Terminal },
+        { name: t('nav.functionBuilder') || 'Function Payload Builder', path: `${basePath}/function-calling-builder/`, icon: Bot },
+        { name: t('nav.jsonSchema') || 'JSON Schema Generator', path: `${basePath}/json-schema-generator/`, icon: Bot },
+        { name: t('nav.jsonTs') || 'JSON to TS', path: `${basePath}/json-to-ts/`, icon: Bot },
+        { name: t('nav.tokenCounter') || 'Token Counter', path: `${basePath}/token-counter/`, icon: Terminal },
+        { name: t('nav.llmOptimizer'), path: `${basePath}/llm-optimizer/`, icon: Bot },
+        { name: t('nav.promptWrapper'), path: `${basePath}/prompt-wrapper/`, icon: Braces },
+        { name: t('nav.chunkingSimulator'), path: `${basePath}/chunking-simulator/`, icon: Layers },
+        { name: t('nav.systemPrompt'), path: `${basePath}/system-prompt/`, icon: Terminal },
+        { name: t('nav.promptInjector') || 'Prompt Injector', path: `${basePath}/prompt-variable-injector/`, icon: Terminal },
+        { name: t('nav.promptSplitter') || 'Prompt Splitter', path: `${basePath}/prompt-token-splitter/`, icon: Layers },
+        { name: t('nav.llmPlayground') || 'LLM Playground', path: `${basePath}/llm-parameter-playground/`, icon: Terminal },
+        { name: t('nav.xmlGuardrail') || 'XML Guardrail', path: `${basePath}/xml-guardrail-generator/`, icon: Terminal },
+        { name: t('nav.fewShotBuilder') || 'Few-Shot Builder', path: `${basePath}/few-shot-builder/`, icon: Terminal },
       ]
     },
     {
       group: t('home.category.developer') || 'Developer Tools',
       items: [
-        { name: t('nav.json'), path: `${basePath}/json-formatter`, icon: Code2 },
-        { name: t('nav.base64'), path: `${basePath}/base64-converter`, icon: Binary },
-        { name: t('nav.url'), path: `${basePath}/url-encoder`, icon: LinkIcon },
-        { name: t('nav.jwt'), path: `${basePath}/jwt-decoder`, icon: FileJson },
-        { name: t('nav.uuid'), path: `${basePath}/uuid-generator`, icon: Fingerprint },
-        { name: t('nav.unix'), path: `${basePath}/unix-timestamp`, icon: Clock },
-        { name: t('nav.regex'), path: `${basePath}/regex-tester`, icon: Search },
-        { name: t('nav.diff'), path: `${basePath}/diff-checker`, icon: FileDiff },
+        { name: t('nav.json'), path: `${basePath}/json-formatter/`, icon: Code2 },
+        { name: t('nav.base64'), path: `${basePath}/base64-converter/`, icon: Binary },
+        { name: t('nav.url'), path: `${basePath}/url-encoder/`, icon: LinkIcon },
+        { name: t('nav.jwt'), path: `${basePath}/jwt-decoder/`, icon: FileJson },
+        { name: t('nav.uuid'), path: `${basePath}/uuid-generator/`, icon: Fingerprint },
+        { name: t('nav.unix'), path: `${basePath}/unix-timestamp/`, icon: Clock },
+        { name: t('nav.regex'), path: `${basePath}/regex-tester/`, icon: Search },
+        { name: t('nav.diff'), path: `${basePath}/diff-checker/`, icon: FileDiff },
       ]
     },
     {
       group: t('home.category.text') || 'Text & Formatting',
       items: [
-        { name: t('nav.text'), path: `${basePath}/text-analyzer`, icon: Type },
-        { name: t('nav.markdown'), path: `${basePath}/markdown-editor`, icon: FileText },
+        { name: t('nav.text'), path: `${basePath}/text-analyzer/`, icon: Type },
+        { name: t('nav.markdown'), path: `${basePath}/markdown-editor/`, icon: FileText },
       ]
     },
     {
       group: 'Article & Guide',
       items: [
-        { name: 'Tech Blog', path: `${basePath}/blog`, icon: BookOpen }
+        { name: 'Tech Blog', path: `${basePath}/blog/`, icon: BookOpen }
       ]
     },
     {
       group: t('home.category.design') || 'Design & Security',
       items: [
-        { name: t('nav.color'), path: `${basePath}/color-converter`, icon: Palette },
-        { name: t('nav.qr'), path: `${basePath}/qr-code`, icon: QrCode },
-        { name: t('nav.imageCompressor'), path: `${basePath}/image-compressor`, icon: ImageIcon },
-        { name: t('nav.password'), path: `${basePath}/password-generator`, icon: Key },
-        { name: t('nav.hash'), path: `${basePath}/hash-generator`, icon: Hash },
+        { name: t('nav.color'), path: `${basePath}/color-converter/`, icon: Palette },
+        { name: t('nav.qr'), path: `${basePath}/qr-code/`, icon: QrCode },
+        { name: t('nav.imageCompressor'), path: `${basePath}/image-compressor/`, icon: ImageIcon },
+        { name: t('nav.password'), path: `${basePath}/password-generator/`, icon: Key },
+        { name: t('nav.hash'), path: `${basePath}/hash-generator/`, icon: Hash },
       ]
     }
   ];
@@ -91,16 +108,16 @@ export function Layout() {
   const handleLanguageChange = (newLang: string) => {
     const currentPath = location.pathname;
     const pathSegments = currentPath.split('/').filter(Boolean);
-    
+
     if (pathSegments.length > 0 && ['en', 'ko', 'ja'].includes(pathSegments[0])) {
       pathSegments.shift();
     }
-    
+
     if (newLang !== 'en') {
       pathSegments.unshift(newLang);
     }
-    
-    navigate(`/${pathSegments.join('/')}`);
+
+    navigate(pathSegments.length === 0 ? '/' : `/${pathSegments.join('/')}/`);
   };
 
   return (
@@ -110,7 +127,7 @@ export function Layout() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 gap-2 sm:gap-4">
             <div className="flex items-center gap-3 sm:gap-6 flex-1 min-w-0">
-              <Link to={basePath || '/'} className="flex items-center shrink-0">
+              <Link to={homePath} className="flex items-center shrink-0">
                 <Globe className="h-8 w-8 text-blue-600 dark:text-blue-400" />
                 <span className="ml-2 text-xl font-bold text-slate-900 dark:text-white tracking-tight">DevToolz</span>
               </Link>
@@ -123,7 +140,7 @@ export function Layout() {
               <span className="text-sm text-slate-500 dark:text-slate-400 hidden xl:inline-block mr-2">{t('header.subtitle')}</span>
               
               <Link
-                to={`${basePath}/donate`}
+                to={`${basePath}/donate/`}
                 className="p-2 rounded-md text-pink-500 dark:text-pink-400 hover:bg-pink-50 dark:hover:bg-pink-900/20 focus:outline-none transition-colors flex items-center gap-1.5 font-medium"
                 aria-label="Donate"
               >
@@ -189,8 +206,8 @@ export function Layout() {
                 )}
                 <div className="space-y-1">
                   {group.items.map((item) => {
-                    const isActive = location.pathname === item.path || 
-                      (item.path === (basePath || '/') && (location.pathname === '/' || location.pathname === `${basePath}/`));
+                    const normalizeRoute = (p: string) => p.replace(/\/+$/, '') || '/';
+                    const isActive = normalizeRoute(location.pathname) === normalizeRoute(item.path);
                     return (
                       <Link
                         key={item.name}
@@ -249,23 +266,23 @@ export function Layout() {
           </div>
           <div className="flex flex-col items-center md:items-end space-y-4">
             <div className="flex flex-wrap justify-center md:justify-end gap-x-5 gap-y-2">
-              <Link to={`${basePath}/blog`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.blog') || 'Blog'}</Link>
-              <Link to={`${basePath}/about`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.about')}</Link>
-              <Link to={`${basePath}/donate`} className="text-sm text-pink-500 dark:text-pink-400 hover:text-pink-600 dark:hover:text-pink-300 font-medium flex items-center gap-1">
+              <Link to={`${basePath}/blog/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.blog') || 'Blog'}</Link>
+              <Link to={`${basePath}/about/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.about')}</Link>
+              <Link to={`${basePath}/donate/`} className="text-sm text-pink-500 dark:text-pink-400 hover:text-pink-600 dark:hover:text-pink-300 font-medium flex items-center gap-1">
                 <Heart className="h-4 w-4" />
                 {t('footer.donate') || 'Donate'}
               </Link>
-              <Link to={`${basePath}/privacy`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.privacy')}</Link>
-              <Link to={`${basePath}/terms`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.terms')}</Link>
-              <Link to={`${basePath}/contact`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.contact')}</Link>
+              <Link to={`${basePath}/privacy/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.privacy')}</Link>
+              <Link to={`${basePath}/terms/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.terms')}</Link>
+              <Link to={`${basePath}/contact/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.contact')}</Link>
             </div>
             {(() => {
               const cleanSubPath = location.pathname
                 .replace(/^\/(en|ko|ja)(?=\/|$)/, '')
-                .replace(/^\/+/, '');
-              const enTo = cleanSubPath ? `/${cleanSubPath}` : '/';
-              const koTo = cleanSubPath ? `/ko/${cleanSubPath}` : '/ko';
-              const jaTo = cleanSubPath ? `/ja/${cleanSubPath}` : '/ja';
+                .replace(/^\/+|\/+$/g, '');
+              const enTo = cleanSubPath ? `/${cleanSubPath}/` : '/';
+              const koTo = cleanSubPath ? `/ko/${cleanSubPath}/` : '/ko/';
+              const jaTo = cleanSubPath ? `/ja/${cleanSubPath}/` : '/ja/';
               return (
                 <div className="flex space-x-4 text-xs text-slate-400 dark:text-slate-400">
                   <Link to={enTo} className={cn("transition-colors", currentLang === 'en' ? "text-blue-600 dark:text-blue-400 font-bold" : "hover:text-blue-600 dark:hover:text-blue-400")}>English</Link>
@@ -279,8 +296,16 @@ export function Layout() {
           </div>
         </div>
       </footer>
-      <CookieConsent />
-      <KeyboardShortcutsModal />
+      {shouldRenderCookieBanner && (
+        <Suspense fallback={null}>
+          <CookieConsent />
+        </Suspense>
+      )}
+      {isHelpOpen && (
+        <Suspense fallback={null}>
+          <KeyboardShortcutsModal />
+        </Suspense>
+      )}
     </div>
   );
 }

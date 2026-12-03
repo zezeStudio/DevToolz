@@ -128,7 +128,7 @@ export function Blog() {
 
             <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2 leading-tight">
               <Link
-                to={`${langPrefix}/blog/${post.id}`}
+                to={`${langPrefix}/blog/${post.id}/`}
                 className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
               >
                 {post.title[currentLang]}
@@ -140,7 +140,7 @@ export function Blog() {
             </p>
 
             <Link
-              to={`${langPrefix}/blog/${post.id}`}
+              to={`${langPrefix}/blog/${post.id}/`}
               className="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 mt-auto"
             >
               {copy.readMore} <ChevronRight className="w-4 h-4 ml-1" />

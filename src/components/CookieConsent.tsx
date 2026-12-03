@@ -6,7 +6,8 @@ import { Link, useParams } from 'react-router-dom';
 export function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
   const { lang } = useParams();
-  const currentLang = lang || 'en';
+  const currentLang = lang === 'ko' || lang === 'ja' ? lang : 'en';
+  const langPrefix = currentLang === 'en' ? '' : `/${currentLang}`;
 
   // Hardcode translations as they are simple and specific to this component,
   // or use i18n if we want to add keys, but for speed, let's just do a simple mapping.
@@ -62,7 +63,7 @@ export function CookieConsent() {
               </span>
               <p className="ml-3 font-medium text-white truncate text-sm sm:text-base whitespace-normal">
                 <span>{t.msg}</span>
-                <Link to={`/${currentLang}/privacy`} className="ml-2 underline hover:text-blue-100">
+                <Link to={`${langPrefix}/privacy/`} className="ml-2 underline hover:text-blue-100">
                   {t.policy}
                 </Link>
               </p>

@@ -4,51 +4,61 @@
  */
 
 import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
+import type { ComponentType } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
-import { HelmetProvider, Helmet } from 'react-helmet-async';
+import { HelmetProvider } from 'react-helmet-async';
 import { ThemeProvider } from './components/ThemeProvider';
 import { Layout } from './components/Layout';
 import { ShortcutProvider } from './components/ShortcutProvider';
 import { useTranslation } from 'react-i18next';
+import { ensureCoreLocale, ensureFullLocale, getInitialLanguage, SupportedLang } from './lib/i18n';
 
 import { Home } from './pages/Home';
+
+const lazyWithLocale = <T extends ComponentType<any>>(
+  loader: () => Promise<{ default: T }>
+) =>
+  lazy(() =>
+    Promise.all([loader(), ensureFullLocale(getInitialLanguage())]).then(([mod]) => mod)
+  );
+
 // Lazy loaded pages
-const JsonFormatter = lazy(() => import('./pages/JsonFormatter').then(m => ({ default: m.JsonFormatter })));
-const PasswordGenerator = lazy(() => import('./pages/PasswordGenerator').then(m => ({ default: m.PasswordGenerator })));
-const TextAnalyzer = lazy(() => import('./pages/TextAnalyzer').then(m => ({ default: m.TextAnalyzer })));
-const Base64Converter = lazy(() => import('./pages/Base64Converter').then(m => ({ default: m.Base64Converter })));
-const UrlEncoder = lazy(() => import('./pages/UrlEncoder').then(m => ({ default: m.UrlEncoder })));
-const JwtDecoder = lazy(() => import('./pages/JwtDecoder').then(m => ({ default: m.JwtDecoder })));
-const ColorConverter = lazy(() => import('./pages/ColorConverter').then(m => ({ default: m.ColorConverter })));
-const MarkdownEditor = lazy(() => import('./pages/MarkdownEditor').then(m => ({ default: m.MarkdownEditor })));
-const UuidGenerator = lazy(() => import('./pages/UuidGenerator').then(m => ({ default: m.UuidGenerator })));
-const HashGenerator = lazy(() => import('./pages/HashGenerator').then(m => ({ default: m.HashGenerator })));
-const UnixTimestampConverter = lazy(() => import('./pages/UnixTimestampConverter').then(m => ({ default: m.UnixTimestampConverter })));
-const QrCodeGenerator = lazy(() => import('./pages/QrCodeGenerator').then(m => ({ default: m.QrCodeGenerator })));
-const RegexTester = lazy(() => import('./pages/RegexTester').then(m => ({ default: m.RegexTester })));
-const DiffChecker = lazy(() => import('./pages/DiffChecker').then(m => ({ default: m.DiffChecker })));
-const ImageCompressor = lazy(() => import('./pages/ImageCompressor').then(m => ({ default: m.ImageCompressor })));
-const JsonToTsConverter = lazy(() => import('./pages/JsonToTsConverter').then(m => ({ default: m.JsonToTsConverter })));
-const TokenCounter = lazy(() => import('./pages/TokenCounter').then(m => ({ default: m.TokenCounter })));
-const LlmOptimizer = lazy(() => import('./pages/LlmOptimizer').then(m => ({ default: m.LlmOptimizer })));
-const PromptWrapper = lazy(() => import('./pages/PromptWrapper').then(m => ({ default: m.PromptWrapper })));
-const ChunkingSimulator = lazy(() => import('./pages/ChunkingSimulator').then(m => ({ default: m.ChunkingSimulator })));
-const SystemPromptGenerator = lazy(() => import('./pages/SystemPromptGenerator').then(m => ({ default: m.SystemPromptGenerator })));
-const PromptVariableInjector = lazy(() => import('./pages/PromptVariableInjector').then(m => ({ default: m.PromptVariableInjector })));
-const LlmParameterPlayground = lazy(() => import('./pages/LlmParameterPlayground').then(m => ({ default: m.LlmParameterPlayground })));
-const XmlGuardrailGenerator = lazy(() => import('./pages/XmlGuardrailGenerator').then(m => ({ default: m.XmlGuardrailGenerator })));
-const FewShotBuilder = lazy(() => import('./pages/FewShotBuilder').then(m => ({ default: m.FewShotBuilder })));
-const PromptTokenSplitter = lazy(() => import('./pages/PromptTokenSplitter').then(m => ({ default: m.PromptTokenSplitter })));
-const JsonSchemaGenerator = lazy(() => import('./pages/JsonSchemaGenerator').then(m => ({ default: m.JsonSchemaGenerator })));
-const FunctionCallingBuilder = lazy(() => import('./pages/FunctionCallingBuilder').then(m => ({ default: m.FunctionCallingBuilder })));
-const Blog = lazy(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
-const BlogPost = lazy(() => import('./pages/BlogPost').then(m => ({ default: m.BlogPost })));
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
-const TermsOfService = lazy(() => import('./pages/TermsOfService').then(m => ({ default: m.TermsOfService })));
-const Contact = lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
-const AboutUs = lazy(() => import('./pages/AboutUs').then(m => ({ default: m.AboutUs })));
-const NotFound = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
-const Donate = lazy(() => import('./pages/Donate').then(m => ({ default: m.Donate })));
+const JsonFormatter = lazyWithLocale(() => import('./pages/JsonFormatter').then(m => ({ default: m.JsonFormatter })));
+const PasswordGenerator = lazyWithLocale(() => import('./pages/PasswordGenerator').then(m => ({ default: m.PasswordGenerator })));
+const TextAnalyzer = lazyWithLocale(() => import('./pages/TextAnalyzer').then(m => ({ default: m.TextAnalyzer })));
+const Base64Converter = lazyWithLocale(() => import('./pages/Base64Converter').then(m => ({ default: m.Base64Converter })));
+const UrlEncoder = lazyWithLocale(() => import('./pages/UrlEncoder').then(m => ({ default: m.UrlEncoder })));
+const JwtDecoder = lazyWithLocale(() => import('./pages/JwtDecoder').then(m => ({ default: m.JwtDecoder })));
+const ColorConverter = lazyWithLocale(() => import('./pages/ColorConverter').then(m => ({ default: m.ColorConverter })));
+const MarkdownEditor = lazyWithLocale(() => import('./pages/MarkdownEditor').then(m => ({ default: m.MarkdownEditor })));
+const UuidGenerator = lazyWithLocale(() => import('./pages/UuidGenerator').then(m => ({ default: m.UuidGenerator })));
+const HashGenerator = lazyWithLocale(() => import('./pages/HashGenerator').then(m => ({ default: m.HashGenerator })));
+const UnixTimestampConverter = lazyWithLocale(() => import('./pages/UnixTimestampConverter').then(m => ({ default: m.UnixTimestampConverter })));
+const QrCodeGenerator = lazyWithLocale(() => import('./pages/QrCodeGenerator').then(m => ({ default: m.QrCodeGenerator })));
+const RegexTester = lazyWithLocale(() => import('./pages/RegexTester').then(m => ({ default: m.RegexTester })));
+const DiffChecker = lazyWithLocale(() => import('./pages/DiffChecker').then(m => ({ default: m.DiffChecker })));
+const ImageCompressor = lazyWithLocale(() => import('./pages/ImageCompressor').then(m => ({ default: m.ImageCompressor })));
+const JsonToTsConverter = lazyWithLocale(() => import('./pages/JsonToTsConverter').then(m => ({ default: m.JsonToTsConverter })));
+const TokenCounter = lazyWithLocale(() => import('./pages/TokenCounter').then(m => ({ default: m.TokenCounter })));
+const LlmOptimizer = lazyWithLocale(() => import('./pages/LlmOptimizer').then(m => ({ default: m.LlmOptimizer })));
+const PromptWrapper = lazyWithLocale(() => import('./pages/PromptWrapper').then(m => ({ default: m.PromptWrapper })));
+const ChunkingSimulator = lazyWithLocale(() => import('./pages/ChunkingSimulator').then(m => ({ default: m.ChunkingSimulator })));
+const SystemPromptGenerator = lazyWithLocale(() => import('./pages/SystemPromptGenerator').then(m => ({ default: m.SystemPromptGenerator })));
+const PromptVariableInjector = lazyWithLocale(() => import('./pages/PromptVariableInjector').then(m => ({ default: m.PromptVariableInjector })));
+const LlmParameterPlayground = lazyWithLocale(() => import('./pages/LlmParameterPlayground').then(m => ({ default: m.LlmParameterPlayground })));
+const XmlGuardrailGenerator = lazyWithLocale(() => import('./pages/XmlGuardrailGenerator').then(m => ({ default: m.XmlGuardrailGenerator })));
+const FewShotBuilder = lazyWithLocale(() => import('./pages/FewShotBuilder').then(m => ({ default: m.FewShotBuilder })));
+const PromptTokenSplitter = lazyWithLocale(() => import('./pages/PromptTokenSplitter').then(m => ({ default: m.PromptTokenSplitter })));
+const JsonSchemaGenerator = lazyWithLocale(() => import('./pages/JsonSchemaGenerator').then(m => ({ default: m.JsonSchemaGenerator })));
+const FunctionCallingBuilder = lazyWithLocale(() => import('./pages/FunctionCallingBuilder').then(m => ({ default: m.FunctionCallingBuilder })));
+const Blog = lazyWithLocale(() => import('./pages/Blog').then(m => ({ default: m.Blog })));
+const BlogPost = lazyWithLocale(() => import('./pages/BlogPost').then(m => ({ default: m.BlogPost })));
+const PrivacyPolicy = lazyWithLocale(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
+const TermsOfService = lazyWithLocale(() => import('./pages/TermsOfService').then(m => ({ default: m.TermsOfService })));
+const Contact = lazyWithLocale(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
+const AboutUs = lazyWithLocale(() => import('./pages/AboutUs').then(m => ({ default: m.AboutUs })));
+const NotFound = lazyWithLocale(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
+const Donate = lazyWithLocale(() => import('./pages/Donate').then(m => ({ default: m.Donate })));
 
 const PageLoader = () => (
   <div className="flex h-[60vh] w-full items-center justify-center">
@@ -62,54 +72,39 @@ function LanguageWrapper() {
   const location = useLocation();
 
   if (location.pathname === '/en' || location.pathname.startsWith('/en/')) {
-    return <Navigate to={location.pathname.replace(/^\/en/, '') || '/'} replace />;
+    const stripped = location.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+    return <Navigate to={stripped.endsWith('/') ? stripped : `${stripped}/`} replace />;
   }
 
-  const supportedLangs = ['en', 'ko', 'ja'];
-  const targetLang = supportedLangs.includes(lang) ? lang : 'en';
+  const supportedLangs: SupportedLang[] = ['en', 'ko', 'ja'];
+  const targetLang: SupportedLang = supportedLangs.includes(lang as SupportedLang) ? (lang as SupportedLang) : 'en';
+
+  const pathParts = location.pathname.split('/').filter(Boolean);
+  const hasLangPrefix = pathParts.length > 0 && supportedLangs.includes(pathParts[0] as SupportedLang);
+  const basePath = hasLangPrefix ? pathParts.slice(1).join('/') : pathParts.join('/');
+  const isHomeRoute = basePath === '';
 
   useLayoutEffect(() => {
-    if (i18n.language !== targetLang) {
-      i18n.changeLanguage(targetLang);
-    }
+    let cancelled = false;
+    const syncLanguage = async () => {
+      await ensureCoreLocale(targetLang);
+      if (!isHomeRoute) {
+        await ensureFullLocale(targetLang);
+      }
+      if (!cancelled && i18n.language !== targetLang) {
+        await i18n.changeLanguage(targetLang);
+      }
+    };
+    void syncLanguage();
     if (typeof document !== 'undefined') {
       document.documentElement.lang = targetLang;
     }
-  }, [i18n, targetLang]);
-  
-  // Extract path without lang prefix
-  const pathParts = location.pathname.split('/').filter(Boolean);
-  const hasLangPrefix = pathParts.length > 0 && supportedLangs.includes(pathParts[0]);
-  const basePath = hasLangPrefix ? pathParts.slice(1).join('/') : pathParts.join('/');
-  const trailingPath = basePath ? `/${basePath}` : '';
+    return () => {
+      cancelled = true;
+    };
+  }, [i18n, targetLang, isHomeRoute]);
 
-  return (
-    <>
-      <Helmet>
-        {supportedLangs.map((l) => {
-          const langPrefix = l === 'en' ? '' : `/${l}`;
-          return (
-            <link 
-              key={l}
-              rel="alternate" 
-              hrefLang={l} 
-              href={`https://www.zezelab.xyz${langPrefix}${trailingPath}`} 
-            />
-          );
-        })}
-        <link 
-          rel="alternate" 
-          hrefLang="x-default" 
-          href={`https://www.zezelab.xyz${trailingPath}`} 
-        />
-        <link 
-          rel="canonical" 
-          href={`https://www.zezelab.xyz${lang === 'en' ? '' : `/${lang}`}${trailingPath}`} 
-        />
-      </Helmet>
-      <Layout />
-    </>
-  );
+  return <Layout />;
 }
 
 

@@ -103,9 +103,9 @@ export function Breadcrumbs() {
   const { lang } = useParams();
   const { t } = useTranslation();
 
-  const currentLang = lang || 'en';
+  const currentLang = lang === 'ko' || lang === 'ja' ? lang : 'en';
   const basePath = currentLang === 'en' ? '' : `/${currentLang}`;
-  const homePath = basePath || '/';
+  const homePath = basePath ? `${basePath}/` : '/';
 
   // Extract segments ignoring language prefix
   const rawSegments = location.pathname.split('/').filter(Boolean);
@@ -131,7 +131,7 @@ export function Breadcrumbs() {
   ];
 
   if (firstSeg === 'blog') {
-    const blogIndexPath = `${basePath}/blog`;
+    const blogIndexPath = `${basePath}/blog/`;
     if (segments.length === 1) {
       // /blog
       items.push({
@@ -182,13 +182,21 @@ export function Breadcrumbs() {
 
   // Generate BreadcrumbList Schema for Google SEO Rich Snippets
   const baseUrl = 'https://www.zezelab.xyz';
+  const normalizeCanonicalPath = (rawPath: string) => {
+    if (rawPath.includes('#')) {
+      return rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+    }
+    const cleaned = rawPath.replace(/^\/en(?=\/|$)/, '') || '/';
+    return cleaned.endsWith('/') ? cleaned : `${cleaned}/`;
+  };
+
   const schemaBreadcrumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: items.map((item, index) => {
       const isLast = index === items.length - 1;
       const itemPath = isLast ? location.pathname : (item.path || '/');
-      const normalizedItemUrl = `${baseUrl}${itemPath.startsWith('/') ? itemPath : `/${itemPath}`}`;
+      const normalizedItemUrl = `${baseUrl}${normalizeCanonicalPath(itemPath)}`;
 
       return {
         '@type': 'ListItem',

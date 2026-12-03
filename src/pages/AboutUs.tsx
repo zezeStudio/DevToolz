@@ -119,14 +119,14 @@ export function AboutUs() {
             </ul>
             <div className="flex flex-wrap gap-3">
               <Link
-                to={`${langPrefix}/blog`}
+                to={`${langPrefix}/blog/`}
                 className="inline-flex items-center px-4 py-2 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors"
               >
                 <BookOpen className="w-4 h-4 mr-2" />
                 {extraCopy.exploreBlog}
               </Link>
               <Link
-                to={`${langPrefix}/contact`}
+                to={`${langPrefix}/contact/`}
                 className="inline-flex items-center px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
               >
                 <span>{extraCopy.contactTeam}</span>

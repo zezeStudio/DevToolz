@@ -3,9 +3,9 @@ const path = require('path');
 
 const DOMAIN = 'https://www.zezelab.xyz';
 const LANGUAGES = ['en', 'ko', 'ja'];
+const LASTMOD = new Date().toISOString().slice(0, 10);
 
-const baseRoutes = [
-  '',
+const toolRoutes = [
   'json-formatter',
   'password-generator',
   'text-analyzer',
@@ -33,7 +33,10 @@ const baseRoutes = [
   'llm-parameter-playground',
   'xml-guardrail-generator',
   'few-shot-builder',
-  'system-prompt',
+  'system-prompt'
+];
+
+const infoRoutes = [
   'blog',
   'privacy',
   'terms',
@@ -58,7 +61,26 @@ const blogIds = [
   'the-math-behind-qr-codes'
 ];
 
-blogIds.forEach(id => baseRoutes.push(`blog/${id}`));
+const baseRoutes = [
+  '',
+  ...toolRoutes,
+  ...infoRoutes,
+  ...blogIds.map(id => `blog/${id}`)
+];
+
+function buildCanonicalUrl(lang, route) {
+  const cleanRoute = String(route || '').replace(/^\/+|\/+$/g, '');
+  const langPrefix = lang === 'en' ? '' : `/${lang}`;
+  const routeSegment = cleanRoute ? `/${cleanRoute}` : '';
+  return `${DOMAIN}${langPrefix}${routeSegment}/`;
+}
+
+function getRouteMeta(route) {
+  if (route === '') return { changefreq: 'weekly', priority: '1.0' };
+  if (toolRoutes.includes(route)) return { changefreq: 'weekly', priority: '0.9' };
+  if (route === 'blog' || route.startsWith('blog/')) return { changefreq: 'monthly', priority: '0.8' };
+  return { changefreq: 'monthly', priority: '0.5' };
+}
 
 function generateSitemap() {
   let xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -67,35 +89,33 @@ function generateSitemap() {
 `;
 
   baseRoutes.forEach(route => {
-    // For each route, generate a block for each language
+    const { changefreq, priority } = getRouteMeta(route);
     LANGUAGES.forEach(lang => {
-      const langPrefix = lang === 'en' ? '' : `/${lang}`;
-      const currentUrl = `${DOMAIN}${langPrefix}${route ? `/${route}` : ''}`;
-      
+      const currentUrl = buildCanonicalUrl(lang, route);
+
       xml += `  <url>
     <loc>${currentUrl}</loc>
+    <lastmod>${LASTMOD}</lastmod>
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
 `;
-      // hreflang tags
       LANGUAGES.forEach(altLang => {
-        const altLangPrefix = altLang === 'en' ? '' : `/${altLang}`;
-        const altUrl = `${DOMAIN}${altLangPrefix}${route ? `/${route}` : ''}`;
+        const altUrl = buildCanonicalUrl(altLang, route);
         xml += `    <xhtml:link rel="alternate" hreflang="${altLang}" href="${altUrl}"/>
 `;
       });
-      // x-default using 'en'
-      const defaultUrl = `${DOMAIN}${route ? `/${route}` : ''}`;
+      const defaultUrl = buildCanonicalUrl('en', route);
       xml += `    <xhtml:link rel="alternate" hreflang="x-default" href="${defaultUrl}"/>
   </url>
 `;
     });
   });
 
-  xml += `</urlset>`;
-
+  xml += `</urlset>\n`;
   return xml;
 }
 
 const sitemapContent = generateSitemap();
 const publicSitemapPath = path.join(__dirname, 'public', 'sitemap.xml');
 fs.writeFileSync(publicSitemapPath, sitemapContent);
-console.log('Successfully generated sitemap.xml with hreflang tags in public folder.');
+console.log(`Successfully generated sitemap.xml (${baseRoutes.length * LANGUAGES.length} URLs, all trailing-slash canonical) in public folder.`);

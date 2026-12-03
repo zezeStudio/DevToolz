@@ -248,7 +248,7 @@ export function ToolDetailSection({ toolId }: ToolDetailSectionProps) {
             return (
               <Link
                 key={rel.id}
-                to={`${langPrefix}/${rel.id}`}
+                to={`${langPrefix}/${rel.id}/`}
                 className="group p-5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 shadow-sm transition-all hover:shadow-md flex flex-col justify-between"
               >
                 <div>

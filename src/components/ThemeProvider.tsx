@@ -33,23 +33,30 @@ export function ThemeProvider({
     return defaultTheme;
   });
 
+  const isFirstMountRef = React.useRef(true);
+
   useEffect(() => {
     const root = window.document.documentElement;
+    const isInitialMount = isFirstMountRef.current;
+    isFirstMountRef.current = false;
 
-    const css = document.createElement('style');
-    css.type = 'text/css';
-    css.appendChild(
-      document.createTextNode(
-        `* {
-           -webkit-transition: none !important;
-           -moz-transition: none !important;
-           -o-transition: none !important;
-           -ms-transition: none !important;
-           transition: none !important;
-         }`
-      )
-    );
-    document.head.appendChild(css);
+    let css: HTMLStyleElement | null = null;
+    if (!isInitialMount) {
+      css = document.createElement('style');
+      css.type = 'text/css';
+      css.appendChild(
+        document.createTextNode(
+          `* {
+             -webkit-transition: none !important;
+             -moz-transition: none !important;
+             -o-transition: none !important;
+             -ms-transition: none !important;
+             transition: none !important;
+           }`
+        )
+      );
+      document.head.appendChild(css);
+    }
 
     root.classList.remove('light', 'dark');
 
@@ -64,9 +71,14 @@ export function ThemeProvider({
       root.classList.add(theme);
     }
 
-    setTimeout(() => {
-      document.head.removeChild(css);
-    }, 1);
+    if (css) {
+      const styleEl = css;
+      setTimeout(() => {
+        if (styleEl.parentNode === document.head) {
+          document.head.removeChild(styleEl);
+        }
+      }, 1);
+    }
   }, [theme]);
 
   const value = {

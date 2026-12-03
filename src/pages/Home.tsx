@@ -7,8 +7,10 @@ import { useFavorites } from '../hooks/useFavorites';
 import { FavoriteButton } from '../components/FavoriteButton';
 import { useToolUsage } from '../hooks/useToolUsage';
 import { useShortcuts } from '../components/ShortcutProvider';
-import { SEARCHABLE_TOOLS } from '../data/searchTools';
+import type { SearchableTool } from '../data/searchTools';
 import { blogArticlesMeta, BlogLang } from '../data/blogMeta';
+
+let kakaoScriptScheduled = false;
 
 function KakaoAd({
   unit = 'DAN-bjHuQZDtMivOytId',
@@ -19,22 +21,32 @@ function KakaoAd({
   width?: number;
   height?: number;
 }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    if (kakaoScriptScheduled) return;
+    kakaoScriptScheduled = true;
 
-    const script = document.createElement('script');
-    script.src = '//t1.kakaocdn.net/kas/static/ba.min.js';
-    script.async = true;
-    script.type = 'text/javascript';
-    container.appendChild(script);
+    const injectScript = () => {
+      const existing = document.querySelector('script[data-kakao-adfit="true"]');
+      if (existing) existing.remove();
+      const script = document.createElement('script');
+      script.src = '//t1.kakaocdn.net/kas/static/ba.min.js';
+      script.async = true;
+      script.type = 'text/javascript';
+      script.dataset.kakaoAdfit = 'true';
+      document.body.appendChild(script);
+    };
+
+    const timer = window.setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback(injectScript, { timeout: 1200 });
+      } else {
+        injectScript();
+      }
+    }, 150);
 
     return () => {
-      if (script.parentNode === container) {
-        container.removeChild(script);
-      }
+      window.clearTimeout(timer);
+      kakaoScriptScheduled = false;
     };
   }, [unit]);
 
@@ -47,7 +59,6 @@ function KakaoAd({
 
   return (
     <div
-      ref={containerRef}
       className={`flex justify-center w-full my-8 overflow-hidden ${minHeightClass}`}
     >
       <ins
@@ -65,9 +76,24 @@ export function Home() {
   const { t } = useTranslation();
   const { lang } = useParams();
   const location = useLocation();
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(location.search).get('q') || '');
   const [sortMode, setSortMode] = useState<'category' | 'popular'>('category');
+  const [extraSearchIndex, setExtraSearchIndex] = useState<SearchableTool[] | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const loadSearchIndex = () => {
+    if (extraSearchIndex) return;
+    void import('../data/searchTools').then((m) => {
+      setExtraSearchIndex(m.SEARCHABLE_TOOLS);
+    });
+  };
+
+  useEffect(() => {
+    const qParam = new URLSearchParams(location.search).get('q');
+    if (qParam !== null) {
+      setSearchQuery(qParam);
+    }
+  }, [location.search]);
 
   useEffect(() => {
     const hashId = location.hash?.replace(/^#/, '');
@@ -80,7 +106,8 @@ export function Home() {
     }
   }, [location.hash]);
 
-  const currentLang = lang || 'en';
+  const currentLang = lang === 'ko' || lang === 'ja' ? lang : 'en';
+  const langPrefix = currentLang === 'en' ? '' : `/${currentLang}`;
   const { favorites, isFavorite, toggleFavorite } = useFavorites();
   const { usageMap } = useToolUsage();
   const { openSearch, modKey } = useShortcuts();
@@ -91,7 +118,7 @@ export function Home() {
       name: t('home.tools.json.name'),
       description: t('home.tools.json.desc'),
       icon: Code2,
-      path: `/${currentLang}/json-formatter`,
+      path: `${langPrefix}/json-formatter/`,
       color: 'bg-emerald-500',
       category: 'developer'
     },
@@ -99,7 +126,7 @@ export function Home() {
       name: t('home.tools.base64.name'),
       description: t('home.tools.base64.desc'),
       icon: Binary,
-      path: `/${currentLang}/base64-converter`,
+      path: `${langPrefix}/base64-converter/`,
       color: 'bg-slate-800',
       category: 'developer'
     },
@@ -107,7 +134,7 @@ export function Home() {
       name: t('home.tools.url.name'),
       description: t('home.tools.url.desc'),
       icon: LinkIcon,
-      path: `/${currentLang}/url-encoder`,
+      path: `${langPrefix}/url-encoder/`,
       color: 'bg-indigo-500',
       category: 'developer'
     },
@@ -115,7 +142,7 @@ export function Home() {
       name: t('home.tools.jwt.name'),
       description: t('home.tools.jwt.desc'),
       icon: FileJson,
-      path: `/${currentLang}/jwt-decoder`,
+      path: `${langPrefix}/jwt-decoder/`,
       color: 'bg-teal-500',
       category: 'developer'
     },
@@ -123,7 +150,7 @@ export function Home() {
       name: t('home.tools.color.name'),
       description: t('home.tools.color.desc'),
       icon: Palette,
-      path: `/${currentLang}/color-converter`,
+      path: `${langPrefix}/color-converter/`,
       color: 'bg-pink-500',
       category: 'design'
     },
@@ -131,7 +158,7 @@ export function Home() {
       name: t('home.tools.text.name'),
       description: t('home.tools.text.desc'),
       icon: Type,
-      path: `/${currentLang}/text-analyzer`,
+      path: `${langPrefix}/text-analyzer/`,
       color: 'bg-purple-500',
       category: 'text'
     },
@@ -139,7 +166,7 @@ export function Home() {
       name: t('home.tools.markdown.name'),
       description: t('home.tools.markdown.desc'),
       icon: FileText,
-      path: `/${currentLang}/markdown-editor`,
+      path: `${langPrefix}/markdown-editor/`,
       color: 'bg-slate-700',
       category: 'text'
     },
@@ -147,7 +174,7 @@ export function Home() {
       name: t('home.tools.password.name'),
       description: t('home.tools.password.desc'),
       icon: Key,
-      path: `/${currentLang}/password-generator`,
+      path: `${langPrefix}/password-generator/`,
       color: 'bg-green-500',
       category: 'security'
     },
@@ -155,7 +182,7 @@ export function Home() {
       name: t('home.tools.uuid.name'),
       description: t('home.tools.uuid.desc'),
       icon: Fingerprint,
-      path: `/${currentLang}/uuid-generator`,
+      path: `${langPrefix}/uuid-generator/`,
       color: 'bg-indigo-600',
       category: 'developer'
     },
@@ -163,7 +190,7 @@ export function Home() {
       name: t('home.tools.hash.name'),
       description: t('home.tools.hash.desc'),
       icon: Hash,
-      path: `/${currentLang}/hash-generator`,
+      path: `${langPrefix}/hash-generator/`,
       color: 'bg-red-500',
       category: 'security'
     },
@@ -171,7 +198,7 @@ export function Home() {
       name: t('home.tools.unix.name'),
       description: t('home.tools.unix.desc'),
       icon: Clock,
-      path: `/${currentLang}/unix-timestamp`,
+      path: `${langPrefix}/unix-timestamp/`,
       color: 'bg-cyan-600',
       category: 'developer'
     },
@@ -179,7 +206,7 @@ export function Home() {
       name: t('home.tools.qr.name'),
       description: t('home.tools.qr.desc'),
       icon: QrCode,
-      path: `/${currentLang}/qr-code`,
+      path: `${langPrefix}/qr-code/`,
       color: 'bg-yellow-500',
       category: 'design'
     },
@@ -187,7 +214,7 @@ export function Home() {
       name: t('home.tools.regex.name'),
       description: t('home.tools.regex.desc'),
       icon: Search,
-      path: `/${currentLang}/regex-tester`,
+      path: `${langPrefix}/regex-tester/`,
       color: 'bg-slate-800',
       category: 'developer'
     },
@@ -195,7 +222,7 @@ export function Home() {
       name: t('home.tools.diff.name'),
       description: t('home.tools.diff.desc'),
       icon: FileDiff,
-      path: `/${currentLang}/diff-checker`,
+      path: `${langPrefix}/diff-checker/`,
       color: 'bg-emerald-600',
       category: 'developer'
     },
@@ -203,7 +230,7 @@ export function Home() {
       name: t('home.tools.imageCompressor.name'),
       description: t('home.tools.imageCompressor.desc'),
       icon: ImageIcon,
-      path: `/${currentLang}/image-compressor`,
+      path: `${langPrefix}/image-compressor/`,
       color: 'bg-rose-500',
       category: 'design'
     },
@@ -211,7 +238,7 @@ export function Home() {
       name: t('nav.jsonTs') || 'JSON to TS Converter',
       description: t('jsonTs.desc') || 'Convert JSON objects to TypeScript interfaces instantly. Perfect for strongly typing your AI API responses.',
       icon: Code2,
-      path: `/${currentLang}/json-to-ts`,
+      path: `${langPrefix}/json-to-ts/`,
       color: 'bg-emerald-600',
       category: 'ai',
       keywords: ['json', 'typescript', 'ts', 'converter', 'ai', 'interface']
@@ -220,7 +247,7 @@ export function Home() {
       name: t('nav.tokenCounter') || 'Token Counter',
       description: t('tokenCounter.desc') || 'Calculate API tokens for your AI prompts and estimate costs for various models.',
       icon: Terminal,
-      path: `/${currentLang}/token-counter`,
+      path: `${langPrefix}/token-counter/`,
       color: 'bg-teal-600',
       category: 'ai',
       keywords: ['token', 'counter', 'ai', 'gpt', 'claude', 'gemini', 'cost']
@@ -229,7 +256,7 @@ export function Home() {
       name: t('nav.llmOptimizer') || 'LLM Context Optimizer',
       description: t('llm.subtitle') || 'Combine multiple code files into a clean token-optimized Markdown format for AI.',
       icon: Bot,
-      path: `/${currentLang}/llm-optimizer`,
+      path: `${langPrefix}/llm-optimizer/`,
       color: 'bg-blue-600',
       category: 'ai',
       keywords: ['ai', 'llm', 'context', 'compressor', 'optimizer', 'gpt', 'claude']
@@ -238,7 +265,7 @@ export function Home() {
       name: t('nav.promptWrapper') || 'Prompt Wrapper',
       description: t('promptWrapper.subtitle') || 'Structure your AI prompts perfectly using XML tags or Markdown to reduce hallucinations.',
       icon: Braces,
-      path: `/${currentLang}/prompt-wrapper`,
+      path: `${langPrefix}/prompt-wrapper/`,
       color: 'bg-indigo-600',
       category: 'ai',
       keywords: ['ai', 'prompt', 'xml', 'markdown', 'wrapper', 'claude']
@@ -247,7 +274,7 @@ export function Home() {
       name: t('nav.chunkingSimulator') || 'Chunking Simulator',
       description: t('chunking.subtitle') || 'Visualize how text is split into chunks for Vector Embeddings (RAG).',
       icon: Layers,
-      path: `/${currentLang}/chunking-simulator`,
+      path: `${langPrefix}/chunking-simulator/`,
       color: 'bg-rose-600',
       category: 'ai',
       keywords: ['ai', 'chunking', 'simulator', 'rag', 'vector', 'embedding', 'llm']
@@ -256,7 +283,7 @@ export function Home() {
       name: t('nav.systemPrompt') || 'System Prompt Generator',
       description: t('systemPrompt.subtitle') || 'Create rock-solid System Prompts to force Claude, ChatGPT, or Gemini into returning strictly valid JSON.',
       icon: Terminal,
-      path: `/${currentLang}/system-prompt`,
+      path: `${langPrefix}/system-prompt/`,
       color: 'bg-amber-600',
       category: 'ai',
       keywords: ['ai', 'system prompt', 'json', 'generator', 'chatgpt', 'gemini']
@@ -265,7 +292,7 @@ export function Home() {
       name: t('nav.promptInjector') || 'Prompt Variable Injector',
       description: t('promptInjector.subtitle') || 'Dynamically inject variables into your AI prompt templates.',
       icon: Terminal,
-      path: `/${currentLang}/prompt-variable-injector`,
+      path: `${langPrefix}/prompt-variable-injector/`,
       color: 'bg-rose-500',
       category: 'ai',
       keywords: ['ai', 'prompt', 'template', 'injector', 'variables']
@@ -274,7 +301,7 @@ export function Home() {
       name: t('nav.promptSplitter') || 'Prompt Token Splitter',
       description: t('promptSplitter.subtitle') || 'Split long texts into smaller LLM-friendly chunks.',
       icon: Layers,
-      path: `/${currentLang}/prompt-token-splitter`,
+      path: `${langPrefix}/prompt-token-splitter/`,
       color: 'bg-purple-500',
       category: 'ai',
       keywords: ['ai', 'prompt', 'split', 'chunk', 'tokens', 'limit']
@@ -283,7 +310,7 @@ export function Home() {
       name: t('nav.llmPlayground') || 'LLM Parameter Playground',
       description: t('llmPlayground.subtitle') || 'Interactive guide to understand AI parameters.',
       icon: Layers,
-      path: `/${currentLang}/llm-parameter-playground`,
+      path: `${langPrefix}/llm-parameter-playground/`,
       color: 'bg-blue-500',
       category: 'ai',
       keywords: ['ai', 'llm', 'parameter', 'temperature', 'top-p', 'penalty']
@@ -292,7 +319,7 @@ export function Home() {
       name: t('nav.xmlGuardrail') || 'XML Guardrail Generator',
       description: t('xmlGuardrail.subtitle') || 'Instantly generate XML system prompts.',
       icon: Terminal,
-      path: `/${currentLang}/xml-guardrail-generator`,
+      path: `${langPrefix}/xml-guardrail-generator/`,
       color: 'bg-teal-500',
       category: 'ai',
       keywords: ['ai', 'prompt', 'xml', 'guardrail', 'system']
@@ -301,7 +328,7 @@ export function Home() {
       name: t('nav.fewShotBuilder') || 'Few-Shot Example Builder',
       description: t('fewShotBuilder.subtitle') || 'Construct optimized few-shot examples.',
       icon: Layers,
-      path: `/${currentLang}/few-shot-builder`,
+      path: `${langPrefix}/few-shot-builder/`,
       color: 'bg-orange-500',
       category: 'ai',
       keywords: ['ai', 'few-shot', 'example', 'prompt', 'json', 'xml']
@@ -310,7 +337,7 @@ export function Home() {
       name: t('nav.functionBuilder') || 'Function Payload Builder',
       description: t('functionBuilder.desc') || 'Visually build and format tools array for OpenAI, Anthropic, and Gemini function calling.',
       icon: Bot,
-      path: `/${currentLang}/function-calling-builder`,
+      path: `${langPrefix}/function-calling-builder/`,
       color: 'bg-indigo-500',
       category: 'ai',
       keywords: ['ai', 'function', 'openai', 'anthropic', 'gemini', 'tool', 'calling']
@@ -319,19 +346,21 @@ export function Home() {
       name: t('nav.jsonSchema') || 'JSON Schema Generator',
       description: t('jsonSchema.desc') || 'Generate strict JSON Schemas for OpenAI and Gemini Structured Outputs.',
       icon: Bot,
-      path: `/${currentLang}/json-schema-generator`,
+      path: `${langPrefix}/json-schema-generator/`,
       color: 'bg-teal-500',
       category: 'ai',
       keywords: ['ai', 'json', 'schema', 'openai', 'gemini', 'structured', 'output']
     },
   ];
-    const searchIndexById = new Map(SEARCHABLE_TOOLS.map(item => [item.id, item]));
+    const searchIndexById = extraSearchIndex
+      ? new Map(extraSearchIndex.map(item => [item.id, item]))
+      : null;
     return rawTools.map(tool => {
-      const id = tool.path.replace(new RegExp(`^/${currentLang}/`), '');
-      const indexed = searchIndexById.get(id);
-      const mergedKeywords = Array.from(
-        new Set([...(tool.keywords || []), ...(indexed?.keywords || [])])
-      );
+      const id = tool.path.replace(/^\/(?:ko|ja)\//, '').replace(/^\/|\/$/g, '');
+      const indexed = searchIndexById?.get(id);
+      const mergedKeywords = indexed
+        ? Array.from(new Set([...(tool.keywords || []), ...indexed.keywords]))
+        : (tool.keywords || []);
       return {
         ...tool,
         id,
@@ -350,7 +379,7 @@ export function Home() {
           .toLowerCase(),
       };
     });
-  }, [t, currentLang]);
+  }, [t, langPrefix, extraSearchIndex]);
 
   const pinnedTools = useMemo(() => {
     if (favorites.length === 0) return [];
@@ -396,38 +425,40 @@ export function Home() {
     });
   }, [filteredTools, usageMap, isFavorite]);
 
+  const homeSchema = useMemo(() => [
+    {
+      "@type": "WebApplication",
+      "name": "DevToolz",
+      "description": t('home.subtitle'),
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": tools.map(tool => tool.name)
+    },
+    {
+      "@type": "ItemList",
+      "itemListElement": tools.map((tool, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "url": `https://www.zezelab.xyz${tool.path}`,
+        "name": tool.name,
+        "description": tool.description
+      }))
+    }
+  ], [t, tools]);
+
   return (
     <>
       <SEO 
         title={t('home.pageTitle')}
         description={t('home.subtitle')}
-        url={`/${currentLang}`}
+        url={langPrefix ? `${langPrefix}/` : '/'}
         keywords={["AI tools", "LLM optimization", "prompt engineering", "JSON formatter", "developer tools", "JSON Schema Generator", "Token Counter", "Few-Shot Builder", "Function Calling Builder", "AI 프롬프트 최적화", "개발자 도구", "제제랩", "devtoolz"]}
-        schema={[
-          {
-            "@type": "WebApplication",
-            "name": "DevToolz",
-            "description": t('home.subtitle'),
-            "applicationCategory": "DeveloperApplication",
-            "operatingSystem": "All",
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
-            },
-            "featureList": tools.map(t => t.name)
-          },
-          {
-            "@type": "ItemList",
-            "itemListElement": tools.map((tool, index) => ({
-              "@type": "ListItem",
-              "position": index + 1,
-              "url": `https://www.zezelab.xyz${tool.path}`,
-              "name": tool.name,
-              "description": tool.description
-            }))
-          }
-        ]}
+        schema={homeSchema}
       />
 
       <div className="max-w-6xl mx-auto px-4 py-8">
@@ -449,7 +480,11 @@ export function Home() {
               ref={searchInputRef}
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={loadSearchIndex}
+              onChange={(e) => {
+                loadSearchIndex();
+                setSearchQuery(e.target.value);
+              }}
               className="block w-full pl-12 pr-24 py-3 md:py-4 border border-slate-300/80 hover:border-slate-400/80 dark:border-white/[0.06] rounded-2xl leading-5 dark:bg-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 dark:focus:ring-emerald-400/20 text-base md:text-lg transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] bg-slate-50 dark:bg-black/20"
               placeholder={t('home.searchPlaceholder')}
             />
@@ -898,7 +933,7 @@ export function Home() {
                   </h2>
                 </div>
                 <Link
-                  to={`${guidePrefix}/blog`}
+                  to={`${guidePrefix}/blog/`}
                   className="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                 >
                   <span>{viewAllLabel}</span>
@@ -909,7 +944,7 @@ export function Home() {
                 {blogArticlesMeta.slice(0, 6).map((article) => (
                   <Link
                     key={article.id}
-                    to={`${guidePrefix}/blog/${article.id}`}
+                    to={`${guidePrefix}/blog/${article.id}/`}
                     className="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-600/50 transition-all flex flex-col"
                   >
                     <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">

@@ -8,6 +8,7 @@ esbuild.buildSync({
     blogData: 'src/pages/blogData.tsx',
     blogDataKo: 'src/pages/blogDataKo.tsx',
     blogDataJa: 'src/pages/blogDataJa.tsx',
+    blogMeta: 'src/data/blogMeta.ts',
     toolsContent: 'src/data/toolsContent/index.ts'
   },
   bundle: true,
@@ -24,9 +25,17 @@ const ReactDOMServer = require('react-dom/server');
 const { blogArticles } = require('./temp_build/blogData.cjs');
 const { blogArticlesKo } = require('./temp_build/blogDataKo.cjs');
 const { blogArticlesJa } = require('./temp_build/blogDataJa.cjs');
+const { blogArticlesMetaMap } = require('./temp_build/blogMeta.cjs');
 const { toolsContentMap } = require('./temp_build/toolsContent.cjs');
 
+const DOMAIN = 'https://www.zezelab.xyz';
 const LANGUAGES = ['en', 'ko', 'ja'];
+const OG_LOCALES = {
+  en: 'en_US',
+  ko: 'ko_KR',
+  ja: 'ja_JP'
+};
+
 const baseRoutes = [
   '',
   'json-formatter',
@@ -61,7 +70,8 @@ const baseRoutes = [
   'privacy',
   'terms',
   'contact',
-  'about'
+  'about',
+  'donate'
 ];
 
 const blogMetadata = {
@@ -241,39 +251,88 @@ blogIds.forEach(id => baseRoutes.push(`blog/${id}`));
 const indexHtmlPath = path.join(__dirname, 'dist', 'index.html');
 const baseHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
+function buildRelativePath(lang, route) {
+  const cleanRoute = String(route || '').replace(/^\/+|\/+$/g, '');
+  const langPrefix = lang === 'en' ? '' : `/${lang}`;
+  const routeSegment = cleanRoute ? `/${cleanRoute}` : '';
+  return `${langPrefix}${routeSegment}/`;
+}
+
+function buildCanonicalUrl(lang, route) {
+  return `${DOMAIN}${buildRelativePath(lang, route)}`;
+}
+
+function escapeAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 function createStaticPage(route, lang) {
   const langPrefix = lang === 'en' ? '' : `/${lang}`;
-  const fullRoute = `${langPrefix}${route ? `/${route}` : ''}`;
-  const dir = path.join(__dirname, 'dist', fullRoute);
+  const fullDirRoute = `${langPrefix}${route ? `/${route}` : ''}`;
+  const dir = path.join(__dirname, 'dist', fullDirRoute);
   fs.mkdirSync(dir, { recursive: true });
+
+  const langKey = ['en', 'ko', 'ja'].includes(lang) ? lang : 'en';
+  const homeUrl = buildCanonicalUrl(langKey, '');
+  const currentUrl = buildCanonicalUrl(langKey, route);
 
   let pageTitle = 'DevToolz - Essential Developer Tools & AI Utilities';
   let pageDesc = 'Free, fast, and privacy-focused online developer tools and AI prompt utilities running 100% locally in your browser without server transmission.';
   let staticHtml = '';
+  let isNoindex = route === 'donate';
+
+  const organizationNode = {
+    "@type": "Organization",
+    "@id": `${DOMAIN}/#organization`,
+    "name": "DevToolz",
+    "url": `${DOMAIN}/`,
+    "logo": `${DOMAIN}/favicon.svg`,
+    "email": "support@zezelab.xyz"
+  };
+
   let pageGraph = [
+    organizationNode,
     {
       "@type": "WebSite",
+      "@id": `${DOMAIN}/#website`,
       "name": "DevToolz",
-      "url": "https://www.zezelab.xyz",
-      "description": "Free, private, and client-side online developer tools and LLM utilities."
+      "url": `${DOMAIN}/`,
+      "inLanguage": langKey,
+      "description": "Free, private, and client-side online developer tools and LLM utilities.",
+      "publisher": { "@id": `${DOMAIN}/#organization` },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": `${homeUrl}?q={search_term_string}`,
+        "query-input": "required name=search_term_string"
+      }
     }
   ];
 
-  const currentUrl = `https://www.zezelab.xyz${fullRoute === '/' ? '' : fullRoute}`;
   const toolData = toolsContentMap[route];
 
   if (route.startsWith('blog/')) {
     const id = route.split('/')[1];
     let articleData = blogArticles[id];
-    if (lang === 'ko' && blogArticlesKo[id]) articleData = blogArticlesKo[id];
-    if (lang === 'ja' && blogArticlesJa[id]) articleData = blogArticlesJa[id];
-    
+    if (langKey === 'ko' && blogArticlesKo[id]) articleData = blogArticlesKo[id];
+    if (langKey === 'ja' && blogArticlesJa[id]) articleData = blogArticlesJa[id];
+
     const meta = blogMetadata[id] || {
       title: { en: `${id} | DevToolz Tech Blog`, ko: `${id} | DevToolz 기술 블로그`, ja: `${id} | DevToolz技術ブログ` },
       desc: { en: `In-depth technical insights on ${id} for modern software engineers.`, ko: `${id}에 관한 실무 소프트웨어 엔지니어링 심층 분석.`, ja: `${id}に関する実践的なソフトウェア技術解説。` }
     };
+    const articleMeta = blogArticlesMetaMap[id];
 
-    const langKey = ['en', 'ko', 'ja'].includes(lang) ? lang : 'en';
     pageTitle = meta.title[langKey] || meta.title.en;
     pageDesc = meta.desc[langKey] || meta.desc.en;
 
@@ -288,36 +347,40 @@ function createStaticPage(route, lang) {
 
     staticHtml = `
       <article>
-        <h1>${pageTitle}</h1>
-        <p class="lead">${pageDesc}</p>
+        <h1>${escapeHtml(pageTitle)}</h1>
+        <p class="lead">${escapeHtml(pageDesc)}</p>
         <div class="article-body">
           ${renderedArticle}
         </div>
-        <p><a href="${langPrefix}/blog">← Back to Blog List</a></p>
+        <p><a href="${buildRelativePath(langKey, 'blog')}">← Back to Blog List</a></p>
       </article>
     `;
 
     pageGraph.push({
       "@type": "BlogPosting",
-      "headline": pageTitle,
+      "headline": pageTitle.replace(' | DevToolz', ''),
       "description": pageDesc,
       "url": currentUrl,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": currentUrl
+      },
+      "inLanguage": langKey,
+      ...(articleMeta?.date ? { "datePublished": articleMeta.date, "dateModified": articleMeta.date } : {}),
+      "image": `${DOMAIN}/og-image.png`,
       "author": {
         "@type": "Organization",
-        "name": "DevToolz Engineering"
+        "name": "DevToolz Engineering",
+        "url": `${DOMAIN}/`
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "DevToolz",
-        "url": "https://www.zezelab.xyz"
-      }
+      "publisher": { "@id": `${DOMAIN}/#organization` }
     });
 
     pageGraph.push({
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `https://www.zezelab.xyz${langPrefix || '/'}` },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": `https://www.zezelab.xyz${langPrefix}/blog` },
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": homeUrl },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": buildCanonicalUrl(langKey, 'blog') },
         { "@type": "ListItem", "position": 3, "name": pageTitle, "item": currentUrl }
       ]
     });
@@ -333,7 +396,6 @@ function createStaticPage(route, lang) {
       ko: 'TypeScript 인터페이스, 정규식 최적화, 암호학적 엔트로피, JWT 보안 및 LLM 프롬프트 엔지니어링에 관한 실무 기술 아티클을 제공합니다.',
       ja: 'TypeScript、正規表現、パスワードエントロピー、JWTセキュリティ、LLMプロンプト設計に関する実践的記事をお届けします。'
     };
-    const langKey = ['en', 'ko', 'ja'].includes(lang) ? lang : 'en';
     pageTitle = titles[langKey];
     pageDesc = descs[langKey];
 
@@ -343,16 +405,16 @@ function createStaticPage(route, lang) {
       const itemDesc = meta.desc[langKey] || meta.desc.en;
       return `
         <li>
-          <a href="${langPrefix}/blog/${id}"><strong>${itemTitle}</strong></a>
-          <p>${itemDesc}</p>
+          <a href="${buildRelativePath(langKey, `blog/${id}`)}"><strong>${escapeHtml(itemTitle)}</strong></a>
+          <p>${escapeHtml(itemDesc)}</p>
         </li>
       `;
     }).join('\n');
 
     staticHtml = `
       <article>
-        <h1>${pageTitle}</h1>
-        <p>${pageDesc}</p>
+        <h1>${escapeHtml(pageTitle)}</h1>
+        <p>${escapeHtml(pageDesc)}</p>
         <h2>Technical Articles</h2>
         <ul>
           ${blogListHtml}
@@ -364,11 +426,11 @@ function createStaticPage(route, lang) {
       "@type": "CollectionPage",
       "name": pageTitle,
       "description": pageDesc,
-      "url": currentUrl
+      "url": currentUrl,
+      "inLanguage": langKey
     });
 
   } else if (toolData) {
-    const langKey = ['en', 'ko', 'ja'].includes(lang) ? lang : 'en';
     pageTitle = toolData.meta.title[langKey] || toolData.meta.title.en;
     pageDesc = toolData.meta.description[langKey] || toolData.meta.description.en;
 
@@ -400,35 +462,29 @@ function createStaticPage(route, lang) {
     }[langKey];
 
     const whenToUseList = (toolData.whenToUse[langKey] || toolData.whenToUse.en)
-      .map(item => `<li><strong>${item.title}:</strong> ${item.desc}</li>`)
+      .map(item => `<li><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(item.desc)}</li>`)
       .join('\n');
 
     const howToUseList = (toolData.howToUse[langKey] || toolData.howToUse.en)
-      .map(item => `<li><strong>${item.title}:</strong> ${item.desc}</li>`)
+      .map(item => `<li><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(item.desc)}</li>`)
       .join('\n');
 
     const faqs = (toolData.faq[langKey] || toolData.faq.en);
     const faqList = faqs
-      .map(item => `<h3>Q. ${item.q}</h3>\n<p>A. ${item.a}</p>`)
+      .map(item => `<h3>Q. ${escapeHtml(item.q)}</h3>\n<p>A. ${escapeHtml(item.a)}</p>`)
       .join('\n');
 
     const notesList = (toolData.notes[langKey] || toolData.notes.en)
-      .map(item => `<li>${item}</li>`)
+      .map(item => `<li>${escapeHtml(item)}</li>`)
       .join('\n');
 
     const relatedList = (toolData.relatedTools || [])
       .map(rel => {
         const relDesc = rel.desc[langKey] || rel.desc.en;
-        const targetHref = `${langPrefix}/${rel.id}`;
-        return `<li><a href="${targetHref}"><strong>${rel.name}</strong></a>: ${relDesc}</li>`;
+        const targetHref = buildRelativePath(langKey, rel.id);
+        return `<li><a href="${targetHref}"><strong>${escapeHtml(rel.name)}</strong></a>: ${escapeHtml(relDesc)}</li>`;
       })
       .join('\n');
-
-    const escapeHtml = (str) =>
-      String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
 
     staticHtml = `
       <article>
@@ -466,22 +522,22 @@ function createStaticPage(route, lang) {
       </article>
     `;
 
-    // 1. SoftwareApplication Schema
     pageGraph.push({
       "@type": "SoftwareApplication",
       "name": pageTitle,
       "description": pageDesc,
       "url": currentUrl,
+      "inLanguage": langKey,
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "All",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD"
-      }
+      },
+      "publisher": { "@id": `${DOMAIN}/#organization` }
     });
 
-    // 2. FAQPage Schema (Google Rich Results snippet support)
     if (faqs && faqs.length > 0) {
       pageGraph.push({
         "@type": "FAQPage",
@@ -496,17 +552,15 @@ function createStaticPage(route, lang) {
       });
     }
 
-    // 3. BreadcrumbList Schema
     pageGraph.push({
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `https://www.zezelab.xyz${langPrefix || '/'}` },
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": homeUrl },
         { "@type": "ListItem", "position": 2, "name": pageTitle, "item": currentUrl }
       ]
     });
 
   } else if (route === '') {
-    // Homepage
     const titles = {
       en: 'DevToolz - Fast & Private Online Developer Tools & AI Utilities',
       ko: 'DevToolz - 안전한 무료 온라인 개발자 도구 및 AI 유틸리티 모음',
@@ -517,21 +571,19 @@ function createStaticPage(route, lang) {
       ko: '브라우저에서 100% 로컬로 동작하는 28개 이상의 무료 개발자 도구 모음. JSON 정렬기, JWT 디코더, 비밀번호 생성기, 정규식 테스터, LLM 프롬프트 엔지니어링 유틸리티를 서버 전송 없이 안전하게 사용하세요.',
       ja: 'ブラウザ内で100%安全に動作する28種以上の無料開発者ツール。JSON整形、JWTデコード、UUID生成、正規表現テスト、LLMプロンプト支援ツールを完備。'
     };
-    const langKey = ['en', 'ko', 'ja'].includes(lang) ? lang : 'en';
     pageTitle = titles[langKey];
     pageDesc = descs[langKey];
 
-    // Build categories of tools for crawler discovery
     const toolLinks = Object.values(toolsContentMap).map(t => {
       const name = t.meta.title[langKey] || t.meta.title.en;
       const desc = t.meta.description[langKey] || t.meta.description.en;
-      return `<li><a href="${langPrefix}/${t.id}"><strong>${name}</strong></a>: ${desc}</li>`;
+      return `<li><a href="${buildRelativePath(langKey, t.id)}"><strong>${escapeHtml(name)}</strong></a>: ${escapeHtml(desc)}</li>`;
     }).join('\n');
 
     staticHtml = `
       <article>
-        <h1>${pageTitle}</h1>
-        <p>${pageDesc}</p>
+        <h1>${escapeHtml(pageTitle)}</h1>
+        <p>${escapeHtml(pageDesc)}</p>
         <h2>Developer Tools Directory</h2>
         <ul>
           ${toolLinks}
@@ -541,7 +593,7 @@ function createStaticPage(route, lang) {
           ${blogIds.map(id => {
             const meta = blogMetadata[id] || { title: { en: id } };
             const title = (meta.title[langKey] || meta.title.en).replace(' | DevToolz', '');
-            return `<li><a href="${langPrefix}/blog/${id}">${title}</a></li>`;
+            return `<li><a href="${buildRelativePath(langKey, `blog/${id}`)}">${escapeHtml(title)}</a></li>`;
           }).join('\n')}
         </ul>
       </article>
@@ -553,38 +605,37 @@ function createStaticPage(route, lang) {
         "@type": "ListItem",
         "position": idx + 1,
         "name": t.meta.title[langKey] || t.meta.title.en,
-        "url": `https://www.zezelab.xyz${langPrefix}/${t.id}`
+        "url": buildCanonicalUrl(langKey, t.id)
       }))
     });
 
   } else {
-    // Informational pages: privacy, terms, contact, about
     const staticInfo = {
       about: {
         title: { en: 'About DevToolz | Mission & Architecture', ko: 'DevToolz 소개 | 개발 철학 및 보안 원칙', ja: 'DevToolzについて | 開発理念とセキュリティ' },
         desc: { en: 'Learn about DevToolz: a client-side, privacy-first developer utility suite built for speed and security.', ko: 'DevToolz의 설립 목적, 클라이언트 사이드 데이터 보안 철학 및 기술 스택을 소개합니다.', ja: 'DevToolzの開発理念、クライアント完結型のプライバシー保護方針を紹介します。' },
         body: {
-          en: `<h2>Why We Built DevToolz</h2><p>DevToolz unifies more than 25 browser-based developer utilities—spanning JSON formatting, JWT decoding, cryptographic password and hash generation, regex testing, image compression, and AI prompt engineering—into a single privacy-first workspace.</p><h2>Client-Side Privacy &amp; Web Standards</h2><p>Every utility executes locally inside your browser using standard Web APIs such as the Web Crypto API and HTML5 Canvas API. Sensitive payloads, tokens, and source code never leave your device over the network.</p><h2>Engineering &amp; Editorial Standards</h2><p>All tools are validated against RFC 8259, RFC 9562, and RFC 7519 specifications and accompanied by practical usage guides, FAQs, and original engineering articles on our <a href="/blog">Tech Blog</a>.</p>`,
-          ko: `<h2>DevToolz 개발 배경</h2><p>DevToolz는 JSON 포매팅, JWT 디코딩, 암호학적 비밀번호 및 해시 생성, 정규표현식 테스트, 이미지 압축, AI 프롬프트 설계 등 25종 이상의 실무 도구를 광고 과부하와 서버 전송 걱정 없는 하나의 워크스페이스로 통합하기 위해 만들어졌습니다.</p><h2>클라이언트 로컬 처리 원칙</h2><p>모든 도구는 Web Crypto API 및 HTML5 Canvas API 등 브라우저 표준 API만을 이용해 사용자 기기 내부에서 실행되며, 입력한 코드나 토큰이 외부 서버로 전송되지 않습니다.</p><h2>표준 규격 준수 및 기술 문서</h2><p>RFC 8259, RFC 9562, RFC 7519 등 표준 명세를 기준으로 도구를 검증하고 <a href="/ko/blog">기술 블로그</a>와 상세 가이드를 지속적으로 관리합니다.</p>`,
-          ja: `<h2>DevToolzの開発理念</h2><p>DevToolzは、JSON整形、JWTデコード、暗号論的パスワード・ハッシュ生成、正規表現テスト、画像圧縮、AIプロンプト設計など25種類以上の開発者向けツールを、一つのプライバシー重視ワークスペースに統合しています。</p><h2>クライアント完結アーキテクチャ</h2><p>すべてのツールはWeb Crypto APIやHTML5 Canvas APIなどの標準Web APIのみを用いてブラウザ内でローカル実行され、機密データを外部サーバーへ送信しません。</p><h2>品質基準と技術情報</h2><p>RFC 8259・RFC 9562・RFC 7519などの標準仕様に準拠して検証されており、<a href="/ja/blog">技術ブログ</a>や実務ガイドを継続的に更新しています。</p>`
+          en: `<h2>Why We Built DevToolz</h2><p>DevToolz unifies more than 25 browser-based developer utilities—spanning JSON formatting, JWT decoding, cryptographic password and hash generation, regex testing, image compression, and AI prompt engineering—into a single privacy-first workspace.</p><h2>Client-Side Privacy &amp; Web Standards</h2><p>Every utility executes locally inside your browser using standard Web APIs such as the Web Crypto API and HTML5 Canvas API. Sensitive payloads, tokens, and source code never leave your device over the network.</p><h2>Engineering &amp; Editorial Standards</h2><p>All tools are validated against RFC 8259, RFC 9562, and RFC 7519 specifications and accompanied by practical usage guides, FAQs, and original engineering articles on our <a href="/blog/">Tech Blog</a>.</p>`,
+          ko: `<h2>DevToolz 개발 배경</h2><p>DevToolz는 JSON 포매팅, JWT 디코딩, 암호학적 비밀번호 및 해시 생성, 정규표현식 테스트, 이미지 압축, AI 프롬프트 설계 등 25종 이상의 실무 도구를 광고 과부하와 서버 전송 걱정 없는 하나의 워크스페이스로 통합하기 위해 만들어졌습니다.</p><h2>클라이언트 로컬 처리 원칙</h2><p>모든 도구는 Web Crypto API 및 HTML5 Canvas API 등 브라우저 표준 API만을 이용해 사용자 기기 내부에서 실행되며, 입력한 코드나 토큰이 외부 서버로 전송되지 않습니다.</p><h2>표준 규격 준수 및 기술 문서</h2><p>RFC 8259, RFC 9562, RFC 7519 등 표준 명세를 기준으로 도구를 검증하고 <a href="/ko/blog/">기술 블로그</a>와 상세 가이드를 지속적으로 관리합니다.</p>`,
+          ja: `<h2>DevToolzの開発理念</h2><p>DevToolzは、JSON整形、JWTデコード、暗号論的パスワード・ハッシュ生成、正規表現テスト、画像圧縮、AIプロンプト設計など25種類以上の開発者向けツールを、一つのプライバシー重視ワークスペースに統合しています。</p><h2>クライアント完結アーキテクチャ</h2><p>すべてのツールはWeb Crypto APIやHTML5 Canvas APIなどの標準Web APIのみを用いてブラウザ内でローカル実行され、機密データを外部サーバーへ送信しません。</p><h2>品質基準と技術情報</h2><p>RFC 8259・RFC 9562・RFC 7519などの標準仕様に準拠して検証されており、<a href="/ja/blog/">技術ブログ</a>や実務ガイドを継続的に更新しています。</p>`
         }
       },
       privacy: {
         title: { en: 'Privacy Policy | DevToolz', ko: '개인정보 처리방침 | DevToolz', ja: 'プライバシーポリシー | DevToolz' },
         desc: { en: 'DevToolz operates 100% locally in your browser. Read our comprehensive Privacy Policy.', ko: 'DevToolz는 사용자의 모든 입력 데이터를 브라우저 내부에서만 처리합니다. 상세 개인정보 처리방침을 확인하세요.', ja: 'DevToolzの包括的プライバシーポリシー。入力データはサーバーに一切送信されません。' },
         body: {
-          en: `<h2>1. Local Browser Processing</h2><p>All developer utilities on DevToolz run exclusively inside your browser. Inputs pasted into JSON, JWT, Diff, Hash, or Image tools are never uploaded or stored on our servers.</p><h2>2. Advertising &amp; Analytics</h2><p>We use Google AdSense, Kakao AdFit, Google Analytics, and Microsoft Clarity to support free access and measure aggregated site performance. You can manage personalized ad preferences at Google Ads Settings.</p><h2>3. Contact</h2><p>For privacy inquiries, contact <a href="mailto:support@zezelab.xyz">support@zezelab.xyz</a> or visit our <a href="/contact">Contact page</a>.</p>`,
-          ko: `<h2>1. 브라우저 로컬 데이터 처리</h2><p>DevToolz의 모든 유틸리티는 사용자 웹 브라우저 내부에서만 동작하며, 입력한 JSON, JWT, 비밀번호, 이미지 파일은 외부 서버로 전송되거나 저장되지 않습니다.</p><h2>2. 광고 및 웹 분석 파트너</h2><p>무료 서비스 운영을 위해 Google 애드센스, 카카오 애드핏, Google 애널리틱스, Microsoft Clarity를 사용하며, 맞춤형 광고 설정은 Google 광고 설정에서 언제든 변경할 수 있습니다.</p><h2>3. 문의처</h2><p>개인정보 보호 관련 문의는 <a href="mailto:support@zezelab.xyz">support@zezelab.xyz</a> 또는 <a href="/ko/contact">문의하기 페이지</a>로 연락해 주세요.</p>`,
-          ja: `<h2>1. ブラウザ内ローカル処理</h2><p>DevToolzのすべてのユーティリティはユーザーのブラウザ内のみで実行され、入力されたJSON・JWT・パスワード・画像データが外部サーバーへ送信・保存されることはありません。</p><h2>2. 広告およびアクセス解析</h2><p>無料運営のためGoogle AdSense、Kakao AdFit、Google Analytics、Microsoft Clarityを利用しています。パーソナライズ広告はGoogle広告設定からいつでも無効化できます。</p><h2>3. お問い合わせ窓口</h2><p>プライバシーに関するご質問は <a href="mailto:support@zezelab.xyz">support@zezelab.xyz</a> または<a href="/ja/contact">お問い合わせページ</a>までご連絡ください。</p>`
+          en: `<h2>1. Local Browser Processing</h2><p>All developer utilities on DevToolz run exclusively inside your browser. Inputs pasted into JSON, JWT, Diff, Hash, or Image tools are never uploaded or stored on our servers.</p><h2>2. Advertising &amp; Analytics</h2><p>We use Google AdSense, Kakao AdFit, Google Analytics, and Microsoft Clarity to support free access and measure aggregated site performance. You can manage personalized ad preferences at Google Ads Settings.</p><h2>3. Contact</h2><p>For privacy inquiries, contact <a href="mailto:support@zezelab.xyz">support@zezelab.xyz</a> or visit our <a href="/contact/">Contact page</a>.</p>`,
+          ko: `<h2>1. 브라우저 로컬 데이터 처리</h2><p>DevToolz의 모든 유틸리티는 사용자 웹 브라우저 내부에서만 동작하며, 입력한 JSON, JWT, 비밀번호, 이미지 파일은 외부 서버로 전송되거나 저장되지 않습니다.</p><h2>2. 광고 및 웹 분석 파트너</h2><p>무료 서비스 운영을 위해 Google 애드센스, 카카오 애드핏, Google 애널리틱스, Microsoft Clarity를 사용하며, 맞춤형 광고 설정은 Google 광고 설정에서 언제든 변경할 수 있습니다.</p><h2>3. 문의처</h2><p>개인정보 보호 관련 문의는 <a href="mailto:support@zezelab.xyz">support@zezelab.xyz</a> 또는 <a href="/ko/contact/">문의하기 페이지</a>로 연락해 주세요.</p>`,
+          ja: `<h2>1. ブラウザ内ローカル処理</h2><p>DevToolzのすべてのユーティリティはユーザーのブラウザ内のみで実行され、入力されたJSON・JWT・パスワード・画像データが外部サーバーへ送信・保存されることはありません。</p><h2>2. 広告およびアクセス解析</h2><p>無料運営のためGoogle AdSense、Kakao AdFit、Google Analytics、Microsoft Clarityを利用しています。パーソナライズ広告はGoogle広告設定からいつでも無効化できます。</p><h2>3. お問い合わせ窓口</h2><p>プライバシーに関するご質問は <a href="mailto:support@zezelab.xyz">support@zezelab.xyz</a> または<a href="/ja/contact/">お問い合わせページ</a>までご連絡ください。</p>`
         }
       },
       terms: {
         title: { en: 'Terms of Service | DevToolz', ko: '서비스 이용약관 | DevToolz', ja: '利用規約 | DevToolz' },
         desc: { en: 'Terms and conditions governing the use of DevToolz developer utilities.', ko: 'DevToolz 웹 서비스 및 개발자 유틸리티 이용 약관입니다.', ja: 'DevToolzの開発者向けユーティリティ利用規約です。' },
         body: {
-          en: `<h2>1. Acceptance &amp; Free Utility Access</h2><p>DevToolz provides free browser-based software utilities and technical guides for software engineers and learners. By accessing https://www.zezelab.xyz, you agree to use the tools lawfully.</p><h2>2. Client-Side Responsibility</h2><p>Because computations run on your local device without server storage, you are responsible for verifying generated outputs before deploying them to production environments.</p><h2>3. Disclaimer</h2><p>All utilities are provided "as is" without warranties of any kind.</p>`,
-          ko: `<h2>1. 약관 동의 및 무료 서비스 이용</h2><p>DevToolz(https://www.zezelab.xyz)는 소프트웨어 엔지니어와 학습자를 위해 무료 웹 개발자 도구와 기술 가이드를 제공합니다.</p><h2>2. 로컬 연산 결과의 검증 책임</h2><p>모든 처리는 사용자 브라우저에서 수행되므로 프로덕션 환경 적용 전 생성·변환된 결과물의 최종 검증 책임은 사용자에게 있습니다.</p><h2>3. 보증의 부인</h2><p>서비스는 "있는 그대로" 제공되며 특정 목적에 대한 적합성을 보증하지 않습니다.</p>`,
-          ja: `<h2>1. 利用規約への同意</h2><p>DevToolz（https://www.zezelab.xyz）は、開発者および学習者向けにブラウザ完結型ユーティリティと技術情報を無料で提供しています。</p><h2>2. ローカル処理結果の確認責任</h2><p>すべての変換・検証処理はお使いの端末上で実行されます。本番環境への適用前に必ず出力内容をご自身で確認してください。</p><h2>3. 免責事項</h2><p>本サービスは現状有姿で提供され、特定目的への適合性を保証するものではありません。</p>`
+          en: `<h2>1. Acceptance &amp; Free Utility Access</h2><p>DevToolz provides free browser-based software utilities and technical guides for software engineers and learners. By accessing https://www.zezelab.xyz/, you agree to use the tools lawfully.</p><h2>2. Client-Side Responsibility</h2><p>Because computations run on your local device without server storage, you are responsible for verifying generated outputs before deploying them to production environments.</p><h2>3. Disclaimer</h2><p>All utilities are provided "as is" without warranties of any kind.</p>`,
+          ko: `<h2>1. 약관 동의 및 무료 서비스 이용</h2><p>DevToolz(https://www.zezelab.xyz/)는 소프트웨어 엔지니어와 학습자를 위해 무료 웹 개발자 도구와 기술 가이드를 제공합니다.</p><h2>2. 로컬 연산 결과의 검증 책임</h2><p>모든 처리는 사용자 브라우저에서 수행되므로 프로덕션 환경 적용 전 생성·변환된 결과물의 최종 검증 책임은 사용자에게 있습니다.</p><h2>3. 보증의 부인</h2><p>서비스는 "있는 그대로" 제공되며 특정 목적에 대한 적합성을 보증하지 않습니다.</p>`,
+          ja: `<h2>1. 利用規約への同意</h2><p>DevToolz（https://www.zezelab.xyz/）は、開発者および学習者向けにブラウザ完結型ユーティリティと技術情報を無料で提供しています。</p><h2>2. ローカル処理結果の確認責任</h2><p>すべての変換・検証処理はお使いの端末上で実行されます。本番環境への適用前に必ず出力内容をご自身で確認してください。</p><h2>3. 免責事項</h2><p>本サービスは現状有姿で提供され、特定目的への適合性を保証するものではありません。</p>`
         }
       },
       contact: {
@@ -595,70 +646,79 @@ function createStaticPage(route, lang) {
           ko: `<h2>직접 문의 채널</h2><p>오류 제보, 신규 도구 요청, 개인정보 및 제휴 문의는 공식 이메일(<a href="mailto:support@zezelab.xyz">support@zezelab.xyz</a>) 또는 문의 양식을 통해 접수해 주세요. 영업일 기준 2일 이내에 답변드립니다.</p>`,
           ja: `<h2>お問い合わせ窓口</h2><p>不具合の報告、新機能のご要望、プライバシーに関するご質問は公式メール（<a href="mailto:support@zezelab.xyz">support@zezelab.xyz</a>）またはお問い合わせフォームよりお送りください。通常2営業日以内にご返信いたします。</p>`
         }
+      },
+      donate: {
+        title: { en: 'Support & Donate to DevToolz | DevToolz', ko: 'DevToolz 후원하기 | 개발자 도구 운영 지원', ja: 'DevToolzを支援する | 寄付のご案内' },
+        desc: {
+          en: 'Support DevToolz development and hosting. Free, privacy-first online developer utilities and AI prompt tools running locally in your browser.',
+          ko: 'DevToolz 서비스 운영 및 기능 개선을 응원해 주세요. 모든 개발자 도구는 브라우저에서 무료로 안전하게 실행됩니다.',
+          ja: 'DevToolzの運営と機能開発をご支援いただけます。すべての開発者ツールはブラウザ内で無料・安全に動作します。'
+        },
+        body: {
+          en: `<p>Your support helps keep DevToolz free and privacy-first for developers worldwide.</p>`,
+          ko: `<p>후원을 통해 광고 부담 없이 빠르고 안전한 무료 개발자 도구를 지속적으로 운영할 수 있습니다.</p>`,
+          ja: `<p>皆様のご支援により、プライバシー重視の無料開発者ツールを継続的に運営・改善できます。</p>`
+        }
       }
     }[route] || {
       title: { en: `${route.toUpperCase()} | DevToolz`, ko: `${route.toUpperCase()} | DevToolz`, ja: `${route.toUpperCase()} | DevToolz` },
-      desc: { en: 'DevToolz developer utility page.', ko: 'DevToolz 개발자 유틸리티 안내 페이지.', ja: 'DevToolz開発者ユーティリティページ。' },
+      desc: { en: 'DevToolz developer utility page running 100% locally in your browser.', ko: '브라우저에서 안전하게 실행되는 DevToolz 개발자 유틸리티 페이지입니다.', ja: 'ブラウザ内で安全に動作するDevToolz開発者ユーティリティページです。' },
       body: { en: '', ko: '', ja: '' }
     };
 
-    const langKey = ['en', 'ko', 'ja'].includes(lang) ? lang : 'en';
     pageTitle = staticInfo.title[langKey] || staticInfo.title.en;
     pageDesc = staticInfo.desc[langKey] || staticInfo.desc.en;
     const bodyHtml = (staticInfo.body && (staticInfo.body[langKey] || staticInfo.body.en)) || '';
 
     staticHtml = `
       <article>
-        <h1>${pageTitle}</h1>
-        <p>${pageDesc}</p>
+        <h1>${escapeHtml(pageTitle)}</h1>
+        <p>${escapeHtml(pageDesc)}</p>
         ${bodyHtml}
       </article>
     `;
-  }
 
-  const escapeAttr = (str) =>
-    String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/"/g, '&quot;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+    pageGraph.push({
+      "@type": "WebPage",
+      "name": pageTitle,
+      "description": pageDesc,
+      "url": currentUrl,
+      "inLanguage": langKey
+    });
+  }
 
   const safeTitleAttr = escapeAttr(pageTitle);
   const safeDescAttr = escapeAttr(pageDesc);
-  const safeTitleHtml = String(pageTitle || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  const safeTitleHtml = escapeHtml(pageTitle);
+  const robotsContent = isNoindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
 
-  let newHtml = baseHtml.replace(/<html lang="[^"]*">/, `<html lang="${lang}">`);
+  let newHtml = baseHtml.replace(/<html lang="[^"]*">/, `<html lang="${langKey}">`);
   newHtml = newHtml.replace(/<title>.*?<\/title>/, `<title>${safeTitleHtml}</title>`);
-  newHtml = newHtml.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${safeDescAttr}" />`);
-  newHtml = newHtml.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${safeDescAttr}" />`);
-  newHtml = newHtml.replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${safeDescAttr}" />`);
-  newHtml = newHtml.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${safeTitleAttr}" />`);
-  newHtml = newHtml.replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${safeTitleAttr}" />`);
-  newHtml = newHtml.replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${currentUrl}" />`);
-  
-  const routeSuffix = route ? `/${route}` : '';
-  newHtml = newHtml.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${currentUrl}" />`);
-  newHtml = newHtml.replace(/<link rel="alternate" hreflang="en" href=".*?" \/>/, `<link rel="alternate" hreflang="en" href="https://www.zezelab.xyz${routeSuffix}" />`);
-  newHtml = newHtml.replace(/<link rel="alternate" hreflang="ko" href=".*?" \/>/, `<link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko${routeSuffix}" />`);
-  newHtml = newHtml.replace(/<link rel="alternate" hreflang="ja" href=".*?" \/>/, `<link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja${routeSuffix}" />`);
-  newHtml = newHtml.replace(/<link rel="alternate" hreflang="x-default" href=".*?" \/>/, `<link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz${routeSuffix}" />`);
+  newHtml = newHtml.replace(/<meta name="robots" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="robots" content="${robotsContent}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/<meta name="description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="description" content="${safeDescAttr}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/<meta property="og:locale" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:locale" content="${OG_LOCALES[langKey]}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/<meta property="og:description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:description" content="${safeDescAttr}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/<meta name="twitter:description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="twitter:description" content="${safeDescAttr}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/<meta property="og:title" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:title" content="${safeTitleAttr}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/<meta name="twitter:title" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="twitter:title" content="${safeTitleAttr}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/<meta property="og:url" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:url" content="${currentUrl}" data-static-seo="true" />`);
 
-  // Replace default JSON-LD with structured data tailored specifically to this page
+  newHtml = newHtml.replace(/<link rel="canonical" href=".*?"(?: data-static-seo="true")? \/>/, `<link rel="canonical" href="${currentUrl}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/<link rel="alternate" hreflang="en" href=".*?"(?: data-static-seo="true")? \/>/, `<link rel="alternate" hreflang="en" href="${buildCanonicalUrl('en', route)}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/<link rel="alternate" hreflang="ko" href=".*?"(?: data-static-seo="true")? \/>/, `<link rel="alternate" hreflang="ko" href="${buildCanonicalUrl('ko', route)}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/<link rel="alternate" hreflang="ja" href=".*?"(?: data-static-seo="true")? \/>/, `<link rel="alternate" hreflang="ja" href="${buildCanonicalUrl('ja', route)}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/<link rel="alternate" hreflang="x-default" href=".*?"(?: data-static-seo="true")? \/>/, `<link rel="alternate" hreflang="x-default" href="${buildCanonicalUrl('en', route)}" data-static-seo="true" />`);
+
   const formattedJsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": pageGraph
   }, null, 2);
 
   newHtml = newHtml.replace(
-    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-    `<script type="application/ld+json">\n${formattedJsonLd}\n</script>`
+    /<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/,
+    `<script type="application/ld+json" data-static-seo="true">\n${formattedJsonLd}\n</script>`
   );
 
-  // Inject route-specific semantic HTML inside #root (removed cleanly on client mount in src/main.tsx)
-  // and keep noscript fallback using h2 so there is exactly one h1 inside body.
   const noscriptHtml = staticHtml
     .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
     .replace(/<\/h1>/gi, '</h2>');
@@ -670,8 +730,51 @@ function createStaticPage(route, lang) {
     /<noscript>[\s\S]*?<\/noscript>/,
     `<noscript>\n<div class="static-seo-container">\n${noscriptHtml}\n</div>\n</noscript>`
   );
-  
+
   fs.writeFileSync(path.join(dir, 'index.html'), newHtml);
+}
+
+function create404Page() {
+  const title = '404 - Page Not Found | DevToolz';
+  const desc = 'The requested page could not be found on DevToolz. Return to our free online developer tools directory.';
+  const staticHtml = `
+    <article>
+      <h1>404 - Page Not Found</h1>
+      <p>${escapeHtml(desc)}</p>
+      <ul>
+        <li><a href="/">DevToolz Home (English)</a></li>
+        <li><a href="/ko/">DevToolz 홈 (한국어)</a></li>
+        <li><a href="/ja/">DevToolz ホーム (日本語)</a></li>
+      </ul>
+    </article>
+  `;
+  const noscriptHtml = staticHtml
+    .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
+    .replace(/<\/h1>/gi, '</h2>');
+
+  let html404 = baseHtml;
+  html404 = html404.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
+  html404 = html404.replace(/<meta name="robots" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="robots" content="noindex, nofollow" data-static-seo="true" />`);
+  html404 = html404.replace(/<meta name="description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="description" content="${escapeAttr(desc)}" data-static-seo="true" />`);
+  html404 = html404.replace(/<meta property="og:description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:description" content="${escapeAttr(desc)}" data-static-seo="true" />`);
+  html404 = html404.replace(/<meta name="twitter:description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="twitter:description" content="${escapeAttr(desc)}" data-static-seo="true" />`);
+  html404 = html404.replace(/<meta property="og:title" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:title" content="${escapeAttr(title)}" data-static-seo="true" />`);
+  html404 = html404.replace(/<meta name="twitter:title" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="twitter:title" content="${escapeAttr(title)}" data-static-seo="true" />`);
+  html404 = html404.replace(/<meta property="og:url" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:url" content="${DOMAIN}/404.html" data-static-seo="true" />`);
+  html404 = html404.replace(/\s*<link rel="canonical" href=".*?"(?: data-static-seo="true")? \/>\n?/g, '\n');
+  html404 = html404.replace(/\s*<link rel="alternate" hreflang="[^"]*" href=".*?"(?: data-static-seo="true")? \/>\n?/g, '\n');
+  html404 = html404.replace(/\s*<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\n?/g, '\n');
+  html404 = html404.replace(
+    /<div id="root"><\/div>/,
+    `<div id="root"><main id="static-content" class="static-seo-container">\n${staticHtml}\n</main></div>`
+  );
+  html404 = html404.replace(
+    /<noscript>[\s\S]*?<\/noscript>/,
+    `<noscript>\n<div class="static-seo-container">\n${noscriptHtml}\n</div>\n</noscript>`
+  );
+
+  fs.writeFileSync(path.join(__dirname, 'dist', '404.html'), html404);
+  console.log('Generated dist/404.html with noindex, nofollow.');
 }
 
 baseRoutes.forEach(route => {
@@ -679,8 +782,8 @@ baseRoutes.forEach(route => {
     createStaticPage(route, lang);
   });
 });
+create404Page();
 
-console.log(`Static pages generated for ${baseRoutes.length} routes across ${LANGUAGES.length} languages!`);
+console.log(`Static pages generated for ${baseRoutes.length} routes across ${LANGUAGES.length} languages (${baseRoutes.length * LANGUAGES.length} pages + 404.html)!`);
 
-// Clean up temp_build directory
 fs.rmSync(path.join(__dirname, 'temp_build'), { recursive: true, force: true });
