@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Link, useParams, useLocation } from 'react-router-dom';
-import { Code2, Key, Type, ArrowRight, Binary, Link as LinkIcon, Search, Shield, Terminal, FileText, FileJson, Palette, Fingerprint, Hash, Clock, QrCode, FileDiff, Image as ImageIcon, Bot, Braces, Layers, Calculator, Star, PinOff, Activity, TrendingUp, BookOpen } from 'lucide-react';
+import { Code2, Key, Type, ArrowRight, Binary, Link as LinkIcon, Search, Shield, Terminal, FileText, FileJson, Palette, Fingerprint, Hash, Clock, QrCode, FileDiff, Image as ImageIcon, Bot, Braces, Layers, Calculator, Star, PinOff, Activity, TrendingUp, BookOpen, Store, ScanFace } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { useTranslation } from 'react-i18next';
 import { useFavorites } from '../hooks/useFavorites';
@@ -830,7 +830,7 @@ export function Home() {
             <LinkIcon className="h-6 w-6 text-slate-500 dark:text-slate-400 mr-3" />
             <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{t('home.partners.title')}</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <a href="https://everydaycalcs.pages.dev" target="_blank" rel="noopener noreferrer" className="group relative bg-gradient-to-br from-indigo-50 to-white dark:from-indigo-900/20 dark:to-slate-800 border border-indigo-100 dark:border-indigo-800/50 rounded-2xl p-6 hover:shadow-lg hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-all duration-300 flex flex-col h-full transform hover:-translate-y-1">
               <div className="inline-flex p-3 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 mb-4 w-fit shadow-sm">
                 <Calculator className="h-6 w-6" />
@@ -872,6 +872,66 @@ export function Home() {
                 {t('home.partners.inselfcolor.desc')}
               </p>
               <div className="flex items-center text-rose-600 dark:text-rose-400 font-bold mt-auto text-sm">
+                Visit Site <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-2 transition-transform" />
+              </div>
+            </a>
+
+            <a href="https://zeze-lotto.vercel.app" target="_blank" rel="noopener noreferrer" className="group relative bg-gradient-to-br from-amber-50 to-white dark:from-amber-900/20 dark:to-slate-800 border border-amber-100 dark:border-amber-800/50 rounded-2xl p-6 hover:shadow-lg hover:border-amber-300 dark:hover:border-amber-500/50 transition-all duration-300 flex flex-col h-full transform hover:-translate-y-1">
+              <div className="inline-flex p-3 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 mb-4 w-fit shadow-sm">
+                <TrendingUp className="h-6 w-6" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                {t('home.partners.lottolab')}
+              </h3>
+              <p className="text-slate-500 dark:text-slate-400 flex-1 mb-4 leading-relaxed">
+                {t('home.partners.lottolab.desc')}
+              </p>
+              <div className="flex items-center text-amber-600 dark:text-amber-400 font-bold mt-auto text-sm">
+                Visit Site <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-2 transition-transform" />
+              </div>
+            </a>
+
+            <a href="https://marginfit.pages.dev" target="_blank" rel="noopener noreferrer" className="group relative bg-gradient-to-br from-cyan-50 to-white dark:from-cyan-900/20 dark:to-slate-800 border border-cyan-100 dark:border-cyan-800/50 rounded-2xl p-6 hover:shadow-lg hover:border-cyan-300 dark:hover:border-cyan-500/50 transition-all duration-300 flex flex-col h-full transform hover:-translate-y-1">
+              <div className="inline-flex p-3 rounded-xl bg-cyan-100 dark:bg-cyan-900/50 text-cyan-600 dark:text-cyan-400 mb-4 w-fit shadow-sm">
+                <Store className="h-6 w-6" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                {t('home.partners.marginfit')}
+              </h3>
+              <p className="text-slate-500 dark:text-slate-400 flex-1 mb-4 leading-relaxed">
+                {t('home.partners.marginfit.desc')}
+              </p>
+              <div className="flex items-center text-cyan-600 dark:text-cyan-400 font-bold mt-auto text-sm">
+                Visit Site <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-2 transition-transform" />
+              </div>
+            </a>
+
+            <a href="https://calculator-5ft.pages.dev" target="_blank" rel="noopener noreferrer" className="group relative bg-gradient-to-br from-blue-50 to-white dark:from-blue-900/20 dark:to-slate-800 border border-blue-100 dark:border-blue-800/50 rounded-2xl p-6 hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-500/50 transition-all duration-300 flex flex-col h-full transform hover:-translate-y-1">
+              <div className="inline-flex p-3 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 mb-4 w-fit shadow-sm">
+                <Calculator className="h-6 w-6" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                {t('home.partners.standardcalc')}
+              </h3>
+              <p className="text-slate-500 dark:text-slate-400 flex-1 mb-4 leading-relaxed">
+                {t('home.partners.standardcalc.desc')}
+              </p>
+              <div className="flex items-center text-blue-600 dark:text-blue-400 font-bold mt-auto text-sm">
+                Visit Site <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-2 transition-transform" />
+              </div>
+            </a>
+
+            <a href="https://animalfacetest.pages.dev" target="_blank" rel="noopener noreferrer" className="group relative bg-gradient-to-br from-purple-50 to-white dark:from-purple-900/20 dark:to-slate-800 border border-purple-100 dark:border-purple-800/50 rounded-2xl p-6 hover:shadow-lg hover:border-purple-300 dark:hover:border-purple-500/50 transition-all duration-300 flex flex-col h-full transform hover:-translate-y-1">
+              <div className="inline-flex p-3 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 mb-4 w-fit shadow-sm">
+                <ScanFace className="h-6 w-6" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                {t('home.partners.animalfacetest')}
+              </h3>
+              <p className="text-slate-500 dark:text-slate-400 flex-1 mb-4 leading-relaxed">
+                {t('home.partners.animalfacetest.desc')}
+              </p>
+              <div className="flex items-center text-purple-600 dark:text-purple-400 font-bold mt-auto text-sm">
                 Visit Site <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-2 transition-transform" />
               </div>
             </a>
