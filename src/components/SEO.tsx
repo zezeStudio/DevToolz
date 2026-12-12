@@ -12,6 +12,7 @@ interface SEOProps {
   noindex?: boolean;
   keywords?: string[];
   datePublished?: string;
+  dateModified?: string;
 }
 
 const OG_LOCALES = {
@@ -29,6 +30,7 @@ export function SEO({
   noindex = false,
   keywords = [],
   datePublished,
+  dateModified,
 }: SEOProps) {
   const { i18n } = useTranslation();
   const { lang } = useParams();
@@ -95,7 +97,9 @@ export function SEO({
             '@id': fullUrl,
           },
           inLanguage: activeLang,
-          ...(datePublished ? { datePublished, dateModified: datePublished } : {}),
+          ...(datePublished
+            ? { datePublished, dateModified: dateModified || datePublished }
+            : {}),
           image: `${baseUrl}/og-image.png`,
           author: {
             '@type': 'Organization',

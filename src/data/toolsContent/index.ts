@@ -1,20 +1,41 @@
-import { ToolContentData } from './types';
-import { dataTools } from './dataTools';
-import { securityTools } from './securityTools';
-import { utilityTools } from './utilityTools';
-import { aiTools } from './aiTools';
+import { SupportedLang, ToolContentData, ToolTechnicalGuide } from './types';
+import { dataTools as rawDataTools } from './dataTools';
+import { securityTools as rawSecurityTools } from './securityTools';
+import { utilityTools as rawUtilityTools } from './utilityTools';
+import { aiTools as rawAiTools } from './aiTools';
+import { dataToolGuides } from './guidesData';
+import { securityToolGuides } from './guidesSecurity';
+import { utilityToolGuides } from './guidesUtility';
+import { aiToolGuidesPart1 } from './guidesAiPart1';
+import { aiToolGuidesPart2 } from './guidesAiPart2';
 
 export * from './types';
-export { dataTools } from './dataTools';
-export { securityTools } from './securityTools';
-export { utilityTools } from './utilityTools';
-export { aiTools } from './aiTools';
+
+const allToolGuides: Record<string, Record<SupportedLang, ToolTechnicalGuide>> = {
+  ...dataToolGuides,
+  ...securityToolGuides,
+  ...utilityToolGuides,
+  ...aiToolGuidesPart1,
+  ...aiToolGuidesPart2
+};
+
+function attachGuides(items: ToolContentData[]): ToolContentData[] {
+  return items.map((tool) => ({
+    ...tool,
+    technicalGuide: tool.technicalGuide || allToolGuides[tool.id]
+  }));
+}
+
+export const dataTools = attachGuides(rawDataTools);
+export const securityTools = attachGuides(rawSecurityTools);
+export const utilityTools = attachGuides(rawUtilityTools);
+export const aiTools = attachGuides(rawAiTools);
 
 export const allToolsContent: ToolContentData[] = [
   ...dataTools,
   ...securityTools,
   ...utilityTools,
-  ...aiTools,
+  ...aiTools
 ];
 
 export const toolsContentMap: Record<string, ToolContentData> = allToolsContent.reduce((acc, tool) => {

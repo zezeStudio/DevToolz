@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { Search, Info, Copy, Check, Trash2, AlertCircle, BookOpen, Clock, ArrowRight, List, ChevronDown, ChevronUp, HelpCircle, Lightbulb, AlertTriangle } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { ToolDetailSection } from '../components/ToolDetailSection';
@@ -73,6 +73,7 @@ export function RegexTester() {
   const [replaceText, setReplaceText] = useState('user@domain.com');
   const [copied, setCopied] = useState(false);
   const [showCheatsheet, setShowCheatsheet] = useState(false);
+  const highlightOverlayRef = useRef<HTMLDivElement>(null);
 
   useActiveToolUsage('regex-tester', `${mode}:${pattern}:${flags}:${testText}:${replaceText}`);
 
@@ -86,14 +87,16 @@ export function RegexTester() {
   ];
 
   const results = useMemo(() => {
-    if (!pattern) return { matches: [], error: null, replacedText: testText, execTime: '0.00' };
+    if (!pattern) return { matches: [], error: null, replacedText: testText, execTime: '0.00', truncated: false };
 
+    const MAX_MATCHES = 2000;
     const start = performance.now();
     try {
       const regex = new RegExp(pattern, flags);
       const matches = [];
       let match;
       let replacedText = testText;
+      let truncated = false;
 
       if (mode === 'replace') {
         replacedText = testText.replace(regex, replaceText);
@@ -102,6 +105,10 @@ export function RegexTester() {
       if (flags.includes('g')) {
         let lastMatchIndex = -1;
         while ((match = regex.exec(testText)) !== null) {
+          if (matches.length >= MAX_MATCHES) {
+            truncated = true;
+            break;
+          }
           // Prevent infinite loops if the regex doesn't advance
           if (match.index === lastMatchIndex && regex.lastIndex === lastMatchIndex) {
             regex.lastIndex++;
@@ -114,7 +121,7 @@ export function RegexTester() {
             index: match.index,
             groups: match.slice(1),
           });
-          
+
           if (match[0].length === 0) {
             regex.lastIndex++;
           }
@@ -131,9 +138,9 @@ export function RegexTester() {
       }
 
       const end = performance.now();
-      return { matches, error: null, replacedText, execTime: (end - start).toFixed(2) };
+      return { matches, error: null, replacedText, execTime: (end - start).toFixed(2), truncated };
     } catch (e) {
-      return { matches: [], error: (e as Error).message, replacedText: testText, execTime: '0.00' };
+      return { matches: [], error: (e as Error).message, replacedText: testText, execTime: '0.00', truncated: false };
     }
   }, [pattern, flags, testText, mode, replaceText]);
 
@@ -333,12 +340,19 @@ export function RegexTester() {
               <textarea
                 value={testText}
                 onChange={(e) => setTestText(e.target.value)}
+                onScroll={(e) => {
+                  if (highlightOverlayRef.current) {
+                    highlightOverlayRef.current.scrollTop = e.currentTarget.scrollTop;
+                    highlightOverlayRef.current.scrollLeft = e.currentTarget.scrollLeft;
+                  }
+                }}
                 rows={mode === 'replace' ? 8 : 6}
                 className="block w-full h-full min-h-[150px] p-3 md:p-4 border-2 border-slate-200 dark:border-white/[0.06] rounded-xl focus:outline-none focus:border-blue-500 transition-colors resize-y relative z-10 text-transparent caret-slate-900 dark:caret-white bg-slate-50 dark:bg-black/20 focus:ring-2 focus:ring-emerald-500/50"
                 spellCheck={false}
                 style={{ lineHeight: '1.625' }}
               />
-              <div 
+              <div
+                ref={highlightOverlayRef}
                 className="absolute inset-0 p-3 md:p-4 whitespace-pre-wrap break-words pointer-events-none overflow-auto text-slate-900 dark:text-slate-300"
                 style={{ lineHeight: '1.625' }}
               >
@@ -379,7 +393,7 @@ export function RegexTester() {
                 {t('regex.execTime', { time: results.execTime })}
               </span>
               <span className="px-2 md:px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-900 dark:text-blue-300 text-[10px] md:text-xs font-bold rounded-full">
-                {t('regex.matchCount', { count: results.matches.length })}
+                {t('regex.matchCount', { count: results.matches.length })}{results.truncated ? ' (capped at 2,000)' : ''}
               </span>
             </div>
           </div>

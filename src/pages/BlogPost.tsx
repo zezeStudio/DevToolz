@@ -1,6 +1,17 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ChevronLeft, Calendar, Clock, User, Wrench, ArrowRight } from 'lucide-react';
+import {
+  ChevronLeft,
+  Calendar,
+  Clock,
+  User,
+  Wrench,
+  ArrowRight,
+  RefreshCw,
+  BookMarked,
+  ExternalLink,
+  History,
+} from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { blogArticles } from './blogData';
 import { blogArticlesKo } from './blogDataKo';
@@ -10,6 +21,11 @@ import { blogArticlesMetaMap, BlogLang } from '../data/blogMeta';
 const uiCopy: Record<BlogLang, {
   backToBlog: string;
   author: string;
+  published: string;
+  lastReviewed: string;
+  standardsTitle: string;
+  standardsSubtitle: string;
+  changelogTitle: string;
   relatedTools: string;
   openTool: string;
   aboutHeading: string;
@@ -20,9 +36,14 @@ const uiCopy: Record<BlogLang, {
   en: {
     backToBlog: 'Back to Engineering Blog',
     author: 'DevToolz Engineering Team',
+    published: 'Published',
+    lastReviewed: 'Last Reviewed',
+    standardsTitle: 'Official Standards & Technical References',
+    standardsSubtitle: 'Primary specifications and official documentation verified for this guide:',
+    changelogTitle: 'Review & Revision History',
     relatedTools: 'Try the Related Tools in Your Browser',
     openTool: 'Open Tool',
-    aboutHeading: 'About DevToolz',
+    aboutHeading: 'About DevToolz Engineering',
     aboutBody: 'DevToolz publishes practical technical guides alongside browser-based developer utilities. Every tool runs locally on your device using standard Web APIs without transmitting payloads to external servers.',
     notFoundTitle: 'Article Not Found',
     notFoundDesc: 'The requested technical article could not be found. Browse our engineering blog to view all available guides.',
@@ -30,9 +51,14 @@ const uiCopy: Record<BlogLang, {
   ko: {
     backToBlog: '기술 블로그 목록으로 돌아가기',
     author: 'DevToolz 엔지니어링 팀',
+    published: '최초 발행',
+    lastReviewed: '최종 검수',
+    standardsTitle: '공식 기술 표준 및 참고 문서',
+    standardsSubtitle: '본 아티클 작성 및 검증 시 참조한 공식 표준 규격과 기술 문서입니다:',
+    changelogTitle: '기술 검수 및 변경 이력',
     relatedTools: '본문과 관련된 브라우저 도구 바로 실행하기',
     openTool: '도구 열기',
-    aboutHeading: 'DevToolz 소개',
+    aboutHeading: 'DevToolz 엔지니어링 소개',
     aboutBody: 'DevToolz는 실무 개발자를 위한 웹 유틸리티와 기술 아키텍처 가이드를 함께 제공합니다. 모든 도구는 표준 Web API를 기반으로 사용자의 브라우저에서 로컬 실행되며 입력 데이터를 외부 서버로 전송하지 않습니다.',
     notFoundTitle: '요청하신 글을 찾을 수 없습니다',
     notFoundDesc: '존재하지 않거나 이동된 기술 아티클입니다. 블로그 목록에서 전체 기술 가이드를 확인해 보세요.',
@@ -40,9 +66,14 @@ const uiCopy: Record<BlogLang, {
   ja: {
     backToBlog: '技術ブログ一覧に戻る',
     author: 'DevToolz エンジニアリングチーム',
+    published: '公開日',
+    lastReviewed: '最終確認',
+    standardsTitle: '公式技術標準・リファレンス',
+    standardsSubtitle: '本記事の執筆および技術検証で参照した公式仕様・ドキュメント一覧です：',
+    changelogTitle: 'レビューおよび更新履歴',
     relatedTools: '記事に関連するブラウザツールを試す',
     openTool: 'ツールを開く',
-    aboutHeading: 'DevToolzについて',
+    aboutHeading: 'DevToolz エンジニアリングについて',
     aboutBody: 'DevToolzは、実践的な技術解説とブラウザ完結型の開発者ユーティリティを提供しています。すべてのツールは標準Web APIを用いて端末内で動作し、入力データを外部サーバーへ送信しません。',
     notFoundTitle: '記事が見つかりませんでした',
     notFoundDesc: 'お探しの技術記事は見つかりませんでした。技術ブログ一覧から他の解説記事をご覧ください。',
@@ -105,38 +136,41 @@ export function BlogPost() {
         url={`${langPrefix}/blog/${id}/`}
         applicationCategory="BlogPosting"
         datePublished={meta.date}
+        dateModified={meta.lastReviewed}
       />
 
       <div className="mb-8">
         <Link
           to={`${langPrefix}/blog/`}
-          className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors mb-6"
+          className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors mb-5"
         >
           <ChevronLeft className="w-4 h-4 mr-1" />
           {copy.backToBlog}
         </Link>
 
-        <div className="mb-3">
-          <span className="inline-block px-3 py-1 rounded-md text-xs font-semibold bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">
-            {meta.category[currentLang]}
-          </span>
+        <div className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2.5">
+          {meta.category[currentLang]}
         </div>
 
-        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight mb-5">
           {displayTitle}
         </h1>
 
-        <div className="flex flex-wrap items-center text-sm text-slate-500 dark:text-slate-400 gap-x-5 gap-y-2">
-          <span className="flex items-center">
-            <User className="w-4 h-4 mr-1.5" />
+        <div className="flex flex-wrap items-center text-sm text-slate-600 dark:text-slate-400 gap-x-5 gap-y-2 tabular-nums">
+          <span className="inline-flex items-center">
+            <User className="w-4 h-4 mr-1.5 shrink-0" />
             {copy.author}
           </span>
-          <span className="flex items-center">
-            <Calendar className="w-4 h-4 mr-1.5" />
-            {meta.date}
+          <span className="inline-flex items-center">
+            <Calendar className="w-4 h-4 mr-1.5 shrink-0" />
+            {copy.published}: {meta.date}
           </span>
-          <span className="flex items-center">
-            <Clock className="w-4 h-4 mr-1.5" />
+          <span className="inline-flex items-center text-emerald-700 dark:text-emerald-400 font-medium">
+            <RefreshCw className="w-4 h-4 mr-1.5 shrink-0" />
+            {copy.lastReviewed}: {meta.lastReviewed}
+          </span>
+          <span className="inline-flex items-center">
+            <Clock className="w-4 h-4 mr-1.5 shrink-0" />
             {meta.readTime[currentLang]}
           </span>
         </div>
@@ -146,11 +180,75 @@ export function BlogPost() {
         {articleBody}
       </article>
 
-      {meta.relatedTools.length > 0 && (
-        <section className="mt-10 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 p-6">
+      {meta.standards.length > 0 && (
+        <section className="mt-8 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6">
+          <div className="flex items-center gap-2 mb-1.5">
+            <BookMarked className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              {copy.standardsTitle}
+            </h2>
+          </div>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
+            {copy.standardsSubtitle}
+          </p>
+          <ul className="divide-y divide-slate-200 dark:divide-slate-700">
+            {meta.standards.map((ref) => (
+              <li key={ref.url} className="py-3 first:pt-0 last:pb-0">
+                <a
+                  href={ref.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start justify-between gap-4 text-sm hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                >
+                  <div>
+                    <span className="font-mono font-semibold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                      {ref.code}
+                    </span>
+                    <span className="text-slate-600 dark:text-slate-400 ml-2">
+                      — {ref.title}
+                    </span>
+                  </div>
+                  <ExternalLink className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 mt-0.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {meta.revisionHistory.length > 0 && (
+        <section className="mt-6 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 p-6">
           <div className="flex items-center gap-2 mb-4">
-            <Wrench className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">{copy.relatedTools}</h2>
+            <History className="w-5 h-5 text-slate-600 dark:text-slate-300 shrink-0" />
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              {copy.changelogTitle}
+            </h2>
+          </div>
+          <ul className="space-y-3">
+            {meta.revisionHistory.map((entry) => (
+              <li
+                key={entry.date}
+                className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-sm"
+              >
+                <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums shrink-0">
+                  {entry.date}
+                </span>
+                <span className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {entry.summary[currentLang]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {meta.relatedTools.length > 0 && (
+        <section className="mt-8 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 p-6">
+          <div className="flex items-center gap-2 mb-4">
+            <Wrench className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              {copy.relatedTools}
+            </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {meta.relatedTools.map((tool) => (
@@ -162,7 +260,7 @@ export function BlogPost() {
                 <span className="font-semibold text-slate-900 dark:text-white text-sm">
                   {tool.name[currentLang]}
                 </span>
-                <span className="inline-flex items-center text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center text-xs font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap ml-2">
                   {copy.openTool}
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
                 </span>
@@ -173,7 +271,9 @@ export function BlogPost() {
       )}
 
       <div className="mt-10 pt-8 border-t border-slate-200 dark:border-slate-700">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{copy.aboutHeading}</h3>
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+          {copy.aboutHeading}
+        </h3>
         <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
           {copy.aboutBody}
         </p>

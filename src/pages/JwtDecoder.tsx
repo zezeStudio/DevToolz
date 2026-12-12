@@ -33,8 +33,12 @@ export function JwtDecoder() {
 
   // --- Utility Functions ---
   const base64urlEncode = (str: string) => {
-    const base64 = btoa(unescape(encodeURIComponent(str)));
-    return base64.replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
   };
 
   const decodeB64 = (str: string) => {
@@ -42,8 +46,10 @@ export function JwtDecoder() {
       const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
       const pad = b64.length % 4;
       const padded = pad ? b64 + '='.repeat(4 - pad) : b64;
-      return decodeURIComponent(atob(padded).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
-    } catch (e) {
+      const binary = atob(padded);
+      const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    } catch {
       return null;
     }
   };
@@ -314,7 +320,7 @@ export function JwtDecoder() {
                 <>
                   {/* Header (Red theme) */}
                   <div className="bg-white dark:bg-gray-800 border border-red-200 dark:border-red-800 rounded-xl shadow-sm flex flex-col overflow-hidden">
-                    <div className="bg-red-50 dark:bg-red-900/30 px-4 py-2 border-b border-red-10border-red-100 dark:border-red-900/50">
+                    <div className="bg-red-50 dark:bg-red-900/30 px-4 py-2 border-b border-red-100 dark:border-red-900/50">
                       <label className="font-semibold text-red-900 dark:text-red-300 text-sm">{t('jwt.headerLabel')}</label>
                     </div>
                     <div className="p-4 overflow-auto max-h-48 text-red-900 dark:text-red-200">
@@ -326,7 +332,7 @@ export function JwtDecoder() {
 
                   {/* Payload (Purple theme) */}
                   <div className="bg-white dark:bg-gray-800 border border-purple-200 rounded-xl shadow-sm flex flex-col flex-1 overflow-hidden">
-                    <div className="bg-purple-50 dark:bg-purple-900/30 px-4 py-2 border-b border-purple-10border-purple-100 dark:border-purple-900/50">
+                    <div className="bg-purple-50 dark:bg-purple-900/30 px-4 py-2 border-b border-purple-100 dark:border-purple-900/50">
                       <label className="font-semibold text-purple-900 dark:text-purple-300 text-sm">{t('jwt.payloadLabel')}</label>
                     </div>
                     <div className="p-4 overflow-auto flex-1 text-purple-900 dark:text-purple-200">
@@ -339,7 +345,7 @@ export function JwtDecoder() {
 
                   {/* Signature (Blue theme) */}
                   <div className="bg-white dark:bg-gray-800 border border-blue-200 rounded-xl shadow-sm flex flex-col overflow-hidden">
-                    <div className="bg-blue-50 dark:bg-blue-900/30 px-4 py-2 border-b border-blue-10border-blue-100 dark:border-blue-900/50 flex justify-between items-center">
+                    <div className="bg-blue-50 dark:bg-blue-900/30 px-4 py-2 border-b border-blue-100 dark:border-blue-900/50 flex justify-between items-center">
                       <label className="font-semibold text-blue-900 dark:text-blue-300 text-sm">{t('jwt.signatureLabel')}</label>
                       {decoded.signatureValid === true && (
                         <span className="flex items-center text-xs font-bold text-green-600 dark:text-green-400 bg-green-100 px-2 py-1 rounded">
@@ -487,7 +493,7 @@ export function JwtDecoder() {
         )}
 
         {/* Help Section */}
-        <div className="mt-8 bg-teal-50 dark:bg-teal-900/20 rounded-xl p-6 border border-teal-10border-teal-100 dark:border-teal-900/50">
+        <div className="mt-8 bg-teal-50 dark:bg-teal-900/20 rounded-xl p-6 border border-teal-100 dark:border-teal-900/50">
           <h3 className="text-lg font-bold text-teal-900 dark:text-teal-300 mb-3 flex items-center">
             <Info className="h-5 w-5 mr-2" />
             {t('jwt.help.title')}

@@ -1,39 +1,47 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { BookOpen, Calendar, Clock, ChevronRight, Layers } from 'lucide-react';
+import { BookOpen, Calendar, Clock, ChevronRight, RefreshCw } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { blogArticlesMeta, BlogLang } from '../data/blogMeta';
 
 const blogPageCopy: Record<BlogLang, {
   seoTitle: string;
   seoDesc: string;
+  kicker: string;
   heading: string;
   subtitle: string;
   allCategories: string;
+  reviewedLabel: string;
   readMore: string;
 }> = {
   en: {
     seoTitle: 'Engineering Blog & Technical Guides | DevToolz',
     seoDesc: 'In-depth engineering articles on TypeScript interfaces, JWT security, regular expressions, Web Crypto entropy, and LLM prompt architecture.',
+    kicker: 'DevToolz Knowledge Base',
     heading: 'DevToolz Engineering Blog',
-    subtitle: 'Original technical guides, security deep dives, and practical architecture notes written for web engineers and AI builders.',
+    subtitle: 'Original technical guides with runnable code examples, official RFC/W3C standard references, and regularly reviewed engineering notes.',
     allCategories: 'All Topics',
+    reviewedLabel: 'Reviewed',
     readMore: 'Read Full Article',
   },
   ko: {
     seoTitle: '엔지니어링 블로그 & 기술 가이드 | DevToolz',
     seoDesc: 'TypeScript 인터페이스, JWT 보안, 정규표현식 백트래킹, Web Crypto 엔트로피 및 LLM 프롬프트 설계에 대한 실무 기술 아티클.',
+    kicker: 'DevToolz 기술 지식 라이브러리',
     heading: 'DevToolz 기술 블로그',
-    subtitle: '웹 개발자와 AI 엔지니어를 위한 실무 아키텍처, 보안 점검 가이드, 알고리즘 심층 해설을 제공합니다.',
+    subtitle: '실행 가능한 코드 예제, 공식 RFC/W3C 표준 규격 근거, 정기 기술 검수 이력을 포함한 실무 엔지니어링 가이드를 제공합니다.',
     allCategories: '전체 주제',
+    reviewedLabel: '검수일',
     readMore: '전체 글 읽기',
   },
   ja: {
     seoTitle: '技術ブログ & エンジニアリングガイド | DevToolz',
     seoDesc: 'TypeScript設計、JWTセキュリティ、正規表現バックトラッキング対策、Web Crypto、LLMプロンプト設計の実践的技術記事。',
+    kicker: 'DevToolz 技術ナレッジベース',
     heading: 'DevToolz 技術ブログ',
-    subtitle: 'WebエンジニアとAI開発者のためのアーキテクチャ解説、セキュリティ実践ガイド、アルゴリズム深掘り記事を掲載しています。',
+    subtitle: '実行可能なコード例、公式RFC/W3C仕様の出典、定期レビュー履歴を備えた実践的なエンジニアリング解説記事を掲載しています。',
     allCategories: 'すべて',
+    reviewedLabel: '最終確認',
     readMore: '記事を読む',
   },
 };
@@ -67,12 +75,12 @@ export function Blog() {
       />
 
       <div className="border-b border-slate-200 dark:border-slate-700 pb-6">
-        <div className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">
-          <BookOpen className="w-4 h-4" />
-          <span>DevToolz Knowledge Base</span>
+        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
+          <BookOpen className="w-4 h-4 shrink-0" />
+          <span>{copy.kicker}</span>
         </div>
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{copy.heading}</h1>
-        <p className="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed">
+        <p className="mt-2 text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl">
           {copy.subtitle}
         </p>
 
@@ -80,10 +88,10 @@ export function Blog() {
           <button
             type="button"
             onClick={() => setSelectedCategory('ALL')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
               selectedCategory === 'ALL'
                 ? 'bg-blue-600 text-white'
-                : 'bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'
             }`}
           >
             {copy.allCategories} ({blogArticlesMeta.length})
@@ -93,10 +101,10 @@ export function Blog() {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                 selectedCategory === cat
                   ? 'bg-blue-600 text-white'
-                  : 'bg-slate-100 dark:bg-slate-700/60 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
               {cat}
@@ -111,22 +119,11 @@ export function Blog() {
             key={post.id}
             className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col items-start p-6"
           >
-            <div className="flex flex-wrap items-center text-xs text-slate-500 dark:text-slate-400 mb-3 gap-x-4 gap-y-1">
-              <span className="inline-flex items-center font-semibold text-blue-600 dark:text-blue-400">
-                <Layers className="w-3.5 h-3.5 mr-1" />
-                {post.category[currentLang]}
-              </span>
-              <span className="flex items-center">
-                <Calendar className="w-3.5 h-3.5 mr-1" />
-                {post.date}
-              </span>
-              <span className="flex items-center">
-                <Clock className="w-3.5 h-3.5 mr-1" />
-                {post.readTime[currentLang]}
-              </span>
+            <div className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
+              {post.category[currentLang]}
             </div>
 
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2 leading-tight">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2.5 leading-snug">
               <Link
                 to={`${langPrefix}/blog/${post.id}/`}
                 className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
@@ -135,7 +132,22 @@ export function Blog() {
               </Link>
             </h2>
 
-            <p className="text-slate-600 dark:text-slate-400 mb-6 flex-grow text-sm leading-relaxed">
+            <div className="flex flex-wrap items-center text-xs text-slate-500 dark:text-slate-400 mb-3.5 gap-x-3 gap-y-1 tabular-nums">
+              <span className="inline-flex items-center">
+                <Calendar className="w-3.5 h-3.5 mr-1 shrink-0" />
+                {post.date}
+              </span>
+              <span className="inline-flex items-center text-emerald-700 dark:text-emerald-400">
+                <RefreshCw className="w-3 h-3 mr-1 shrink-0" />
+                {copy.reviewedLabel} {post.lastReviewed}
+              </span>
+              <span className="inline-flex items-center">
+                <Clock className="w-3.5 h-3.5 mr-1 shrink-0" />
+                {post.readTime[currentLang]}
+              </span>
+            </div>
+
+            <p className="text-slate-600 dark:text-slate-400 mb-5 flex-grow text-sm leading-relaxed">
               {post.excerpt[currentLang]}
             </p>
 

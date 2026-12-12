@@ -267,6 +267,9 @@ export function Layout() {
           <div className="flex flex-col items-center md:items-end space-y-4">
             <div className="flex flex-wrap justify-center md:justify-end gap-x-5 gap-y-2">
               <Link to={`${basePath}/blog/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.blog') || 'Blog'}</Link>
+              <Link to={`${basePath}/changelog/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+                {currentLang === 'ko' ? '검수·업데이트' : currentLang === 'ja' ? '検証・更新履歴' : 'Changelog'}
+              </Link>
               <Link to={`${basePath}/about/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.about')}</Link>
               <Link to={`${basePath}/donate/`} className="text-sm text-pink-500 dark:text-pink-400 hover:text-pink-600 dark:hover:text-pink-300 font-medium flex items-center gap-1">
                 <Heart className="h-4 w-4" />

@@ -23,6 +23,32 @@ export interface RelatedToolItem {
   icon: string;
 }
 
+export interface ToolGuideBlock {
+  title: string;
+  body: string;
+  points?: string[];
+}
+
+export interface ToolComparisonExample {
+  title: string;
+  invalidLabel: string;
+  invalidCode: string;
+  validLabel: string;
+  validCode: string;
+  explanation: string;
+}
+
+export interface ToolTechnicalGuide {
+  principles: ToolGuideBlock;
+  errorAnalysis: ToolGuideBlock;
+  productionCases: ToolGuideBlock;
+  comparison: ToolComparisonExample;
+  performance: ToolGuideBlock;
+  security: ToolGuideBlock;
+  devEnvironment: ToolGuideBlock;
+  limitations: ToolGuideBlock;
+}
+
 export interface ToolContentData {
   id: string;
   meta: {
@@ -41,4 +67,5 @@ export interface ToolContentData {
   faq: Record<SupportedLang, FaqItem[]>;
   notes: Record<SupportedLang, string[]>;
   relatedTools: RelatedToolItem[];
+  technicalGuide?: Record<SupportedLang, ToolTechnicalGuide>;
 }

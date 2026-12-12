@@ -113,6 +113,7 @@ const coreEN: Record<string, string> = {
   "footer.terms": "Terms of Service",
   "footer.contact": "Contact",
   "footer.about": "About Us",
+  "footer.blog": "Blog",
   "footer.donate": "Support/Donate",
   "blog.why-default.title": "Why TypeScript Interfaces Matter for API Stability",
   "blog.regex.title": "Regular Expressions: From Novice to Ninja",

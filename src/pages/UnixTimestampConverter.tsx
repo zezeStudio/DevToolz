@@ -23,6 +23,7 @@ export function UnixTimestampConverter() {
   
   const [convertedDate, setConvertedDate] = useState<{ local: string; utc: string; iso: string; relative: string } | null>(null);
   const [convertedTimestamp, setConvertedTimestamp] = useState<{ s: number; ms: number } | null>(null);
+  const [conversionError, setConversionError] = useState<string | null>(null);
   
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -44,30 +45,41 @@ export function UnixTimestampConverter() {
     setInputDate(localISOTime);
   }, []);
 
-  const handleTimestampToDate = () => {
-    if (!inputTimestamp) return;
-    
-    let date: Date;
-    
-    // Check if it's an ISO string
-    if (isNaN(Number(inputTimestamp)) && inputTimestamp.includes('T')) {
-      date = new Date(inputTimestamp);
-    } else {
-      let ts = parseInt(inputTimestamp, 10);
-      if (isNaN(ts)) return;
+  const parseTimestampInput = (raw: string): Date => {
+    const trimmed = raw.trim();
+    if (!trimmed) return new Date(NaN);
+    const num = Number(trimmed);
+    if (!Number.isNaN(num) && Number.isFinite(num)) {
+      const ms = Math.abs(num) >= 1e11 ? num : num * 1000;
+      return new Date(ms);
+    }
+    return new Date(trimmed);
+  };
 
-      if (inputTimestamp.length > 11) {
-        // It's likely in milliseconds
-      } else {
-        ts = ts * 1000;
-      }
-      date = new Date(ts);
+  const handleTimestampToDate = () => {
+    const trimmed = inputTimestamp.trim();
+    if (!trimmed) {
+      setConversionError(null);
+      return;
     }
 
-    if (date.toString() === 'Invalid Date') return;
+    const date = parseTimestampInput(trimmed);
 
+    if (Number.isNaN(date.getTime())) {
+      setConvertedDate(null);
+      setConversionError(
+        currentLang === 'ko'
+          ? '유효하지 않은 타임스탬프 또는 ISO 날짜 형식입니다.'
+          : currentLang === 'ja'
+            ? '無効なタイムスタンプまたはISO日付形式です。'
+            : 'Invalid Unix timestamp or ISO 8601 date string.'
+      );
+      return;
+    }
+
+    setConversionError(null);
     setConvertedDate({
-      local: date.toLocaleString(),
+      local: date.toLocaleString(currentLang),
       utc: date.toUTCString(),
       iso: date.toISOString(),
       relative: getRelativeTime(date)
@@ -78,7 +90,7 @@ export function UnixTimestampConverter() {
   const handleDateToTimestamp = () => {
     if (!inputDate) return;
     const date = new Date(inputDate);
-    if (date.toString() === 'Invalid Date') return;
+    if (Number.isNaN(date.getTime())) return;
     
     setConvertedTimestamp({
       s: Math.floor(date.getTime() / 1000),
@@ -95,23 +107,9 @@ export function UnixTimestampConverter() {
       const trimmed = line.trim();
       if (!trimmed) return '';
       
-      let date: Date;
-      if (isNaN(Number(trimmed)) && trimmed.includes('T')) {
-        date = new Date(trimmed);
-      } else {
-        let ts = parseInt(trimmed, 10);
-        if (isNaN(ts)) {
-          date = new Date(trimmed); // Try standard date parsing
-        } else {
-          if (trimmed.length > 11) {
-            date = new Date(ts);
-          } else {
-            date = new Date(ts * 1000);
-          }
-        }
-      }
+      const date = parseTimestampInput(trimmed);
 
-      if (date.toString() === 'Invalid Date') {
+      if (Number.isNaN(date.getTime())) {
         return `${trimmed} -> Invalid Date`;
       }
 
@@ -123,7 +121,7 @@ export function UnixTimestampConverter() {
   };
 
   const getRelativeTime = (date: Date) => {
-    const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+    const rtf = new Intl.RelativeTimeFormat(currentLang, { numeric: 'auto' });
     const daysDifference = Math.round((date.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
     
     if (Math.abs(daysDifference) < 1) {
@@ -253,6 +251,11 @@ export function UnixTimestampConverter() {
                         <ArrowDown className="h-4 w-4 mr-2" />
                         {t('unix.toDateBtn')}
                       </button>
+                      {conversionError && (
+                        <p className="text-xs text-red-600 dark:text-red-400" role="alert">
+                          {conversionError}
+                        </p>
+                      )}
                     </div>
                   </div>
                   <div className="p-6 flex-1 bg-white dark:bg-gray-800 space-y-4">

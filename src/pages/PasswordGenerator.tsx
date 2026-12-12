@@ -556,7 +556,7 @@ export function PasswordGenerator() {
               </div>
             </div>
 
-            <div className="bg-slate-900 dark:bg-slate-950 border border-slate-800 rounded-3xl p-8 ">
+            <div className="relative overflow-hidden bg-slate-900 dark:bg-slate-950 border border-slate-800 rounded-3xl p-8 ">
               <div className="absolute -right-8 -top-8 w-32 h-32 bg-white dark:bg-slate-800/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
               <h3 className="text-xl font-black mb-4 flex items-center">
                 <Info className="h-6 w-6 mr-2" />

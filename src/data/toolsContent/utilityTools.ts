@@ -471,18 +471,18 @@ export const utilityTools: ToolContentData[] = [
     faq: {
       en: [
         { q: 'Is GitHub Flavored Markdown (GFM) supported?', a: 'Yes. Features like tables, autolinks, strikethrough (~~text~~), task lists (- [ ]), and fenced code blocks are fully supported.' },
-        { q: 'Can I render raw HTML inside my markdown?', a: 'Standard HTML tags (like <kbd>, <span>, <div>) are rendered properly within the markdown document while being securely sanitized against XSS.' },
-        { q: 'Does my document get saved if I close the tab?', a: 'Yes. Drafts can be automatically preserved in your browser local storage so your work is safe if you accidentally reload the page.' }
+        { q: 'How are raw HTML tags handled in the editor?', a: 'For security against XSS, raw HTML tags inside Markdown input are escaped as plain text in the live preview rather than executed, while standard Markdown constructs render cleanly with syntax highlighting.' },
+        { q: 'Does my document get uploaded or saved to a server?', a: 'Never. Drafts remain strictly in your active browser tab memory and are never transmitted externally. You can download your work locally anytime as .md or .html files.' }
       ],
       ko: [
-        { q: 'GitHub 확장 마크다운(GFM) 문법도 지원하나요?', a: '네! 표(Table), 작업 목록 체크박스(- [x]), 취소선(~~텍스트~~), 자동 URL 링크 등 GitHub 표준 문법을 완벽하게 렌더링합니다.' },
-        { q: '마크다운 본문에 일반 HTML 태그도 섞어 쓸 수 있나요?', a: '네, <kbd>, <span>, <center> 등 웹 호환 HTML 태그를 마크다운과 함께 자유롭게 혼용하여 레이아웃을 꾸밀 수 있습니다.' },
-        { q: '작성 중 실수로 탭을 닫아도 복구되나요?', a: '브라우저 로컬 저장소(localStorage)에 작성 중인 내용이 안전하게 임시 저장되므로 새로고침해도 원고가 보존됩니다.' }
+        { q: 'GitHub 확장 마크다운(GFM) 문법도 지원하나요?', a: '네! 표(Table), 작업 목록 체크박스(- [x]), 취소선(~~텍스트~~), 자동 URL 링크 및 코드 블록 구문 강조를 완벽하게 렌더링합니다.' },
+        { q: '마크다운 본문에 원시 HTML 태그를 넣으면 어떻게 되나요?', a: 'XSS 스크립트 주입을 방지하기 위해 원시 HTML 태그는 실행되지 않고 안전한 텍스트로 이스케이프 처리되며, 표준 마크다운과 GFM 문법만 안전하게 렌더링됩니다.' },
+        { q: '작성 중인 문서가 외부 서버에 저장되나요?', a: '아니요. 작성 중인 내용은 현재 브라우저 탭의 메모리(RAM)에만 유지되며 외부로 전송되지 않습니다. 필요 시 MD 또는 HTML 파일로 즉시 다운로드해 보관할 수 있습니다.' }
       ],
       ja: [
-        { q: 'GitHub標準の拡張記法（GFM）に対応していますか？', a: 'はい。テーブル、チェックボックス付きタスクリスト、取り消し線、コードブロックなどを完全サポートしています。' },
-        { q: 'Markdown内にHTMLタグを記述することは可能ですか？', a: 'はい。<kbd>や<span>タグなど、通常のHTMLマークアップを混在させて記述することができます。' },
-        { q: '誤ってブラウザを閉じても下書きは残りますか？', a: 'ローカルストレージによりブラウザ内に下書きが自動保持されるため、安全に執筆を継続できます。' }
+        { q: 'GitHub標準の拡張記法（GFM）に対応していますか？', a: 'はい。テーブル、チェックボックス付きタスクリスト、取り消し線、コードブロックのシンタックスハイライトを完全サポートしています。' },
+        { q: 'Markdown内の生HTMLタグはどのように処理されますか？', a: 'XSS対策のため、入力内の生HTMLタグはそのまま実行されずテキストとして安全にエスケープされ、標準MarkdownとGFM構文のみが安全にレンダリングされます。' },
+        { q: '執筆中のデータがサーバーへ保存されることはありますか？', a: 'ありません。入力内容は現在開いているタブのメモリ内のみで保持され、必要に応じてMDファイルやHTMLファイルとしてローカルに保存できます。' }
       ]
     },
     notes: {

@@ -71,12 +71,15 @@ export function MarkdownEditor() {
       isSyncingLeftScroll.current = false;
       return;
     }
-    isSyncingRightScroll.current = true;
-    
     const editor = editorRef.current;
     const preview = previewRef.current;
-    const scrollPercentage = editor.scrollTop / (editor.scrollHeight - editor.clientHeight);
-    preview.scrollTop = scrollPercentage * (preview.scrollHeight - preview.clientHeight);
+    const maxEditorScroll = editor.scrollHeight - editor.clientHeight;
+    const maxPreviewScroll = preview.scrollHeight - preview.clientHeight;
+    if (maxEditorScroll <= 0 || maxPreviewScroll <= 0) return;
+
+    isSyncingRightScroll.current = true;
+    const scrollPercentage = editor.scrollTop / maxEditorScroll;
+    preview.scrollTop = scrollPercentage * maxPreviewScroll;
   };
 
   const handlePreviewScroll = () => {
@@ -85,12 +88,15 @@ export function MarkdownEditor() {
       isSyncingRightScroll.current = false;
       return;
     }
-    isSyncingLeftScroll.current = true;
-    
     const editor = editorRef.current;
     const preview = previewRef.current;
-    const scrollPercentage = preview.scrollTop / (preview.scrollHeight - preview.clientHeight);
-    editor.scrollTop = scrollPercentage * (editor.scrollHeight - editor.clientHeight);
+    const maxPreviewScroll = preview.scrollHeight - preview.clientHeight;
+    const maxEditorScroll = editor.scrollHeight - editor.clientHeight;
+    if (maxPreviewScroll <= 0 || maxEditorScroll <= 0) return;
+
+    isSyncingLeftScroll.current = true;
+    const scrollPercentage = preview.scrollTop / maxPreviewScroll;
+    editor.scrollTop = scrollPercentage * maxEditorScroll;
   };
 
   const handleCopy = async () => {

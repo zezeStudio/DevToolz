@@ -1,71 +1,34 @@
 const fs = require('fs');
 const path = require('path');
+const esbuild = require('esbuild');
+
+esbuild.buildSync({
+  entryPoints: {
+    siteRegistry: 'src/data/siteRegistry.ts',
+    blogMeta: 'src/data/blogMeta.ts',
+  },
+  bundle: true,
+  outdir: 'temp_sitemap_build',
+  format: 'cjs',
+  outExtension: { '.js': '.cjs' },
+});
+
+const { CANONICAL_TOOL_IDS, PUBLIC_INFO_ROUTES } = require('./temp_sitemap_build/siteRegistry.cjs');
+const { blogArticlesMeta } = require('./temp_sitemap_build/blogMeta.cjs');
 
 const DOMAIN = 'https://www.zezelab.xyz';
 const LANGUAGES = ['en', 'ko', 'ja'];
 const LASTMOD = new Date().toISOString().slice(0, 10);
 
-const toolRoutes = [
-  'json-formatter',
-  'password-generator',
-  'text-analyzer',
-  'base64-converter',
-  'url-encoder',
-  'jwt-decoder',
-  'color-converter',
-  'markdown-editor',
-  'uuid-generator',
-  'hash-generator',
-  'unix-timestamp',
-  'qr-code',
-  'regex-tester',
-  'diff-checker',
-  'image-compressor',
-  'json-to-ts',
-  'json-schema-generator',
-  'function-calling-builder',
-  'token-counter',
-  'llm-optimizer',
-  'prompt-wrapper',
-  'chunking-simulator',
-  'prompt-variable-injector',
-  'prompt-token-splitter',
-  'llm-parameter-playground',
-  'xml-guardrail-generator',
-  'few-shot-builder',
-  'system-prompt'
-];
-
-const infoRoutes = [
-  'blog',
-  'privacy',
-  'terms',
-  'contact',
-  'about'
-];
-
-const blogIds = [
-  'why-typescript-interfaces-matter',
-  'regex-mastery-for-developers',
-  'secure-password-generation',
-  'jwt-security-principles',
-  'understanding-base64',
-  'webassembly-and-local-processing',
-  'json-parsing-strategies',
-  'prompt-engineering-best-practices',
-  'uuid-version-differences',
-  'diff-algorithms-explained',
-  'optimizing-web-apps',
-  'regex-performance-backtracking',
-  'understanding-unix-epoch',
-  'the-math-behind-qr-codes'
-];
+const toolRoutes = [...CANONICAL_TOOL_IDS];
+const infoRoutes = [...PUBLIC_INFO_ROUTES];
+const blogIds = blogArticlesMeta.map((item) => item.id);
 
 const baseRoutes = [
   '',
   ...toolRoutes,
   ...infoRoutes,
-  ...blogIds.map(id => `blog/${id}`)
+  ...blogIds.map((id) => `blog/${id}`),
 ];
 
 function buildCanonicalUrl(lang, route) {
@@ -88,9 +51,9 @@ function generateSitemap() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 `;
 
-  baseRoutes.forEach(route => {
+  baseRoutes.forEach((route) => {
     const { changefreq, priority } = getRouteMeta(route);
-    LANGUAGES.forEach(lang => {
+    LANGUAGES.forEach((lang) => {
       const currentUrl = buildCanonicalUrl(lang, route);
 
       xml += `  <url>
@@ -99,7 +62,7 @@ function generateSitemap() {
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 `;
-      LANGUAGES.forEach(altLang => {
+      LANGUAGES.forEach((altLang) => {
         const altUrl = buildCanonicalUrl(altLang, route);
         xml += `    <xhtml:link rel="alternate" hreflang="${altLang}" href="${altUrl}"/>
 `;
@@ -118,4 +81,5 @@ function generateSitemap() {
 const sitemapContent = generateSitemap();
 const publicSitemapPath = path.join(__dirname, 'public', 'sitemap.xml');
 fs.writeFileSync(publicSitemapPath, sitemapContent);
-console.log(`Successfully generated sitemap.xml (${baseRoutes.length * LANGUAGES.length} URLs, all trailing-slash canonical) in public folder.`);
+fs.rmSync(path.join(__dirname, 'temp_sitemap_build'), { recursive: true, force: true });
+console.log(`Successfully generated sitemap.xml (${baseRoutes.length * LANGUAGES.length} URLs across ${toolRoutes.length} tools and ${blogIds.length} blog posts, all trailing-slash canonical) in public folder.`);

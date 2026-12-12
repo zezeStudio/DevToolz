@@ -13,19 +13,19 @@ export function CookieConsent() {
   // or use i18n if we want to add keys, but for speed, let's just do a simple mapping.
   const translations = {
     en: {
-      msg: 'This website uses cookies to ensure you get the best experience and to serve relevant advertisements via Google AdSense.',
+      msg: 'DevToolz runs all developer tools locally in your browser. We use localStorage for UI preferences and third-party cookies for site analytics and advertising (Google AdSense, Kakao AdFit).',
       policy: 'Privacy Policy',
       accept: 'Got it!'
     },
     ko: {
-      msg: '본 웹사이트는 최상의 사용자 경험을 제공하고 구글 애드센스를 통한 맞춤형 광고를 제공하기 위해 쿠키를 사용합니다.',
+      msg: 'DevToolz의 모든 개발자 도구는 브라우저에서 로컬 실행됩니다. UI 환경설정 저장을 위해 localStorage를 사용하며, 서비스 분석과 광고 제공(Google 애드센스·카카오 애드핏)을 위해 쿠키가 사용됩니다.',
       policy: '개인정보처리방침',
-      accept: '동의합니다'
+      accept: '확인했습니다'
     },
     ja: {
-      msg: '当ウェブサイトは、最適なユーザーエクスペリエンスを提供し、広告を配信するためにCookieを使用しています。',
+      msg: 'DevToolzのすべてのツールはブラウザ内でローカル実行されます。UI設定の保持にlocalStorageを使用し、アクセス解析および広告配信（Google AdSense・Kakao AdFit）のためにCookieを使用しています。',
       policy: 'プライバシーポリシー',
-      accept: '同意する'
+      accept: '確認しました'
     }
   };
 

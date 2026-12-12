@@ -57,6 +57,7 @@ const PrivacyPolicy = lazyWithLocale(() => import('./pages/PrivacyPolicy').then(
 const TermsOfService = lazyWithLocale(() => import('./pages/TermsOfService').then(m => ({ default: m.TermsOfService })));
 const Contact = lazyWithLocale(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
 const AboutUs = lazyWithLocale(() => import('./pages/AboutUs').then(m => ({ default: m.AboutUs })));
+const Changelog = lazyWithLocale(() => import('./pages/Changelog').then(m => ({ default: m.Changelog })));
 const NotFound = lazyWithLocale(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
 const Donate = lazyWithLocale(() => import('./pages/Donate').then(m => ({ default: m.Donate })));
 
@@ -304,6 +305,11 @@ export default function App() {
                   <AboutUs />
                 </Suspense>
               } />
+              <Route path="changelog" element={
+                <Suspense fallback={<PageLoader />}>
+                  <Changelog />
+                </Suspense>
+              } />
               <Route path="donate" element={
                 <Suspense fallback={<PageLoader />}>
                   <Donate />
@@ -477,6 +483,11 @@ export default function App() {
               <Route path="about" element={
                 <Suspense fallback={<PageLoader />}>
                   <AboutUs />
+                </Suspense>
+              } />
+              <Route path="changelog" element={
+                <Suspense fallback={<PageLoader />}>
+                  <Changelog />
                 </Suspense>
               } />
               <Route path="donate" element={
