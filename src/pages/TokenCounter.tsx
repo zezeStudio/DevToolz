@@ -157,47 +157,6 @@ Return the feedback in a structured JSON format.`);
         </div>
       </div>
       
-      {/* Long Description for SEO and Guide */}
-      <div className="prose dark:prose-invert max-w-none mt-12 p-8 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
-        <h2 className="text-2xl font-bold mb-4 text-slate-900 dark:text-white">
-          {t('token.seo.title')}
-        </h2>
-        
-        <p className="text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
-          {t('token.seo.p1')}
-        </p>
-
-        <h3 className="text-xl font-bold mt-8 mb-3 text-slate-900 dark:text-white">
-          {t('token.seo.h2')}
-        </h3>
-        <p className="text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
-          {t('token.seo.p2')}
-        </p>
-        
-        <h3 className="text-xl font-bold mt-8 mb-3 text-slate-900 dark:text-white">
-          {t('token.seo.h3')}
-        </h3>
-        <p className="text-slate-700 dark:text-slate-300 leading-relaxed mb-6">
-          {t('token.seo.p3')}
-        </p>
-        
-        <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 p-6 rounded-xl my-6">
-          <h3 className="text-lg font-bold mb-4 text-slate-900 dark:text-white">
-            {t('tokenCounter.help.title') || 'Practical Usage Guide'}
-          </h3>
-          <ul className="list-disc pl-5 space-y-3 text-slate-700 dark:text-slate-300">
-            <li><strong>Input Assessment:</strong> Paste your system prompt, RAG (Retrieval-Augmented Generation) context strings, or codebase snippets directly into the editor pane.</li>
-            <li><strong>Live Metrics:</strong> The tool instantly processes your string, displaying standard metrics: exact Character count, rough Word count, and precisely calculated Token count.</li>
-            <li><strong>Cost Forecasting:</strong> The dynamic Cost Estimation table automatically multiplies your token count against current, real-world pricing models (such as GPT-4o and Gemini 1.5 Pro). The table illustrates a projection of the USD cost required to process this exact payload 1,000 times at scale.</li>
-            <li><strong>Context Iteration:</strong> Optimize your prompts by removing redundant white-space or verbose instructions, watching the token count and forecasted costs decrease in real-time.</li>
-          </ul>
-        </div>
-        
-        <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">
-          <i>Note: While our implementation provides highly accurate BPE tokenization suitable for OpenAI models, other providers (Anthropic, Google) use slightly different proprietary tokenizers (like SentencePiece). However, this tool's count provides an excellent baseline approximation for cross-platform cost estimation. Default calculations are based strictly on Input Tokens.</i>
-        </p>
-      </div>
-
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}
       <ToolDetailSection toolId="token-counter" />
     </div>

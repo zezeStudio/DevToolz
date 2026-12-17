@@ -47,6 +47,7 @@ import type { CanonicalToolCategory } from '../data/siteRegistry';
 import { blogArticlesMeta, BlogLang } from '../data/blogMeta';
 import { homeKnowledge, HomeLang } from '../data/homeKnowledge';
 import { siteReleaseHistory, toolMaintenanceMap } from '../data/toolMaintenance';
+import { getConsentStatus, subscribeConsentChange } from '../lib/consent';
 
 let kakaoScriptScheduled = false;
 
@@ -59,7 +60,16 @@ function KakaoAd({
   width?: number;
   height?: number;
 }) {
+  const [hasConsent, setHasConsent] = useState<boolean>(() => getConsentStatus() === 'accepted');
+
   useEffect(() => {
+    return subscribeConsentChange((status) => {
+      setHasConsent(status === 'accepted');
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!hasConsent) return;
     if (kakaoScriptScheduled) return;
     kakaoScriptScheduled = true;
 
@@ -90,7 +100,11 @@ function KakaoAd({
       window.clearTimeout(timer);
       kakaoScriptScheduled = false;
     };
-  }, [unit]);
+  }, [unit, hasConsent]);
+
+  if (!hasConsent) {
+    return null;
+  }
 
   const minHeightClass =
     height === 250
@@ -490,19 +504,6 @@ export function Home() {
   const homeSchema = useMemo(
     () => [
       {
-        '@type': 'WebApplication',
-        name: 'DevToolz',
-        description: t('home.subtitle'),
-        applicationCategory: 'DeveloperApplication',
-        operatingSystem: 'All',
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
-        featureList: tools.map((tool) => tool.name),
-      },
-      {
         '@type': 'ItemList',
         itemListElement: tools.map((tool, index) => ({
           '@type': 'ListItem',
@@ -513,7 +514,7 @@ export function Home() {
         })),
       },
     ],
-    [t, tools]
+    [tools]
   );
 
   const activeDisciplineMeta =
@@ -580,21 +581,7 @@ export function Home() {
         title={t('home.pageTitle')}
         description={t('home.subtitle')}
         url={langPrefix ? `${langPrefix}/` : '/'}
-        keywords={[
-          'AI tools',
-          'LLM optimization',
-          'prompt engineering',
-          'JSON formatter',
-          'developer tools',
-          'JSON Schema Generator',
-          'Token Counter',
-          'Few-Shot Builder',
-          'Function Calling Builder',
-          'AI 프롬프트 최적화',
-          '개발자 도구',
-          '제제랩',
-          'devtoolz',
-        ]}
+        pageType="CollectionPage"
         schema={homeSchema}
       />
 
@@ -1394,6 +1381,18 @@ export function Home() {
               className="text-emerald-700 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0"
             >
               {knowledge.sections.governance.aboutLink}
+            </Link>
+            <Link
+              to={`${langPrefix}/editorial-policy/`}
+              className="text-emerald-700 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0"
+            >
+              {knowledge.sections.governance.editorialPolicyLink}
+            </Link>
+            <Link
+              to={`${langPrefix}/methodology/`}
+              className="text-emerald-700 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0"
+            >
+              {knowledge.sections.governance.methodologyLink}
             </Link>
             <Link
               to={`${langPrefix}/privacy/`}

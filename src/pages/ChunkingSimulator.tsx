@@ -121,45 +121,6 @@ export function ChunkingSimulator() {
         </div>
       </div>
 
-      <div className="mt-12 max-w-4xl">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">{t('chunking.howToUseTitle')}</h2>
-        
-        <div className="mb-6 p-4 rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-100 dark:border-rose-800/50 flex items-start text-rose-800 dark:text-rose-300">
-          <p className="text-sm leading-relaxed">{t('chunking.howToUseSample')}</p>
-        </div>
-
-        <ul className="list-none space-y-3 mb-8">
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 font-semibold text-sm">1</span>
-            <span>{t('chunking.howToUse1')}</span>
-          </li>
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 font-semibold text-sm">2</span>
-            <span>{t('chunking.howToUse2')}</span>
-          </li>
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 font-semibold text-sm">3</span>
-            <span>{t('chunking.howToUse3')}</span>
-          </li>
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 font-semibold text-sm">4</span>
-            <span>{t('chunking.howToUse4')}</span>
-          </li>
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 font-semibold text-sm">5</span>
-            <span>{t('chunking.howToUse5')}</span>
-          </li>
-        </ul>
-
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">{t('chunking.aboutTitle')}</h2>
-        <p className="text-slate-600 dark:text-slate-400 mb-4">
-          {t('chunking.about1')}
-        </p>
-        <p className="text-slate-600 dark:text-slate-400 mb-4">
-          {t('chunking.about2')}
-        </p>
-      </div>
-
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}
       <ToolDetailSection toolId="chunking-simulator" />
     </div>

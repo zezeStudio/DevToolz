@@ -492,40 +492,6 @@ export function JwtDecoder() {
           </div>
         )}
 
-        {/* Help Section */}
-        <div className="mt-8 bg-teal-50 dark:bg-teal-900/20 rounded-xl p-6 border border-teal-100 dark:border-teal-900/50">
-          <h3 className="text-lg font-bold text-teal-900 dark:text-teal-300 mb-3 flex items-center">
-            <Info className="h-5 w-5 mr-2" />
-            {t('jwt.help.title')}
-          </h3>
-          <ul className="space-y-2 text-teal-600 dark:text-teal-400 text-sm list-disc list-inside">
-            {[1, 2, 3, 4, 5].map(num => (
-              <li key={num}>{t(`jwt.help.${num}`)}</li>
-            ))}
-          </ul>
-        </div>
-
-        {/* SEO Detailed Description Section */}
-        <div className="mt-12 bg-white dark:bg-gray-800 rounded-xl p-8 border border-gray-200 dark:border-gray-700 shadow-sm">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">{t('jwt.longDesc.title')}</h2>
-          <div className="prose prose-teal dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 space-y-6">
-            <div>
-              <p className="mb-4 leading-relaxed">
-                {t('jwt.longDesc.p1').split('**').map((part, i) => 
-                  i % 2 === 1 ? <strong key={i} className="text-gray-900 dark:text-gray-100">{part}</strong> : part
-                )}
-              </p>
-              <p className="mb-4 leading-relaxed">
-                {t('jwt.longDesc.p2')}
-              </p>
-              <p className="leading-relaxed">
-                {t('jwt.longDesc.p3').split('**').map((part, i) => 
-                  i % 2 === 1 ? <strong key={i} className="text-gray-900 dark:text-gray-100">{part}</strong> : part
-                )}
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}

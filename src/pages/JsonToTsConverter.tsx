@@ -256,55 +256,6 @@ export function JsonToTsConverter() {
         </div>
       </div>
 
-      {/* Long Description for SEO and Guide */}
-      <div className="prose dark:prose-invert max-w-none mt-12 p-8 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
-        <h2 className="text-2xl font-bold mb-4 text-slate-900 dark:text-white">
-          {t("jsonTs.seo.title")}
-        </h2>
-
-        <p className="text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
-          {t("jsonTs.seo.p1")}
-        </p>
-
-        <h3 className="text-xl font-bold mt-8 mb-3 text-slate-900 dark:text-white">
-          {t("jsonTs.seo.h2")}
-        </h3>
-        <p className="text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
-          {t("jsonTs.seo.p2")}
-        </p>
-        
-        <h3 className="text-xl font-bold mt-8 mb-3 text-slate-900 dark:text-white">
-          {t("jsonTs.seo.h3")}
-        </h3>
-        <p className="text-slate-700 dark:text-slate-300 leading-relaxed mb-6">
-          {t("jsonTs.seo.p3")}
-        </p>
-
-        <div className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 p-6 rounded-xl my-6">
-          <h3 className="text-lg font-bold mb-4 text-slate-900 dark:text-white">
-            {t("jsonTs.help.title") || "Practical Usage Examples"}
-          </h3>
-          <ul className="list-disc pl-5 space-y-3 text-slate-700 dark:text-slate-300">
-            <li>
-              <strong>Direct Input:</strong>{" "}
-              Simply paste the raw JSON response received from Postman, curl, or your network tab directly into the left editor pane.
-            </li>
-            <li>
-              <strong>Custom Root Interface:</strong>{" "}
-              Use the input field in the header bar above the editor (defaulted to 'Root') to name your primary parent interface. For example, enter `ProductListResponse`.
-            </li>
-            <li>
-              <strong>Instant Compilation:</strong>{" "}
-              As you adjust the JSON, the recursive parser instantly updates the TypeScript definitions on the right pane in real-time.
-            </li>
-            <li>
-              <strong>Clipboard Ready:</strong>{" "}
-              Click the 'Copy' icon to place the resulting interfaces into your clipboard, ready to be pasted instantly into your `types.ts` or `.d.ts` declaration files.
-            </li>
-          </ul>
-        </div>
-      </div>
-
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}
       <ToolDetailSection toolId="json-to-ts" />
     </div>

@@ -23,6 +23,7 @@ export function HashGenerator() {
   const [file, setFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isHashing, setIsHashing] = useState(false);
+  const [fileError, setFileError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [hashes, setHashes] = useState({
@@ -81,6 +82,7 @@ export function HashGenerator() {
 
   const calculateFileHashes = async (selectedFile: File) => {
     setIsHashing(true);
+    setFileError(null);
     
     try {
       const arrayBuffer = await selectedFile.arrayBuffer();
@@ -113,7 +115,7 @@ export function HashGenerator() {
       }
     } catch (err) {
       console.error("File hashing error", err);
-      alert("Error hashing file. File might be too large.");
+      setFileError(t('hash.fileError') || 'Unable to hash this file in browser memory. Try a smaller file.');
     } finally {
       setIsHashing(false);
     }
@@ -306,6 +308,21 @@ export function HashGenerator() {
                     Warning: Hashing large files (&gt;50MB) in the browser may cause performance issues.
                   </p>
                 )}
+                {fileError && (
+                  <div role="alert" className="mt-3 rounded-lg border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 px-3 py-2 text-xs text-red-700 dark:text-red-300 flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-1.5">
+                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                      {fileError}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setFileError(null)}
+                      className="font-semibold underline hover:no-underline"
+                    >
+                      {t('common.close') || 'Dismiss'}
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -354,23 +371,6 @@ export function HashGenerator() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-
-        {/* SEO Content */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-8 mt-12">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">{t('hash.longDesc.title')}</h2>
-          <div className="prose prose-emerald dark:prose-invert max-w-none text-gray-600 dark:text-gray-400">
-            <p dangerouslySetInnerHTML={{ __html: t('hash.longDesc.p1') }}></p>
-            <p dangerouslySetInnerHTML={{ __html: t('hash.longDesc.p2') }}></p>
-            <p dangerouslySetInnerHTML={{ __html: t('hash.longDesc.p3') }}></p>
-            
-            <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mt-8 mb-4">{t('hash.help.title')}</h3>
-            <ol className="list-decimal pl-5 space-y-2">
-              <li>{t('hash.help.1')}</li>
-              <li>{t('hash.help.2')}</li>
-              <li>{t('hash.help.3')}</li>
-            </ol>
           </div>
         </div>
       </div>

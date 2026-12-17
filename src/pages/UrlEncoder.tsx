@@ -368,40 +368,6 @@ export function UrlEncoder() {
             )}
           </div>
 
-        {/* Help Section */}
-        <div className="mt-8 bg-indigo-50 dark:bg-indigo-900/40 rounded-xl p-6 border border-indigo-100 dark:border-indigo-900/50">
-          <h3 className="text-lg font-bold text-indigo-900 dark:text-white mb-3 flex items-center">
-            <Info className="h-5 w-5 mr-2" />
-            {t('url.help.title')}
-          </h3>
-          <ul className="space-y-2 text-indigo-800 dark:text-white text-sm list-disc list-inside">
-            {[1, 2, 3, 4, 5].map(num => (
-              <li key={num}>{t(`url.help.${num}`)}</li>
-            ))}
-          </ul>
-        </div>
-
-        {/* SEO Detailed Description Section */}
-        <div className="mt-12 bg-white dark:bg-gray-800 rounded-xl p-8 border border-gray-200 dark:border-gray-700 shadow-sm">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">{t('url.longDesc.title')}</h2>
-          <div className="prose prose-indigo dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 space-y-6">
-            <div>
-              <p className="mb-4 leading-relaxed">
-                {t('url.longDesc.p1').split('**').map((part, i) => 
-                  i % 2 === 1 ? <strong key={i} className="text-gray-900 dark:text-gray-100">{part}</strong> : part
-                )}
-              </p>
-              <p className="mb-4 leading-relaxed">
-                {t('url.longDesc.p2')}
-              </p>
-              <p className="leading-relaxed">
-                {t('url.longDesc.p3').split('**').map((part, i) => 
-                  i % 2 === 1 ? <strong key={i} className="text-gray-900 dark:text-gray-100">{part}</strong> : part
-                )}
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}

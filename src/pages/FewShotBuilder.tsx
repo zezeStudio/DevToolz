@@ -277,24 +277,6 @@ export function FewShotBuilder() {
           
         </div>
 
-        {/* Guidelines section */}
-        <section className="mt-8 bg-orange-50 dark:bg-orange-900/10 border border-orange-200 dark:border-orange-800/50 rounded-xl p-6">
-          <h2 className="flex items-center space-x-2 font-bold text-orange-800 dark:text-orange-400 mb-4 text-lg">
-            <Info className="w-6 h-6" />
-            <span>{currentGuide.title}</span>
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {currentGuide.items.map((item, idx) => (
-              <article key={idx} className="bg-white/60 dark:bg-slate-800/50 border border-orange-100 dark:border-orange-900/30 rounded-lg p-4">
-                <h3 className="font-semibold text-orange-900 dark:text-orange-300 mb-2">{item.title}</h3>
-                <p className="text-sm text-orange-800/80 dark:text-orange-200/70 leading-relaxed">
-                  {item.desc}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-
       </div>
 
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}

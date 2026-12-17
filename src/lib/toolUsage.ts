@@ -1,36 +1,9 @@
+import { CANONICAL_TOOL_ID_SET } from '../data/siteRegistry';
+
 export const TOOL_USAGE_STORAGE_KEY = 'devtoolz_tool_usage';
 export const TOOL_USAGE_EVENT = 'devtoolz-tool-usage-updated';
 
-export const VALID_TOOL_IDS = new Set<string>([
-  'json-formatter',
-  'password-generator',
-  'text-analyzer',
-  'base64-converter',
-  'url-encoder',
-  'jwt-decoder',
-  'color-converter',
-  'markdown-editor',
-  'uuid-generator',
-  'hash-generator',
-  'unix-timestamp',
-  'qr-code',
-  'regex-tester',
-  'diff-checker',
-  'image-compressor',
-  'json-to-ts',
-  'json-schema-generator',
-  'function-calling-builder',
-  'token-counter',
-  'llm-optimizer',
-  'prompt-wrapper',
-  'chunking-simulator',
-  'system-prompt',
-  'prompt-variable-injector',
-  'prompt-token-splitter',
-  'llm-parameter-playground',
-  'xml-guardrail-generator',
-  'few-shot-builder',
-]);
+export const VALID_TOOL_IDS = CANONICAL_TOOL_ID_SET;
 
 const lastIncrementByTool: Record<string, number> = {};
 

@@ -68,19 +68,32 @@ export function PasswordGenerator() {
   const { lang } = useParams();
   const currentLang = lang || 'en';
 
+  const getSecureRandomInt = (max: number): number => {
+    if (max <= 1) return 0;
+    const maxUint32 = 0x100000000;
+    const limit = maxUint32 - (maxUint32 % max);
+    const array = new Uint32Array(1);
+    while (true) {
+      window.crypto.getRandomValues(array);
+      if (array[0] < limit) {
+        return array[0] % max;
+      }
+    }
+  };
+
   const generateSinglePassword = () => {
     if (mode === 'passphrase') {
       const wordCount = Math.max(3, Math.floor(length / 5));
-      let words: string[] = [];
+      const words: string[] = [];
       for (let i = 0; i < wordCount; i++) {
-        let word = WORDLIST[Math.floor(Math.random() * WORDLIST.length)];
+        let word = WORDLIST[getSecureRandomInt(WORDLIST.length)];
         if (!passphraseCapitalize) {
           word = word.toLowerCase();
         }
         words.push(word);
       }
       if (passphraseIncludeNumber) {
-        words[words.length - 1] += Math.floor(Math.random() * 100).toString();
+        words[words.length - 1] += getSecureRandomInt(100).toString();
       }
       return words.join(passphraseSeparator);
     }
@@ -112,11 +125,7 @@ export function PasswordGenerator() {
 
     if (chars === '') return '';
 
-    const getRandomInt = (max: number) => {
-      const array = new Uint32Array(1);
-      window.crypto.getRandomValues(array);
-      return array[0] % max;
-    };
+    const getRandomInt = getSecureRandomInt;
 
     const hasSequential = (str: string) => {
       for(let i=0; i<str.length-2; i++) {
@@ -573,40 +582,6 @@ export function PasswordGenerator() {
                 </li>
               </ul>
             </div>
-          </div>
-        </div>
-
-        {/* SEO Detailed Description Section */}
-        <div className="mt-12 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
-            {t('pass.seo.title')}
-          </h2>
-          
-          <div className="prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300">
-            <p className="leading-relaxed mb-4">
-              {t('pass.seo.p1')}
-            </p>
-            
-            <h3 className="text-xl font-bold mt-8 mb-3 text-slate-900 dark:text-white">
-              {t('pass.seo.h2')}
-            </h3>
-            <p className="leading-relaxed mb-4">
-              {t('pass.seo.p2')}
-            </p>
-
-            <h3 className="text-xl font-bold mt-8 mb-3 text-slate-900 dark:text-white">
-              {t('pass.seo.h3')}
-            </h3>
-            <p className="leading-relaxed mb-4">
-              {t('pass.seo.p3')}
-            </p>
-
-            <h3 className="text-xl font-bold mt-8 mb-3 text-slate-900 dark:text-white">
-               {t('pass.seo.h4')}
-            </h3>
-            <p className="leading-relaxed mb-4">
-               {t('pass.seo.p4')}
-            </p>
           </div>
         </div>
       </div>

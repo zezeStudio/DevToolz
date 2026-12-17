@@ -1,18 +1,35 @@
-import React, { useLayoutEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
+import { CANONICAL_TOOL_CATEGORY_MAP, CANONICAL_TOOL_ID_SET } from '../data/siteRegistry';
+import { TOOL_APPLICATION_CATEGORIES, toolSeoMetaMap } from '../data/toolSeoMeta';
+
+export type SeoPageType =
+  | 'WebPage'
+  | 'AboutPage'
+  | 'ContactPage'
+  | 'CollectionPage'
+  | 'Article'
+  | 'BlogPosting'
+  | 'SoftwareApplication';
 
 interface SEOProps {
   title: string;
   description: string;
   url: string;
   schema?: object[];
+  pageType?: SeoPageType;
   applicationCategory?: string;
   noindex?: boolean;
+  /** Deprecated for GEO/SEO: accepted for call-site compatibility, not emitted as meta keywords */
   keywords?: string[];
   datePublished?: string;
   dateModified?: string;
+  authorName?: string;
+  reviewerName?: string;
+  articleSection?: string;
+  standardCitations?: Array<{ name: string; url: string }>;
 }
 
 const OG_LOCALES = {
@@ -26,11 +43,15 @@ export function SEO({
   description,
   url,
   schema,
-  applicationCategory = 'DeveloperApplication',
+  pageType,
+  applicationCategory,
   noindex = false,
-  keywords = [],
   datePublished,
   dateModified,
+  authorName,
+  reviewerName,
+  articleSection,
+  standardCitations,
 }: SEOProps) {
   const { i18n } = useTranslation();
   const { lang } = useParams();
@@ -49,6 +70,13 @@ export function SEO({
   const langPrefix = activeLang === 'en' ? '' : `/${activeLang}`;
   const fullUrl = `${baseUrl}${langPrefix}${routeSegment}`;
   const homeUrl = `${baseUrl}${langPrefix}/`;
+
+  const isCanonicalTool = !noindex && CANONICAL_TOOL_ID_SET.has(cleanPath);
+  const toolSeo = isCanonicalTool ? toolSeoMetaMap[cleanPath] : undefined;
+  const toolCategory = isCanonicalTool ? CANONICAL_TOOL_CATEGORY_MAP[cleanPath] : undefined;
+
+  const effectiveTitle = toolSeo ? toolSeo.title[activeLang] : title;
+  const effectiveDescription = toolSeo ? toolSeo.description[activeLang] : description;
 
   const organizationSchema = {
     '@type': 'Organization',
@@ -73,64 +101,109 @@ export function SEO({
     },
   };
 
-  const hasExplicitAppOrArticle = Boolean(
-    schema?.some((item) => {
-      const t = (item as { '@type'?: string })?.['@type'];
-      return (
-        t === 'SoftwareApplication' ||
-        t === 'WebApplication' ||
-        t === 'Article' ||
-        t === 'BlogPosting'
-      );
-    })
-  );
+  const resolvedPageType: SeoPageType =
+    pageType ||
+    (isCanonicalTool
+      ? 'SoftwareApplication'
+      : applicationCategory === 'Article' || applicationCategory === 'BlogPosting'
+        ? 'Article'
+        : 'WebPage');
 
-  const dynamicSchema =
-    applicationCategory === 'Article' || applicationCategory === 'BlogPosting'
-      ? {
-          '@type': applicationCategory,
-          headline: title.replace(' | DevToolz', ''),
-          description,
-          url: fullUrl,
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': fullUrl,
-          },
-          inLanguage: activeLang,
-          ...(datePublished
-            ? { datePublished, dateModified: dateModified || datePublished }
-            : {}),
-          image: `${baseUrl}/og-image.png`,
-          author: {
+  let primarySchemaNode: object;
+
+  if (isCanonicalTool && toolSeo && toolCategory) {
+    const catMeta = TOOL_APPLICATION_CATEGORIES[toolCategory];
+    primarySchemaNode = {
+      '@type': 'SoftwareApplication',
+      name: effectiveTitle,
+      description: effectiveDescription,
+      url: fullUrl,
+      inLanguage: activeLang,
+      applicationCategory: catMeta.schemaCategory,
+      applicationSubCategory: catMeta.subCategory[activeLang],
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript. Executes locally in modern web browsers.',
+      isAccessibleForFree: true,
+      featureList: toolSeo.featureList[activeLang],
+      dateModified: toolSeo.lastVerified,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      publisher: { '@id': `${baseUrl}/#organization` },
+    };
+  } else if (resolvedPageType === 'Article' || resolvedPageType === 'BlogPosting') {
+    primarySchemaNode = {
+      '@type': resolvedPageType,
+      headline: effectiveTitle.replace(' | DevToolz', ''),
+      description: effectiveDescription,
+      url: fullUrl,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': fullUrl,
+      },
+      inLanguage: activeLang,
+      ...(articleSection ? { articleSection } : {}),
+      ...(datePublished
+        ? { datePublished, dateModified: dateModified || datePublished }
+        : {}),
+      image: `${baseUrl}/og-image.png`,
+      author: authorName
+        ? {
+            '@type': 'Person',
+            name: authorName,
+          }
+        : {
             '@type': 'Organization',
             name: 'DevToolz Engineering',
             url: `${baseUrl}/`,
           },
-          publisher: { '@id': `${baseUrl}/#organization` },
-        }
-      : {
-          '@type': 'SoftwareApplication',
-          name: title,
-          description,
-          url: fullUrl,
-          inLanguage: activeLang,
-          applicationCategory,
-          operatingSystem: 'Any',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-          publisher: { '@id': `${baseUrl}/#organization` },
-        };
+      ...(reviewerName
+        ? {
+            reviewedBy: {
+              '@type': 'Person',
+              name: reviewerName,
+            },
+          }
+        : {}),
+      ...(standardCitations && standardCitations.length > 0
+        ? {
+            citation: standardCitations.map((c) => ({
+              '@type': 'CreativeWork',
+              name: c.name,
+              url: c.url,
+            })),
+          }
+        : {}),
+      publisher: { '@id': `${baseUrl}/#organization` },
+    };
+  } else {
+    primarySchemaNode = {
+      '@type': resolvedPageType,
+      name: effectiveTitle,
+      description: effectiveDescription,
+      url: fullUrl,
+      inLanguage: activeLang,
+      ...(dateModified ? { dateModified } : {}),
+      isPartOf: { '@id': `${baseUrl}/#website` },
+    };
+  }
 
-  const graphNodes: object[] = [organizationSchema, websiteSchema];
-  if (!hasExplicitAppOrArticle) {
-    graphNodes.push(dynamicSchema);
-  }
-  if (schema && schema.length > 0) {
-    graphNodes.push(...schema);
-  }
+  const extraSchemas = (schema || []).filter((node) => {
+    const t = (node as { '@type'?: string })?.['@type'];
+    if (isCanonicalTool && (t === 'SoftwareApplication' || t === 'WebApplication')) {
+      return false;
+    }
+    return true;
+  });
+
+  const graphNodes: object[] = [
+    organizationSchema,
+    websiteSchema,
+    primarySchemaNode,
+    ...extraSchemas,
+  ];
 
   const finalSchema = {
     '@context': 'https://schema.org',
@@ -144,37 +217,46 @@ export function SEO({
   }, []);
 
   const ogType =
-    applicationCategory === 'Article' || applicationCategory === 'BlogPosting'
+    resolvedPageType === 'Article' || resolvedPageType === 'BlogPosting'
       ? 'article'
       : 'website';
+
+  const alternateOgLocales = (['en', 'ko', 'ja'] as const).filter(
+    (l) => l !== activeLang
+  );
 
   return (
     <Helmet>
       <html lang={activeLang} />
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      {keywords && keywords.length > 0 && (
-        <meta name="keywords" content={keywords.join(', ')} />
-      )}
+      <title>{effectiveTitle}</title>
+      <meta name="description" content={effectiveDescription} />
       <meta
         name="robots"
         content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
       />
       {!noindex && <link rel="canonical" href={fullUrl} />}
 
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={effectiveTitle} />
+      <meta property="og:description" content={effectiveDescription} />
       <meta property="og:type" content={ogType} />
       <meta property="og:url" content={fullUrl} />
       <meta property="og:site_name" content="DevToolz" />
       <meta property="og:locale" content={OG_LOCALES[activeLang]} />
+      {!noindex &&
+        alternateOgLocales.map((l) => (
+          <meta
+            key={l}
+            property="og:locale:alternate"
+            content={OG_LOCALES[l]}
+          />
+        ))}
       <meta property="og:image" content={`${baseUrl}/og-image.png`} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
 
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:title" content={effectiveTitle} />
+      <meta name="twitter:description" content={effectiveDescription} />
       <meta name="twitter:image" content={`${baseUrl}/og-image.png`} />
 
       {!noindex && <link rel="alternate" hrefLang="en" href={`${baseUrl}${routeSegment}`} />}

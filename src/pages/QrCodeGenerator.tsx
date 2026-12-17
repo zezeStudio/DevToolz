@@ -430,22 +430,6 @@ export function QrCodeGenerator() {
           </div>
         </div>
 
-        {/* SEO Content */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-8 mt-12">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">{t('qr.longDesc.title')}</h2>
-          <div className="prose prose-yellow dark:prose-invert max-w-none text-gray-600 dark:text-gray-400">
-            <p dangerouslySetInnerHTML={{ __html: t('qr.longDesc.p1') }}></p>
-            <p dangerouslySetInnerHTML={{ __html: t('qr.longDesc.p2') }}></p>
-            <p dangerouslySetInnerHTML={{ __html: t('qr.longDesc.p3') }}></p>
-            
-            <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mt-8 mb-4">{t('qr.help.title')}</h3>
-            <ol className="list-decimal pl-5 space-y-2">
-              <li>{t('qr.help.1')}</li>
-              <li>{t('qr.help.2')}</li>
-              <li>{t('qr.help.3')}</li>
-            </ol>
-          </div>
-        </div>
       </div>
 
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}

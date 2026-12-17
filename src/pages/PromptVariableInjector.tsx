@@ -221,39 +221,6 @@ export function PromptVariableInjector() {
           </div>
         </div>
 
-        {/* Info Section */}
-        <div className="prose dark:prose-invert max-w-none mt-8 p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-800">
-          <h2 className="text-2xl font-bold mb-4">
-            {t('promptInjector.aboutTitle') || "About Prompt Variable Injector"}
-          </h2>
-          <p>
-            {t('promptInjector.about1') || "The Prompt Variable Injector is a flexible 'text preset' tool for developers who frequently design and test AI API prompts. If you repeatedly use the same prompt structures, organizing them by creating templates with dynamic variables saves a massive amount of time."}
-          </p>
-          <p>
-            {t('promptInjector.about2') || "By inserting {{variable}} tags in your text, the interface automatically detects them and creates input fields. As you type into these fields, your variables are instantaneously injected into the template, preparing your final query or system message for copy-pasting into your API calls or ChatGPT/Claude interfaces."}
-          </p>
-
-          <h3 className="text-xl font-bold mt-8 mb-4">
-            {t('promptInjector.howToUseTitle') || "How to use"}
-          </h3>
-          <ul className="list-disc pl-5 space-y-2 text-slate-700 dark:text-slate-300">
-            <li>
-              <strong>Step 1:</strong> {t('promptInjector.howToUse1') || "Write your prompt template in the left pane."}
-            </li>
-            <li>
-              <strong>Step 2:</strong> {t('promptInjector.howToUse2') || "Use the syntax {{variable_name}} to define a placeholder you want to inject dynamically later."}
-            </li>
-            <li>
-              <strong>Step 3:</strong> {t('promptInjector.howToUse3') || "Variables will automatically appear on the right side as input fields."}
-            </li>
-            <li>
-              <strong>Step 4:</strong> {t('promptInjector.howToUse4') || "Type the actual values into the generated form. The Preview Output will update instantly."}
-            </li>
-            <li>
-              <strong>Step 5:</strong> {t('promptInjector.howToUse5') || "Click 'Copy' to copy your dynamically assembled prompt."}
-            </li>
-          </ul>
-        </div>
       </div>
 
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}

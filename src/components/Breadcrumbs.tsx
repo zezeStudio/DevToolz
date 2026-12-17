@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { FavoriteButton } from './FavoriteButton';
 import { useToolUsage } from '../hooks/useToolUsage';
+import { blogArticlesMetaMap, BlogLang } from '../data/blogMeta';
 
 interface BreadcrumbItem {
   label: string;
@@ -73,29 +74,30 @@ const TOOL_CATEGORY_KEYS: Record<string, { categoryId: string; titleKey: string 
   'hash-generator': { categoryId: 'security', titleKey: 'home.category.security' },
 };
 
-const BLOG_TITLE_KEYS: Record<string, string> = {
-  'why-typescript-interfaces-matter': 'blog.why-default.title',
-  'regex-mastery-for-developers': 'blog.regex.title',
-  'secure-password-generation': 'blog.crypto.title',
-  'jwt-security-principles': 'blog.jwt.title',
-  'understanding-base64': 'blog.base64.title',
-  'webassembly-and-local-processing': 'blog.wasm.title',
-  'json-parsing-strategies': 'blog.json.title',
-  'prompt-engineering-best-practices': 'blog.prompt.title',
-  'uuid-version-differences': 'blog.uuid.title',
-  'diff-algorithms-explained': 'blog.diff.title',
-  'optimizing-web-apps': 'blog.react.title',
-  'regex-performance-backtracking': 'blog.backtrack.title',
-  'understanding-unix-epoch': 'blog.unix.title',
-  'the-math-behind-qr-codes': 'blog.qr.title',
-};
-
 const STATIC_PAGE_KEYS: Record<string, string> = {
   about: 'footer.about',
   privacy: 'footer.privacy',
   terms: 'footer.terms',
   contact: 'footer.contact',
   donate: 'footer.donate',
+};
+
+const GOVERNANCE_LABELS: Record<string, { en: string; ko: string; ja: string }> = {
+  changelog: {
+    en: 'Changelog & Verification',
+    ko: '검수·업데이트 이력',
+    ja: '検証・更新履歴',
+  },
+  'editorial-policy': {
+    en: 'Editorial Policy',
+    ko: '편집·검수 정책',
+    ja: '編集・査読ポリシー',
+  },
+  methodology: {
+    en: 'Verification Methodology',
+    ko: '도구별 기술 검증 방법',
+    ja: '技術検証手法',
+  },
 };
 
 export function Breadcrumbs() {
@@ -130,6 +132,9 @@ export function Breadcrumbs() {
     },
   ];
 
+  const isNoindexBreadcrumb = firstSeg === 'donate';
+  let isKnownRoute = true;
+
   if (firstSeg === 'blog') {
     const blogIndexPath = `${basePath}/blog/`;
     if (segments.length === 1) {
@@ -140,16 +145,19 @@ export function Breadcrumbs() {
     } else {
       // /blog/:id
       const postSlug = segments[1];
-      const blogTitleKey = BLOG_TITLE_KEYS[postSlug];
-      const translatedTitle = blogTitleKey ? t(blogTitleKey) : postSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-
-      items.push({
-        label: t('footer.blog') || 'Tech Blog',
-        path: blogIndexPath,
-      });
-      items.push({
-        label: translatedTitle,
-      });
+      const postMeta = blogArticlesMetaMap[postSlug];
+      if (!postMeta) {
+        isKnownRoute = false;
+      } else {
+        const localizedTitle = postMeta.title[currentLang as BlogLang] || postMeta.title.en;
+        items.push({
+          label: t('footer.blog') || 'Tech Blog',
+          path: blogIndexPath,
+        });
+        items.push({
+          label: localizedTitle,
+        });
+      }
     }
   } else if (TOOL_TITLE_KEYS[firstSeg]) {
     // Tool page: Home -> Category -> Tool Name
@@ -167,17 +175,21 @@ export function Breadcrumbs() {
     items.push({
       label: toolTitle,
     });
+  } else if (GOVERNANCE_LABELS[firstSeg]) {
+    items.push({
+      label: GOVERNANCE_LABELS[firstSeg][currentLang],
+    });
   } else if (STATIC_PAGE_KEYS[firstSeg]) {
     const pageTitle = t(STATIC_PAGE_KEYS[firstSeg]) || firstSeg.charAt(0).toUpperCase() + firstSeg.slice(1);
     items.push({
       label: pageTitle,
     });
   } else {
-    // Fallback: format slug to title case
-    const fallbackTitle = firstSeg.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-    items.push({
-      label: fallbackTitle,
-    });
+    isKnownRoute = false;
+  }
+
+  if (!isKnownRoute) {
+    return null;
   }
 
   // Generate BreadcrumbList Schema for Google SEO Rich Snippets
@@ -209,11 +221,13 @@ export function Breadcrumbs() {
 
   return (
     <>
-      <Helmet>
-        <script type="application/ld+json">
-          {JSON.stringify(schemaBreadcrumbs)}
-        </script>
-      </Helmet>
+      {!isNoindexBreadcrumb && (
+        <Helmet>
+          <script type="application/ld+json">
+            {JSON.stringify(schemaBreadcrumbs)}
+          </script>
+        </Helmet>
+      )}
       <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
         <nav
           aria-label="Breadcrumb"

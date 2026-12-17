@@ -12,8 +12,10 @@ import { Layout } from './components/Layout';
 import { ShortcutProvider } from './components/ShortcutProvider';
 import { useTranslation } from 'react-i18next';
 import { ensureCoreLocale, ensureFullLocale, getInitialLanguage, SupportedLang } from './lib/i18n';
+import { getConsentStatus, loadConsentedThirdPartyScripts, trackConsentedPageView } from './lib/consent';
+import { CANONICAL_TOOLS, type CanonicalToolId } from './data/siteRegistry';
 
-import { Home } from './pages/Home';
+const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
 
 const lazyWithLocale = <T extends ComponentType<any>>(
   loader: () => Promise<{ default: T }>
@@ -58,34 +60,40 @@ const TermsOfService = lazyWithLocale(() => import('./pages/TermsOfService').the
 const Contact = lazyWithLocale(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
 const AboutUs = lazyWithLocale(() => import('./pages/AboutUs').then(m => ({ default: m.AboutUs })));
 const Changelog = lazyWithLocale(() => import('./pages/Changelog').then(m => ({ default: m.Changelog })));
+const EditorialPolicy = lazyWithLocale(() => import('./pages/EditorialPolicy').then(m => ({ default: m.EditorialPolicy })));
+const Methodology = lazyWithLocale(() => import('./pages/Methodology').then(m => ({ default: m.Methodology })));
 const NotFound = lazyWithLocale(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
 const Donate = lazyWithLocale(() => import('./pages/Donate').then(m => ({ default: m.Donate })));
 
 const PageLoader = () => (
-  <div className="flex h-[60vh] w-full items-center justify-center">
+  <div className="flex min-h-[100dvh] w-full items-center justify-center">
     <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-t-2 border-blue-600"></div>
   </div>
 );
 
 function LanguageWrapper() {
-  const { lang = 'en' } = useParams();
+  const { lang } = useParams();
   const { i18n } = useTranslation();
   const location = useLocation();
 
-  if (location.pathname === '/en' || location.pathname.startsWith('/en/')) {
-    const stripped = location.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
-    return <Navigate to={stripped.endsWith('/') ? stripped : `${stripped}/`} replace />;
-  }
+  const isLegacyEnPrefix =
+    location.pathname === '/en' || location.pathname.startsWith('/en/');
 
   const supportedLangs: SupportedLang[] = ['en', 'ko', 'ja'];
-  const targetLang: SupportedLang = supportedLangs.includes(lang as SupportedLang) ? (lang as SupportedLang) : 'en';
+  const isInvalidLangSegment =
+    !isLegacyEnPrefix && Boolean(lang && !supportedLangs.includes(lang as SupportedLang));
+  const targetLang: SupportedLang =
+    !isLegacyEnPrefix && lang && supportedLangs.includes(lang as SupportedLang)
+      ? (lang as SupportedLang)
+      : 'en';
 
   const pathParts = location.pathname.split('/').filter(Boolean);
   const hasLangPrefix = pathParts.length > 0 && supportedLangs.includes(pathParts[0] as SupportedLang);
   const basePath = hasLangPrefix ? pathParts.slice(1).join('/') : pathParts.join('/');
-  const isHomeRoute = basePath === '';
+  const isHomeRoute = !isInvalidLangSegment && basePath === '';
 
   useLayoutEffect(() => {
+    if (isLegacyEnPrefix) return;
     let cancelled = false;
     const syncLanguage = async () => {
       await ensureCoreLocale(targetLang);
@@ -103,9 +111,14 @@ function LanguageWrapper() {
     return () => {
       cancelled = true;
     };
-  }, [i18n, targetLang, isHomeRoute]);
+  }, [i18n, targetLang, isHomeRoute, isLegacyEnPrefix]);
 
-  return <Layout />;
+  if (isLegacyEnPrefix) {
+    const stripped = location.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+    return <Navigate to={stripped.endsWith('/') ? stripped : `${stripped}/`} replace />;
+  }
+
+  return <Layout forceNotFound={isInvalidLangSegment} />;
 }
 
 
@@ -113,9 +126,17 @@ function AnalyticsTracker() {
   const location = useLocation();
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && (window as any).wcs && (window as any).wcs_do) {
-      (window as any).wcs_do();
+    if (getConsentStatus() !== 'accepted') return;
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(() => loadConsentedThirdPartyScripts(), { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
     }
+    const timer = globalThis.setTimeout(() => loadConsentedThirdPartyScripts(), 200);
+    return () => globalThis.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    trackConsentedPageView(location.pathname);
   }, [location.pathname, location.search]);
 
   return null;
@@ -132,6 +153,166 @@ function PrerenderEvent() {
   return null;
 }
 
+const TOOL_COMPONENTS: Record<CanonicalToolId, ComponentType<any>> = {
+  'json-formatter': JsonFormatter,
+  'base64-converter': Base64Converter,
+  'url-encoder': UrlEncoder,
+  'jwt-decoder': JwtDecoder,
+  'uuid-generator': UuidGenerator,
+  'unix-timestamp': UnixTimestampConverter,
+  'regex-tester': RegexTester,
+  'diff-checker': DiffChecker,
+  'password-generator': PasswordGenerator,
+  'hash-generator': HashGenerator,
+  'text-analyzer': TextAnalyzer,
+  'markdown-editor': MarkdownEditor,
+  'color-converter': ColorConverter,
+  'qr-code': QrCodeGenerator,
+  'image-compressor': ImageCompressor,
+  'function-calling-builder': FunctionCallingBuilder,
+  'json-schema-generator': JsonSchemaGenerator,
+  'json-to-ts': JsonToTsConverter,
+  'token-counter': TokenCounter,
+  'llm-optimizer': LlmOptimizer,
+  'prompt-wrapper': PromptWrapper,
+  'chunking-simulator': ChunkingSimulator,
+  'system-prompt': SystemPromptGenerator,
+  'prompt-variable-injector': PromptVariableInjector,
+  'prompt-token-splitter': PromptTokenSplitter,
+  'llm-parameter-playground': LlmParameterPlayground,
+  'xml-guardrail-generator': XmlGuardrailGenerator,
+  'few-shot-builder': FewShotBuilder,
+};
+
+function renderLocaleChildRoutes(scopeKey: string) {
+  return (
+    <>
+      <Route
+        key={`${scopeKey}-index`}
+        index
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <Home />
+          </Suspense>
+        }
+      />
+      {CANONICAL_TOOLS.map(({ id }) => {
+        const ToolComponent = TOOL_COMPONENTS[id];
+        return (
+          <Route
+            key={`${scopeKey}-${id}`}
+            path={id}
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <ToolComponent />
+              </Suspense>
+            }
+          />
+        );
+      })}
+      <Route
+        key={`${scopeKey}-blog`}
+        path="blog"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <Blog />
+          </Suspense>
+        }
+      />
+      <Route
+        key={`${scopeKey}-blog-id`}
+        path="blog/:id"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <BlogPost />
+          </Suspense>
+        }
+      />
+      <Route
+        key={`${scopeKey}-privacy`}
+        path="privacy"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <PrivacyPolicy />
+          </Suspense>
+        }
+      />
+      <Route
+        key={`${scopeKey}-terms`}
+        path="terms"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <TermsOfService />
+          </Suspense>
+        }
+      />
+      <Route
+        key={`${scopeKey}-contact`}
+        path="contact"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <Contact />
+          </Suspense>
+        }
+      />
+      <Route
+        key={`${scopeKey}-about`}
+        path="about"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <AboutUs />
+          </Suspense>
+        }
+      />
+      <Route
+        key={`${scopeKey}-changelog`}
+        path="changelog"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <Changelog />
+          </Suspense>
+        }
+      />
+      <Route
+        key={`${scopeKey}-editorial-policy`}
+        path="editorial-policy"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <EditorialPolicy />
+          </Suspense>
+        }
+      />
+      <Route
+        key={`${scopeKey}-methodology`}
+        path="methodology"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <Methodology />
+          </Suspense>
+        }
+      />
+      <Route
+        key={`${scopeKey}-donate`}
+        path="donate"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <Donate />
+          </Suspense>
+        }
+      />
+      <Route
+        key={`${scopeKey}-notfound`}
+        path="*"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <NotFound />
+          </Suspense>
+        }
+      />
+    </>
+  );
+}
+
 export default function App() {
   return (
     <HelmetProvider>
@@ -141,367 +322,13 @@ export default function App() {
             <AnalyticsTracker />
             <PrerenderEvent />
             <Routes>
-            <Route path="/:lang" element={<LanguageWrapper />}>
-              <Route index element={<Home />} />
-              <Route path="json-formatter" element={
-                <Suspense fallback={<PageLoader />}>
-                  <JsonFormatter />
-                </Suspense>
-              } />
-              <Route path="password-generator" element={
-                <Suspense fallback={<PageLoader />}>
-                  <PasswordGenerator />
-                </Suspense>
-              } />
-              <Route path="text-analyzer" element={
-                <Suspense fallback={<PageLoader />}>
-                  <TextAnalyzer />
-                </Suspense>
-              } />
-              <Route path="base64-converter" element={
-                <Suspense fallback={<PageLoader />}>
-                  <Base64Converter />
-                </Suspense>
-              } />
-              <Route path="url-encoder" element={
-                <Suspense fallback={<PageLoader />}>
-                  <UrlEncoder />
-                </Suspense>
-              } />
-              <Route path="jwt-decoder" element={
-                <Suspense fallback={<PageLoader />}>
-                  <JwtDecoder />
-                </Suspense>
-              } />
-              <Route path="color-converter" element={
-                <Suspense fallback={<PageLoader />}>
-                  <ColorConverter />
-                </Suspense>
-              } />
-              <Route path="markdown-editor" element={
-                <Suspense fallback={<PageLoader />}>
-                  <MarkdownEditor />
-                </Suspense>
-              } />
-              <Route path="uuid-generator" element={
-                <Suspense fallback={<PageLoader />}>
-                  <UuidGenerator />
-                </Suspense>
-              } />
-              <Route path="hash-generator" element={
-                <Suspense fallback={<PageLoader />}>
-                  <HashGenerator />
-                </Suspense>
-              } />
-              <Route path="unix-timestamp" element={
-                <Suspense fallback={<PageLoader />}>
-                  <UnixTimestampConverter />
-                </Suspense>
-              } />
-              <Route path="qr-code" element={
-                <Suspense fallback={<PageLoader />}>
-                  <QrCodeGenerator />
-                </Suspense>
-              } />
-              <Route path="regex-tester" element={
-                <Suspense fallback={<PageLoader />}>
-                  <RegexTester />
-                </Suspense>
-              } />
-              <Route path="diff-checker" element={
-                <Suspense fallback={<PageLoader />}>
-                  <DiffChecker />
-                </Suspense>
-              } />
-              <Route path="image-compressor" element={
-                <Suspense fallback={<PageLoader />}>
-                  <ImageCompressor />
-                </Suspense>
-              } />
-              <Route path="json-schema-generator" element={<Suspense fallback={<PageLoader />}><JsonSchemaGenerator /></Suspense>} />
-              <Route path="function-calling-builder" element={<Suspense fallback={<PageLoader />}><FunctionCallingBuilder /></Suspense>} />
-              <Route path="json-to-ts" element={
-                <Suspense fallback={<PageLoader />}>
-                  <JsonToTsConverter />
-                </Suspense>
-              } />
-              <Route path="token-counter" element={
-                <Suspense fallback={<PageLoader />}>
-                  <TokenCounter />
-                </Suspense>
-              } />
-              <Route path="llm-optimizer" element={
-                <Suspense fallback={<PageLoader />}>
-                  <LlmOptimizer />
-                </Suspense>
-              } />
-              <Route path="prompt-wrapper" element={
-                <Suspense fallback={<PageLoader />}>
-                  <PromptWrapper />
-                </Suspense>
-              } />
-              <Route path="chunking-simulator" element={
-                <Suspense fallback={<PageLoader />}>
-                  <ChunkingSimulator />
-                </Suspense>
-              } />
-              <Route path="system-prompt" element={
-                <Suspense fallback={<PageLoader />}>
-                  <SystemPromptGenerator />
-                </Suspense>
-              } />
-              <Route path="prompt-variable-injector" element={
-                <Suspense fallback={<PageLoader />}>
-                  <PromptVariableInjector />
-                </Suspense>
-              } />
-              <Route path="llm-parameter-playground" element={
-                <Suspense fallback={<PageLoader />}>
-                  <LlmParameterPlayground />
-                </Suspense>
-              } />
-              <Route path="xml-guardrail-generator" element={
-                <Suspense fallback={<PageLoader />}>
-                  <XmlGuardrailGenerator />
-                </Suspense>
-              } />
-              <Route path="few-shot-builder" element={
-                <Suspense fallback={<PageLoader />}>
-                  <FewShotBuilder />
-                </Suspense>
-              } />
-              <Route path="prompt-token-splitter" element={
-                <Suspense fallback={<PageLoader />}>
-                  <PromptTokenSplitter />
-                </Suspense>
-              } />
-              <Route path="blog" element={
-                <Suspense fallback={<PageLoader />}>
-                  <Blog />
-                </Suspense>
-              } />
-              <Route path="blog/:id" element={
-                <Suspense fallback={<PageLoader />}>
-                  <BlogPost />
-                </Suspense>
-              } />
-              <Route path="privacy" element={
-                <Suspense fallback={<PageLoader />}>
-                  <PrivacyPolicy />
-                </Suspense>
-              } />
-              <Route path="terms" element={
-                <Suspense fallback={<PageLoader />}>
-                  <TermsOfService />
-                </Suspense>
-              } />
-              <Route path="contact" element={
-                <Suspense fallback={<PageLoader />}>
-                  <Contact />
-                </Suspense>
-              } />
-              <Route path="about" element={
-                <Suspense fallback={<PageLoader />}>
-                  <AboutUs />
-                </Suspense>
-              } />
-              <Route path="changelog" element={
-                <Suspense fallback={<PageLoader />}>
-                  <Changelog />
-                </Suspense>
-              } />
-              <Route path="donate" element={
-                <Suspense fallback={<PageLoader />}>
-                  <Donate />
-                </Suspense>
-              } />
-              <Route path="*" element={
-                <Suspense fallback={<PageLoader />}>
-                  <NotFound />
-                </Suspense>
-              } />
-            </Route>
-            <Route path="/" element={<LanguageWrapper />}>
-              <Route index element={<Home />} />
-              <Route path="json-formatter" element={
-                <Suspense fallback={<PageLoader />}>
-                  <JsonFormatter />
-                </Suspense>
-              } />
-              <Route path="password-generator" element={
-                <Suspense fallback={<PageLoader />}>
-                  <PasswordGenerator />
-                </Suspense>
-              } />
-              <Route path="text-analyzer" element={
-                <Suspense fallback={<PageLoader />}>
-                  <TextAnalyzer />
-                </Suspense>
-              } />
-              <Route path="base64-converter" element={
-                <Suspense fallback={<PageLoader />}>
-                  <Base64Converter />
-                </Suspense>
-              } />
-              <Route path="url-encoder" element={
-                <Suspense fallback={<PageLoader />}>
-                  <UrlEncoder />
-                </Suspense>
-              } />
-              <Route path="jwt-decoder" element={
-                <Suspense fallback={<PageLoader />}>
-                  <JwtDecoder />
-                </Suspense>
-              } />
-              <Route path="color-converter" element={
-                <Suspense fallback={<PageLoader />}>
-                  <ColorConverter />
-                </Suspense>
-              } />
-              <Route path="markdown-editor" element={
-                <Suspense fallback={<PageLoader />}>
-                  <MarkdownEditor />
-                </Suspense>
-              } />
-              <Route path="uuid-generator" element={
-                <Suspense fallback={<PageLoader />}>
-                  <UuidGenerator />
-                </Suspense>
-              } />
-              <Route path="hash-generator" element={
-                <Suspense fallback={<PageLoader />}>
-                  <HashGenerator />
-                </Suspense>
-              } />
-              <Route path="unix-timestamp" element={
-                <Suspense fallback={<PageLoader />}>
-                  <UnixTimestampConverter />
-                </Suspense>
-              } />
-              <Route path="qr-code" element={
-                <Suspense fallback={<PageLoader />}>
-                  <QrCodeGenerator />
-                </Suspense>
-              } />
-              <Route path="regex-tester" element={
-                <Suspense fallback={<PageLoader />}>
-                  <RegexTester />
-                </Suspense>
-              } />
-              <Route path="diff-checker" element={
-                <Suspense fallback={<PageLoader />}>
-                  <DiffChecker />
-                </Suspense>
-              } />
-              <Route path="image-compressor" element={
-                <Suspense fallback={<PageLoader />}>
-                  <ImageCompressor />
-                </Suspense>
-              } />
-              <Route path="json-schema-generator" element={<Suspense fallback={<PageLoader />}><JsonSchemaGenerator /></Suspense>} />
-              <Route path="function-calling-builder" element={<Suspense fallback={<PageLoader />}><FunctionCallingBuilder /></Suspense>} />
-              <Route path="json-to-ts" element={
-                <Suspense fallback={<PageLoader />}>
-                  <JsonToTsConverter />
-                </Suspense>
-              } />
-              <Route path="token-counter" element={
-                <Suspense fallback={<PageLoader />}>
-                  <TokenCounter />
-                </Suspense>
-              } />
-              <Route path="llm-optimizer" element={
-                <Suspense fallback={<PageLoader />}>
-                  <LlmOptimizer />
-                </Suspense>
-              } />
-              <Route path="prompt-wrapper" element={
-                <Suspense fallback={<PageLoader />}>
-                  <PromptWrapper />
-                </Suspense>
-              } />
-              <Route path="chunking-simulator" element={
-                <Suspense fallback={<PageLoader />}>
-                  <ChunkingSimulator />
-                </Suspense>
-              } />
-              <Route path="system-prompt" element={
-                <Suspense fallback={<PageLoader />}>
-                  <SystemPromptGenerator />
-                </Suspense>
-              } />
-              <Route path="prompt-variable-injector" element={
-                <Suspense fallback={<PageLoader />}>
-                  <PromptVariableInjector />
-                </Suspense>
-              } />
-              <Route path="llm-parameter-playground" element={
-                <Suspense fallback={<PageLoader />}>
-                  <LlmParameterPlayground />
-                </Suspense>
-              } />
-              <Route path="xml-guardrail-generator" element={
-                <Suspense fallback={<PageLoader />}>
-                  <XmlGuardrailGenerator />
-                </Suspense>
-              } />
-              <Route path="few-shot-builder" element={
-                <Suspense fallback={<PageLoader />}>
-                  <FewShotBuilder />
-                </Suspense>
-              } />
-              <Route path="prompt-token-splitter" element={
-                <Suspense fallback={<PageLoader />}>
-                  <PromptTokenSplitter />
-                </Suspense>
-              } />
-              <Route path="blog" element={
-                <Suspense fallback={<PageLoader />}>
-                  <Blog />
-                </Suspense>
-              } />
-              <Route path="blog/:id" element={
-                <Suspense fallback={<PageLoader />}>
-                  <BlogPost />
-                </Suspense>
-              } />
-              <Route path="privacy" element={
-                <Suspense fallback={<PageLoader />}>
-                  <PrivacyPolicy />
-                </Suspense>
-              } />
-              <Route path="terms" element={
-                <Suspense fallback={<PageLoader />}>
-                  <TermsOfService />
-                </Suspense>
-              } />
-              <Route path="contact" element={
-                <Suspense fallback={<PageLoader />}>
-                  <Contact />
-                </Suspense>
-              } />
-              <Route path="about" element={
-                <Suspense fallback={<PageLoader />}>
-                  <AboutUs />
-                </Suspense>
-              } />
-              <Route path="changelog" element={
-                <Suspense fallback={<PageLoader />}>
-                  <Changelog />
-                </Suspense>
-              } />
-              <Route path="donate" element={
-                <Suspense fallback={<PageLoader />}>
-                  <Donate />
-                </Suspense>
-              } />
-              <Route path="*" element={
-                <Suspense fallback={<PageLoader />}>
-                  <NotFound />
-                </Suspense>
-              } />
-            </Route>
-                      </Routes>
+              <Route path="/:lang" element={<LanguageWrapper />}>
+                {renderLocaleChildRoutes('lang')}
+              </Route>
+              <Route path="/" element={<LanguageWrapper />}>
+                {renderLocaleChildRoutes('root')}
+              </Route>
+            </Routes>
           </ShortcutProvider>
         </BrowserRouter>
       </ThemeProvider>

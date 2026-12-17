@@ -8,6 +8,7 @@ import { Breadcrumbs } from './Breadcrumbs';
 import { GlobalSearch } from './GlobalSearch';
 import { useShortcuts } from './ShortcutProvider';
 import { useRouteToolUsageTracker } from '../hooks/useToolUsage';
+import { getConsentStatus, OPEN_COOKIE_SETTINGS_EVENT, openCookiePreferences } from '../lib/consent';
 
 const CookieConsent = lazy(() =>
   import('./CookieConsent').then((m) => ({ default: m.CookieConsent }))
@@ -15,27 +16,41 @@ const CookieConsent = lazy(() =>
 const KeyboardShortcutsModal = lazy(() =>
   import('./KeyboardShortcutsModal').then((m) => ({ default: m.KeyboardShortcutsModal }))
 );
+const NotFound = lazy(() =>
+  import('../pages/NotFound').then((m) => ({ default: m.NotFound }))
+);
 
-export function Layout() {
+interface LayoutProps {
+  forceNotFound?: boolean;
+}
+
+export function Layout({ forceNotFound = false }: LayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
   const [shouldRenderCookieBanner, setShouldRenderCookieBanner] = React.useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { lang } = useParams();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { theme, setTheme } = useTheme();
   const { toggleHelp, isHelpOpen } = useShortcuts();
 
   useRouteToolUsageTracker();
 
   React.useEffect(() => {
-    try {
-      if (localStorage.getItem('devtoolz-cookie-consent')) return;
-    } catch {
-      return;
+    const handleOpenSettings = () => {
+      setShouldRenderCookieBanner(true);
+    };
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpenSettings);
+
+    let timer: number | undefined;
+    if (getConsentStatus() === null) {
+      timer = window.setTimeout(() => setShouldRenderCookieBanner(true), 250);
     }
-    const timer = window.setTimeout(() => setShouldRenderCookieBanner(true), 250);
-    return () => window.clearTimeout(timer);
+
+    return () => {
+      window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpenSettings);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
   }, []);
 
   const currentLang = lang === 'ko' || lang === 'ja' ? lang : 'en';
@@ -88,9 +103,9 @@ export function Layout() {
       ]
     },
     {
-      group: 'Article & Guide',
+      group: currentLang === 'ko' ? '기술 문서 · 가이드' : currentLang === 'ja' ? '技術記事・ガイド' : 'Article & Guide',
       items: [
-        { name: 'Tech Blog', path: `${basePath}/blog/`, icon: BookOpen }
+        { name: t('footer.blog') || 'Tech Blog', path: `${basePath}/blog/`, icon: BookOpen }
       ]
     },
     {
@@ -169,6 +184,7 @@ export function Layout() {
               <select
                 value={currentLang}
                 onChange={(e) => handleLanguageChange(e.target.value)}
+                aria-label={currentLang === 'ko' ? '언어 선택' : currentLang === 'ja' ? '言語切り替え' : 'Select language'}
                 className="text-sm border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 rounded-md shadow-sm focus:ring-emerald-500 focus:border-emerald-500 py-1 pl-2 pr-6 transition-colors"
               >
                 <option value="en">English</option>
@@ -178,6 +194,8 @@ export function Layout() {
 
               <button
                 type="button"
+                aria-label={isSidebarOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={isSidebarOpen}
                 className="md:hidden ml-1 p-2 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none"
                 onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               >
@@ -237,13 +255,19 @@ export function Layout() {
         </aside>
 
         {/* Main Content Area */}
-        <main className="flex-1 min-w-0 flex flex-col">
+        <main className="flex-1 min-w-0 flex flex-col min-h-[calc(100dvh-4rem)]">
           {/* Breadcrumb Navigation */}
-          <Breadcrumbs />
+          {!forceNotFound && <Breadcrumbs />}
 
           {/* Page Content */}
           <div className="flex-1 bg-white dark:bg-slate-800 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200 dark:border-slate-800 p-4 sm:p-6 lg:p-8 transition-colors duration-200">
-            <Outlet />
+            {forceNotFound ? (
+              <Suspense fallback={<div className="min-h-[100dvh]" />}>
+                <NotFound />
+              </Suspense>
+            ) : (
+              <Outlet />
+            )}
           </div>
 
           {/* Bottom Ad Slot */}
@@ -267,6 +291,12 @@ export function Layout() {
           <div className="flex flex-col items-center md:items-end space-y-4">
             <div className="flex flex-wrap justify-center md:justify-end gap-x-5 gap-y-2">
               <Link to={`${basePath}/blog/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.blog') || 'Blog'}</Link>
+              <Link to={`${basePath}/methodology/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+                {currentLang === 'ko' ? '기술 검증 방법' : currentLang === 'ja' ? '技術検証手法' : 'Methodology'}
+              </Link>
+              <Link to={`${basePath}/editorial-policy/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+                {currentLang === 'ko' ? '편집·검수 정책' : currentLang === 'ja' ? '編集ポリシー' : 'Editorial Policy'}
+              </Link>
               <Link to={`${basePath}/changelog/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
                 {currentLang === 'ko' ? '검수·업데이트' : currentLang === 'ja' ? '検証・更新履歴' : 'Changelog'}
               </Link>
@@ -276,6 +306,17 @@ export function Layout() {
                 {t('footer.donate') || 'Donate'}
               </Link>
               <Link to={`${basePath}/privacy/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.privacy')}</Link>
+              <button
+                type="button"
+                data-testid="footer_cookie_settings_button"
+                onClick={() => {
+                  openCookiePreferences();
+                  setShouldRenderCookieBanner(true);
+                }}
+                className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 underline-offset-4 hover:underline cursor-pointer"
+              >
+                {currentLang === 'ko' ? '쿠키 설정' : currentLang === 'ja' ? 'Cookie設定' : 'Cookie Settings'}
+              </button>
               <Link to={`${basePath}/terms/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.terms')}</Link>
               <Link to={`${basePath}/contact/`} className="text-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">{t('footer.contact')}</Link>
             </div>

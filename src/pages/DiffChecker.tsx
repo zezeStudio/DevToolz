@@ -259,36 +259,6 @@ export function DiffChecker() {
         </div>
       </div>
 
-      {/* Help Section */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 rounded-2xl p-6 border border-blue-100 dark:border-blue-900/30 mb-8">
-        <div className="flex items-center mb-4">
-          <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 mr-2" />
-          <h2 className="text-lg font-bold text-blue-900 dark:text-blue-100">{t('diff.help.title')}</h2>
-        </div>
-        <ul className="space-y-3 text-sm text-blue-800 dark:text-blue-200">
-          <li className="flex items-start">
-            <span className="flex-shrink-0 w-5 h-5 bg-blue-200 dark:bg-blue-800 text-blue-900 dark:text-blue-300 rounded-full flex items-center justify-center text-xs font-bold mr-3 mt-0.5">1</span>
-            {t('diff.help.1')}
-          </li>
-          <li className="flex items-start">
-            <span className="flex-shrink-0 w-5 h-5 bg-blue-200 dark:bg-blue-800 text-blue-900 dark:text-blue-300 rounded-full flex items-center justify-center text-xs font-bold mr-3 mt-0.5">2</span>
-            {t('diff.help.2')}
-          </li>
-          <li className="flex items-start">
-            <span className="flex-shrink-0 w-5 h-5 bg-blue-200 dark:bg-blue-800 text-blue-900 dark:text-blue-300 rounded-full flex items-center justify-center text-xs font-bold mr-3 mt-0.5">3</span>
-            {t('diff.help.3')}
-          </li>
-        </ul>
-      </div>
-
-      {/* Long Description for SEO */}
-      <div className="prose dark:prose-invert max-w-none p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-800">
-        <h2 className="text-2xl font-bold mb-4">{t('diff.longDesc.title')}</h2>
-        <p>{t('diff.longDesc.p1')}</p>
-        <p>{t('diff.longDesc.p2')}</p>
-        <p>{t('diff.longDesc.p3')}</p>
-      </div>
-
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}
       <ToolDetailSection toolId="diff-checker" />
     </div>

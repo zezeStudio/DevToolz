@@ -363,21 +363,6 @@ ${previewRef.current?.innerHTML || ''}
           </div>
         </div>
 
-        {/* SEO Detailed Description */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 sm:p-8 mt-8">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">{t('markdown.longDesc.title')}</h2>
-          <div className="prose prose-blue dark:prose-invert max-w-none text-gray-700 dark:text-gray-300">
-            <div className="mb-4 leading-relaxed">
-              <Markdown>{t('markdown.longDesc.p1')}</Markdown>
-            </div>
-            <div className="mb-4 leading-relaxed">
-              <Markdown>{t('markdown.longDesc.p2')}</Markdown>
-            </div>
-            <div className="leading-relaxed">
-              <Markdown>{t('markdown.longDesc.p3')}</Markdown>
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}

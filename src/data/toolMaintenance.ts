@@ -39,7 +39,7 @@ export interface KnownIssueLedgerEntry {
   resolution: LocalizedText;
 }
 
-export const MAINTENANCE_LATEST_DATE = '2026-12-12';
+export const MAINTENANCE_LATEST_DATE = '2026-12-17';
 
 export const toolMaintenanceRecords: ToolMaintenanceRecord[] = [
   {
@@ -697,6 +697,51 @@ export const toolMaintenanceMap: Record<string, ToolMaintenanceRecord> = toolMai
 );
 
 export const siteReleaseHistory: ReleaseUpdateEntry[] = [
+  {
+    date: '2026-12-17',
+    type: 'audit',
+    title: {
+      en: 'Real Prior-Consent Script Gating for Analytics & Ads + Privacy Policy Alignment',
+      ko: '쿠키 동의 기반 광고·분석 스크립트 사전 차단 구현 및 개인정보 처리방침 정합성 개선',
+      ja: '事前Cookie同意による広告・解析スクリプト制御の実装およびプライバシーポリシー整合化',
+    },
+    summary: {
+      en: 'Removed unconditional head/body loading of Google AdSense, Kakao AdFit, GA4, Microsoft Clarity, and Naver Analytics. Added explicit Accept All vs. Essential Only controls, footer & Privacy Policy revocation UI, and clearly separated local tool input processing from consent-gated visit telemetry.',
+      ko: '페이지 로드 시 자동 실행되던 Google 애드센스, 카카오 애드핏, GA4, Microsoft Clarity, 네이버 애널리틱스 스크립트를 실제 쿠키 동의 상태(devtoolz-cookie-consent === accepted) 이후에만 로드되도록 전환했습니다. 또한 푸터·개인정보방침 내 동의 변경/철회 기능과 도구 입력 데이터 vs 사이트 방문 정보 구분 고지를 반영했습니다.',
+      ja: 'Google AdSense・Kakao AdFit・GA4・Microsoft Clarity・Naver Analyticsの無条件読み込みを廃止し、明示的同意後にのみ動的ロードするよう改修しました。フッターとポリシーページに同意撤回UIを追加し、ツール入力データと閲覧情報の区分を明確化しました。',
+    },
+    affectedTools: ['qr-code', 'privacy', 'home'],
+  },
+  {
+    date: '2026-12-13',
+    type: 'audit',
+    title: {
+      en: 'Trust & Governance Architecture: Editorial Policy, 28-Tool Methodology & Structured Bug Reporting',
+      ko: '신뢰성 및 운영 거버넌스 고도화: 편집·검수 정책, 28개 도구 검증 방법론 및 오류 제보 작성기 도입',
+      ja: '信頼性・運用ガバナンス拡充：編集ポリシー、全28ツール技術検証手法、構造化バグ報告の導入',
+    },
+    summary: {
+      en: 'Published dedicated Editorial Policy (/editorial-policy/) and Verification Methodology (/methodology/) pages detailing spec vectors, CSPRNG/XSS safeguards, and 0 KB network boundaries for all 28 utilities. Upgraded Contact with a local structured bug-report builder and synchronized operator disclosures across About, Privacy, Terms, and static crawler HTML.',
+      ko: '콘텐츠 작성·검수 기준을 명시한 편집 정책(/editorial-policy/)과 28개 전체 도구의 표준 테스트 벡터·보안 가드·네트워크 경계를 공개하는 기술 검증 방법론(/methodology/) 페이지를 신설했습니다. 또한 문의하기에 구조화된 오류 제보 작성기를 추가하고 소개·개인정보방침·약관의 2026-12-13 정기 감사 내용을 React와 정적 HTML에 동기화했습니다.',
+      ja: '執筆・査読基準を定めた編集ポリシー（/editorial-policy/）と全28ツールの検証手法・テストベクターを公開する技術検証ページ（/methodology/）を新設しました。お問い合わせ画面に構造化バグ報告ビルダーを追加し、会社情報・プライバシー・規約の2026-12-13監査内容を静的HTMLとも完全同期しました。',
+    },
+    affectedTools: ['json-formatter', 'jwt-decoder', 'password-generator', 'token-counter'],
+  },
+  {
+    date: '2026-12-13',
+    type: 'docs',
+    title: {
+      en: 'Technical Blog Overhaul: 5 Core Categories & 18 Trilingual Engineering Articles',
+      ko: '기술 블로그 전면 개편: 5대 전문 카테고리 체계화 및 18편 3개국어 아티클 확충',
+      ja: '技術ブログ全面刷新：5つの専門カテゴリ体系化＆18本の3言語エンジニアリング記事公開',
+    },
+    summary: {
+      en: 'Reorganized the engineering blog into 5 numbered disciplines (Data & JSON, Web Security, Programming, AI Engineering, Production Troubleshooting), audited all 14 existing articles across EN/KO/JA with verified execution outputs, and published 4 new deep dives on BPE tokenization, RAG chunking overlap, strict Function Calling schemas, and API encoding/64-bit ID incidents.',
+      ko: '기술 블로그를 01~05 5대 전문 분야로 재편하고 기존 14개 아티클을 작성 목적·작성자/검수자·실행 결과·공식 출처 기준으로 EN/KO/JA 동등 품질로 재작성했습니다. 또한 BPE 토크나이저 예산, RAG 청킹 오버랩, Function Calling 스키마 검증, API 인코딩·64비트 ID 장애 사례 4편을 신규 발행해 총 18편을 구축했습니다.',
+      ja: '技術ブログを01〜05の5領域へ再編し、既存14記事を執筆目的・著者/査読者・独立実行結果・公式出典付きで3言語同水準に刷新しました。さらにBPEトークン予算、RAGチャンク分割、Function Calling検証、API文字コード/64bit ID障害の4記事を追加し全18本を公開しました。',
+    },
+    affectedTools: ['token-counter', 'chunking-simulator', 'function-calling-builder', 'url-encoder'],
+  },
   {
     date: '2026-12-12',
     type: 'fix',

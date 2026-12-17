@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.zezelab.xyz/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/"/>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/"/>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/"/>
@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/json-formatter/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/json-formatter/"/>
@@ -43,7 +43,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/json-formatter/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/json-formatter/"/>
@@ -53,7 +53,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/json-formatter/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/json-formatter/"/>
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/url-encoder/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/url-encoder/"/>
@@ -103,7 +103,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/url-encoder/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/url-encoder/"/>
@@ -113,7 +113,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/url-encoder/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/url-encoder/"/>
@@ -123,7 +123,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/jwt-decoder/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/jwt-decoder/"/>
@@ -133,7 +133,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/jwt-decoder/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/jwt-decoder/"/>
@@ -143,7 +143,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/jwt-decoder/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/jwt-decoder/"/>
@@ -273,7 +273,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/password-generator/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/password-generator/"/>
@@ -283,7 +283,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/password-generator/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/password-generator/"/>
@@ -293,7 +293,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/password-generator/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/password-generator/"/>
@@ -423,7 +423,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/qr-code/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/qr-code/"/>
@@ -433,7 +433,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/qr-code/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/qr-code/"/>
@@ -443,7 +443,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/qr-code/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/qr-code/"/>
@@ -483,7 +483,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/function-calling-builder/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/function-calling-builder/"/>
@@ -493,7 +493,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/function-calling-builder/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/function-calling-builder/"/>
@@ -503,7 +503,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/function-calling-builder/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/function-calling-builder/"/>
@@ -573,7 +573,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/token-counter/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/token-counter/"/>
@@ -583,7 +583,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/token-counter/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/token-counter/"/>
@@ -593,7 +593,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/token-counter/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/token-counter/"/>
@@ -663,7 +663,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/chunking-simulator/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/chunking-simulator/"/>
@@ -673,7 +673,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/chunking-simulator/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/chunking-simulator/"/>
@@ -683,7 +683,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/chunking-simulator/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/chunking-simulator/"/>
@@ -873,7 +873,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/"/>
@@ -883,7 +883,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/"/>
@@ -893,7 +893,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/"/>
@@ -902,8 +902,68 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/"/>
   </url>
   <url>
+    <loc>https://www.zezelab.xyz/editorial-policy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/editorial-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/editorial-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/editorial-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/editorial-policy/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/editorial-policy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/editorial-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/editorial-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/editorial-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/editorial-policy/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/editorial-policy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/editorial-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/editorial-policy/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/editorial-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/editorial-policy/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/methodology/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/methodology/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/methodology/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/methodology/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/methodology/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/methodology/"/>
+  </url>
+  <url>
     <loc>https://www.zezelab.xyz/privacy/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/privacy/"/>
@@ -913,7 +973,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/privacy/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/privacy/"/>
@@ -923,7 +983,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/privacy/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/privacy/"/>
@@ -933,7 +993,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/terms/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/terms/"/>
@@ -943,7 +1003,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/terms/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/terms/"/>
@@ -953,7 +1013,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/terms/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/terms/"/>
@@ -963,7 +1023,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/contact/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/contact/"/>
@@ -973,7 +1033,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/contact/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/contact/"/>
@@ -983,7 +1043,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/contact/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/contact/"/>
@@ -993,7 +1053,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/about/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/about/"/>
@@ -1003,7 +1063,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/about/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/about/"/>
@@ -1013,7 +1073,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/about/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/about/"/>
@@ -1023,9 +1083,9 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/changelog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/changelog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/changelog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/changelog/"/>
@@ -1033,9 +1093,9 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/changelog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/changelog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/changelog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/changelog/"/>
@@ -1043,197 +1103,17 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/changelog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/changelog/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/changelog/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/changelog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/changelog/"/>
   </url>
   <url>
-    <loc>https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/why-typescript-interfaces-matter/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/why-typescript-interfaces-matter/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ko/blog/why-typescript-interfaces-matter/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/why-typescript-interfaces-matter/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/why-typescript-interfaces-matter/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ja/blog/why-typescript-interfaces-matter/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/why-typescript-interfaces-matter/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/why-typescript-interfaces-matter/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/blog/regex-mastery-for-developers/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-mastery-for-developers/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-mastery-for-developers/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ko/blog/regex-mastery-for-developers/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-mastery-for-developers/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-mastery-for-developers/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ja/blog/regex-mastery-for-developers/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-mastery-for-developers/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-mastery-for-developers/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/blog/secure-password-generation/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/secure-password-generation/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/secure-password-generation/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ko/blog/secure-password-generation/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/secure-password-generation/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/secure-password-generation/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ja/blog/secure-password-generation/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/secure-password-generation/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/secure-password-generation/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/blog/jwt-security-principles/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/jwt-security-principles/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/jwt-security-principles/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ko/blog/jwt-security-principles/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/jwt-security-principles/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/jwt-security-principles/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ja/blog/jwt-security-principles/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/jwt-security-principles/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/jwt-security-principles/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/blog/understanding-base64/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-base64/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-base64/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ko/blog/understanding-base64/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-base64/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-base64/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ja/blog/understanding-base64/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-base64/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-base64/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/blog/webassembly-and-local-processing/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/webassembly-and-local-processing/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/webassembly-and-local-processing/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ko/blog/webassembly-and-local-processing/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/webassembly-and-local-processing/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/webassembly-and-local-processing/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ja/blog/webassembly-and-local-processing/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/webassembly-and-local-processing/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/webassembly-and-local-processing/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
-  </url>
-  <url>
     <loc>https://www.zezelab.xyz/blog/json-parsing-strategies/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/json-parsing-strategies/"/>
@@ -1243,7 +1123,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/blog/json-parsing-strategies/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/json-parsing-strategies/"/>
@@ -1253,7 +1133,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/blog/json-parsing-strategies/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/json-parsing-strategies/"/>
@@ -1262,38 +1142,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/json-parsing-strategies/"/>
   </url>
   <url>
-    <loc>https://www.zezelab.xyz/blog/prompt-engineering-best-practices/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://www.zezelab.xyz/blog/understanding-base64/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/prompt-engineering-best-practices/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/prompt-engineering-best-practices/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-base64/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-base64/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
   </url>
   <url>
-    <loc>https://www.zezelab.xyz/ko/blog/prompt-engineering-best-practices/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://www.zezelab.xyz/ko/blog/understanding-base64/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/prompt-engineering-best-practices/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/prompt-engineering-best-practices/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-base64/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-base64/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
   </url>
   <url>
-    <loc>https://www.zezelab.xyz/ja/blog/prompt-engineering-best-practices/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://www.zezelab.xyz/ja/blog/understanding-base64/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/prompt-engineering-best-practices/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/prompt-engineering-best-practices/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-base64/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-base64/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-base64/"/>
   </url>
   <url>
     <loc>https://www.zezelab.xyz/blog/uuid-version-differences/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/uuid-version-differences/"/>
@@ -1303,7 +1183,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/blog/uuid-version-differences/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/uuid-version-differences/"/>
@@ -1313,7 +1193,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/blog/uuid-version-differences/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/uuid-version-differences/"/>
@@ -1322,8 +1202,158 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/uuid-version-differences/"/>
   </url>
   <url>
+    <loc>https://www.zezelab.xyz/blog/jwt-security-principles/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/jwt-security-principles/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/jwt-security-principles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/jwt-security-principles/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/jwt-security-principles/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/jwt-security-principles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/jwt-security-principles/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/jwt-security-principles/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/jwt-security-principles/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/jwt-security-principles/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/blog/secure-password-generation/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/secure-password-generation/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/secure-password-generation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/secure-password-generation/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/secure-password-generation/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/secure-password-generation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/secure-password-generation/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/secure-password-generation/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/secure-password-generation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/secure-password-generation/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/blog/webassembly-and-local-processing/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/webassembly-and-local-processing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/webassembly-and-local-processing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/webassembly-and-local-processing/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/webassembly-and-local-processing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/webassembly-and-local-processing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/webassembly-and-local-processing/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/webassembly-and-local-processing/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/webassembly-and-local-processing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/webassembly-and-local-processing/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/why-typescript-interfaces-matter/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/why-typescript-interfaces-matter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/why-typescript-interfaces-matter/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/why-typescript-interfaces-matter/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/why-typescript-interfaces-matter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/why-typescript-interfaces-matter/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/why-typescript-interfaces-matter/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/why-typescript-interfaces-matter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/why-typescript-interfaces-matter/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/blog/regex-mastery-for-developers/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-mastery-for-developers/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-mastery-for-developers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/regex-mastery-for-developers/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-mastery-for-developers/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-mastery-for-developers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/regex-mastery-for-developers/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-mastery-for-developers/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-mastery-for-developers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-mastery-for-developers/"/>
+  </url>
+  <url>
     <loc>https://www.zezelab.xyz/blog/diff-algorithms-explained/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/diff-algorithms-explained/"/>
@@ -1333,7 +1363,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/blog/diff-algorithms-explained/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/diff-algorithms-explained/"/>
@@ -1343,7 +1373,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/blog/diff-algorithms-explained/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/diff-algorithms-explained/"/>
@@ -1353,7 +1383,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/blog/optimizing-web-apps/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/optimizing-web-apps/"/>
@@ -1363,7 +1393,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/blog/optimizing-web-apps/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/optimizing-web-apps/"/>
@@ -1373,7 +1403,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/blog/optimizing-web-apps/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/optimizing-web-apps/"/>
@@ -1382,68 +1412,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/optimizing-web-apps/"/>
   </url>
   <url>
-    <loc>https://www.zezelab.xyz/blog/regex-performance-backtracking/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-performance-backtracking/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-performance-backtracking/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ko/blog/regex-performance-backtracking/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-performance-backtracking/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-performance-backtracking/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ja/blog/regex-performance-backtracking/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-performance-backtracking/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-performance-backtracking/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/blog/understanding-unix-epoch/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-unix-epoch/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-unix-epoch/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ko/blog/understanding-unix-epoch/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-unix-epoch/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-unix-epoch/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
-  </url>
-  <url>
-    <loc>https://www.zezelab.xyz/ja/blog/understanding-unix-epoch/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-unix-epoch/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-unix-epoch/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
-  </url>
-  <url>
     <loc>https://www.zezelab.xyz/blog/the-math-behind-qr-codes/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/the-math-behind-qr-codes/"/>
@@ -1453,7 +1423,7 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ko/blog/the-math-behind-qr-codes/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/the-math-behind-qr-codes/"/>
@@ -1463,12 +1433,222 @@
   </url>
   <url>
     <loc>https://www.zezelab.xyz/ja/blog/the-math-behind-qr-codes/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/the-math-behind-qr-codes/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/the-math-behind-qr-codes/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/the-math-behind-qr-codes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/the-math-behind-qr-codes/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/blog/prompt-engineering-best-practices/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/prompt-engineering-best-practices/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/prompt-engineering-best-practices/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/prompt-engineering-best-practices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/prompt-engineering-best-practices/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/blog/llm-tokenization-and-context-budgets/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/llm-tokenization-and-context-budgets/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/llm-tokenization-and-context-budgets/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/llm-tokenization-and-context-budgets/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/llm-tokenization-and-context-budgets/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/llm-tokenization-and-context-budgets/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/llm-tokenization-and-context-budgets/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/llm-tokenization-and-context-budgets/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/llm-tokenization-and-context-budgets/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/llm-tokenization-and-context-budgets/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/llm-tokenization-and-context-budgets/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/llm-tokenization-and-context-budgets/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/llm-tokenization-and-context-budgets/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/llm-tokenization-and-context-budgets/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/llm-tokenization-and-context-budgets/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/blog/rag-chunking-strategies-and-overlap/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/rag-chunking-strategies-and-overlap/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/rag-chunking-strategies-and-overlap/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/rag-chunking-strategies-and-overlap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/rag-chunking-strategies-and-overlap/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/rag-chunking-strategies-and-overlap/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/rag-chunking-strategies-and-overlap/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/rag-chunking-strategies-and-overlap/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/rag-chunking-strategies-and-overlap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/rag-chunking-strategies-and-overlap/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/rag-chunking-strategies-and-overlap/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/rag-chunking-strategies-and-overlap/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/rag-chunking-strategies-and-overlap/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/rag-chunking-strategies-and-overlap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/rag-chunking-strategies-and-overlap/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/blog/llm-function-calling-and-json-schema/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/llm-function-calling-and-json-schema/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/llm-function-calling-and-json-schema/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/llm-function-calling-and-json-schema/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/llm-function-calling-and-json-schema/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/llm-function-calling-and-json-schema/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/llm-function-calling-and-json-schema/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/llm-function-calling-and-json-schema/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/llm-function-calling-and-json-schema/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/llm-function-calling-and-json-schema/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/llm-function-calling-and-json-schema/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/llm-function-calling-and-json-schema/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/llm-function-calling-and-json-schema/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/llm-function-calling-and-json-schema/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/llm-function-calling-and-json-schema/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/blog/regex-performance-backtracking/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-performance-backtracking/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-performance-backtracking/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/regex-performance-backtracking/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-performance-backtracking/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-performance-backtracking/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/regex-performance-backtracking/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/regex-performance-backtracking/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/regex-performance-backtracking/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/regex-performance-backtracking/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/blog/understanding-unix-epoch/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-unix-epoch/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-unix-epoch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/understanding-unix-epoch/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-unix-epoch/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-unix-epoch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/understanding-unix-epoch/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/understanding-unix-epoch/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/understanding-unix-epoch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/understanding-unix-epoch/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/blog/debugging-api-encoding-and-json-incidents/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/debugging-api-encoding-and-json-incidents/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/debugging-api-encoding-and-json-incidents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/debugging-api-encoding-and-json-incidents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/debugging-api-encoding-and-json-incidents/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ko/blog/debugging-api-encoding-and-json-incidents/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/debugging-api-encoding-and-json-incidents/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/debugging-api-encoding-and-json-incidents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/debugging-api-encoding-and-json-incidents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/debugging-api-encoding-and-json-incidents/"/>
+  </url>
+  <url>
+    <loc>https://www.zezelab.xyz/ja/blog/debugging-api-encoding-and-json-incidents/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zezelab.xyz/blog/debugging-api-encoding-and-json-incidents/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.zezelab.xyz/ko/blog/debugging-api-encoding-and-json-incidents/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.zezelab.xyz/ja/blog/debugging-api-encoding-and-json-incidents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zezelab.xyz/blog/debugging-api-encoding-and-json-incidents/"/>
   </url>
 </urlset>

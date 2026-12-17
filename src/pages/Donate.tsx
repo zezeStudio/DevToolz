@@ -59,6 +59,8 @@ export function Donate() {
               <img 
                 src="/donate-qr.png" 
                 alt="KakaoPay Donation QR Code" 
+                width={256}
+                height={256}
                 className="w-64 h-64 object-contain rounded-lg"
               />
             </div>

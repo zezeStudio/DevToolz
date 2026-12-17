@@ -276,38 +276,6 @@ export function LlmOptimizer() {
         </div>
       </div>
       
-      <div className="mt-12 max-w-4xl">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">{t('llm.howToUseTitle')}</h2>
-        <ul className="list-none space-y-3 mb-8">
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 font-semibold text-sm">1</span>
-            <span>{t('llm.howToUse1')}</span>
-          </li>
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 font-semibold text-sm">2</span>
-            <span>{t('llm.howToUse2')}</span>
-          </li>
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 font-semibold text-sm">3</span>
-            <span>{t('llm.howToUse3')}</span>
-          </li>
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 font-semibold text-sm">4</span>
-            <span>{t('llm.howToUse4')}</span>
-          </li>
-        </ul>
-
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">{t('llm.aboutTitle')}</h2>
-        <p className="text-slate-600 dark:text-slate-400 mb-4">
-          {t('llm.about1')}
-        </p>
-        <p className="text-slate-600 dark:text-slate-400 mb-4">
-          <Trans i18nKey="llm.about2">
-            The <strong>LLM Prompt Context Optimizer</strong> automatically converts multiple files or entire folders into a clean, hierarchical Markdown format. It explicitly labels each code snippet with its relative path, preventing AI hallucinations and dramatically improving the quality of the generated code refactoring or debugging suggestions.
-          </Trans>
-        </p>
-      </div>
-
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}
       <ToolDetailSection toolId="llm-optimizer" />
     </div>

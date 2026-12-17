@@ -717,33 +717,6 @@ export function ColorConverter() {
           </div>
         </div>
 
-        {/* Help Section */}
-        <div className="mt-8 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-6 border border-emerald-100 dark:border-emerald-900/50">
-          <h3 className="text-lg font-bold text-emerald-900 dark:text-emerald-300 mb-3 flex items-center">
-            <Info className="h-5 w-5 mr-2" />
-            {t('color.help.title')}
-          </h3>
-          <ul className="space-y-2 text-emerald-600 dark:text-emerald-400 text-sm list-disc list-inside">
-            {[1, 2, 3, 4].map(num => (
-              <li key={num}>{t(`color.help.${num}`)}</li>
-            ))}
-          </ul>
-        </div>
-        {/* SEO Detailed Description */}
-        <div className="mt-8 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">{t('color.longDesc.title')}</h2>
-          <div className="prose prose-emerald dark:prose-invert max-w-none text-gray-700 dark:text-gray-300">
-            <div className="mb-4 leading-relaxed">
-              <Markdown>{t('color.longDesc.p1')}</Markdown>
-            </div>
-            <div className="mb-4 leading-relaxed">
-              <Markdown>{t('color.longDesc.p2')}</Markdown>
-            </div>
-            <div className="leading-relaxed">
-              <Markdown>{t('color.longDesc.p3')}</Markdown>
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}

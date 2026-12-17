@@ -331,52 +331,6 @@ export function PromptTokenSplitter() {
           </div>
         </div>
 
-        {/* User Guide Section */}
-        <div className="mt-12 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 p-6 md:p-8 shadow-sm">
-          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-6 flex items-center">
-            <span className="bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 p-2 rounded-lg mr-3">
-              <CheckCircle2 className="w-5 h-5" />
-            </span>
-            {t('promptSplitter.guide.title') || 'How to Use & Tips'}
-          </h2>
-          <div className="space-y-6 text-slate-600 dark:text-slate-300 text-[15px] leading-relaxed">
-            <p>
-              {t('promptSplitter.guide.desc') || 'This tool chunks extremely long source code or text that exceeds the context limits of LLMs (like Claude, GPT) into smaller, more easily digestible sizes.'}
-            </p>
-            
-            <div className="space-y-4">
-              <div className="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-100 dark:border-slate-800/50">
-                <h3 className="font-semibold text-slate-800 dark:text-slate-200 mb-2 flex items-center space-x-2">
-                  <span className="text-purple-600 dark:text-purple-400">1.</span>
-                  <span>{t('promptSplitter.guide.1.title') || 'Token-based Intelligent Splitting'}</span>
-                </h3>
-                <p className="pl-6">
-                  {t('promptSplitter.guide.1.desc') || 'Text is accurately cut based on GPT token encoding rather than raw character counts, intelligently preserving paragraph breaks to maintain your context.'}
-                </p>
-              </div>
-
-              <div className="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-100 dark:border-slate-800/50">
-                <h3 className="font-semibold text-slate-800 dark:text-slate-200 mb-2 flex items-center space-x-2">
-                  <span className="text-purple-600 dark:text-purple-400">2.</span>
-                  <span>{t('promptSplitter.guide.2.title') || 'Automatic Guideline Injection'}</span>
-                </h3>
-                <p className="pl-6">
-                  {t('promptSplitter.guide.2.desc') || 'Simply splitting text may cause the AI to reply prematurely. We automatically wrap your chunks with context instructions like "Please wait until the final part before responding."'}
-                </p>
-              </div>
-
-              <div className="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-100 dark:border-slate-800/50">
-                <h3 className="font-semibold text-slate-800 dark:text-slate-200 mb-2 flex items-center space-x-2">
-                  <span className="text-purple-600 dark:text-purple-400">3.</span>
-                  <span>{t('promptSplitter.guide.3.title') || 'Smart UX and Copying'}</span>
-                </h3>
-                <p className="pl-6">
-                  {t('promptSplitter.guide.3.desc') || 'If short text is entered, it smartly bypasses splitting and marks it as a "Single Part" for your clarity. If properly chunked, you can use the "Copy All" facility to copy everything instantly.'}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
       {showToast && (
         <div className="fixed bottom-6 right-6 max-w-sm z-50 bg-slate-900 dark:bg-slate-800 text-white p-4 rounded-xl shadow-lg border border-slate-700/50 dark:border-slate-700 font-medium text-sm animate-in slide-in-from-bottom-5 fade-in duration-300">

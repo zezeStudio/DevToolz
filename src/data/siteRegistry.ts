@@ -10,7 +10,7 @@ export interface CanonicalToolDefinition {
  * Used across routing checks, sitemap generation, static HTML generation,
  * and build-time consistency verification.
  */
-export const CANONICAL_TOOLS: readonly CanonicalToolDefinition[] = [
+export const CANONICAL_TOOLS = [
   // Data & Developer Tools
   { id: 'json-formatter', category: 'developer' },
   { id: 'base64-converter', category: 'developer' },
@@ -46,10 +46,26 @@ export const CANONICAL_TOOLS: readonly CanonicalToolDefinition[] = [
   { id: 'llm-parameter-playground', category: 'ai' },
   { id: 'xml-guardrail-generator', category: 'ai' },
   { id: 'few-shot-builder', category: 'ai' },
-] as const;
+] as const satisfies readonly CanonicalToolDefinition[];
 
-export const CANONICAL_TOOL_IDS: readonly string[] = CANONICAL_TOOLS.map((tool) => tool.id);
+export type CanonicalToolId = (typeof CANONICAL_TOOLS)[number]['id'];
+
+export const CANONICAL_TOOL_IDS: readonly CanonicalToolId[] = CANONICAL_TOOLS.map((tool) => tool.id);
 export const CANONICAL_TOOL_ID_SET: ReadonlySet<string> = new Set(CANONICAL_TOOL_IDS);
+export const CANONICAL_TOOL_CATEGORY_MAP: Readonly<Record<CanonicalToolId, CanonicalToolCategory>> =
+  Object.fromEntries(CANONICAL_TOOLS.map((tool) => [tool.id, tool.category])) as Record<
+    CanonicalToolId,
+    CanonicalToolCategory
+  >;
 
-export const PUBLIC_INFO_ROUTES = ['blog', 'privacy', 'terms', 'contact', 'about', 'changelog'] as const;
+export const PUBLIC_INFO_ROUTES = [
+  'blog',
+  'editorial-policy',
+  'methodology',
+  'privacy',
+  'terms',
+  'contact',
+  'about',
+  'changelog',
+] as const;
 export const NOINDEX_ROUTES = ['donate'] as const;

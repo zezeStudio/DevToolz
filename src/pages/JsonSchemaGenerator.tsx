@@ -261,34 +261,6 @@ export function JsonSchemaGenerator() {
         </div>
       </div>
 
-       {/* Detailed Description Section for SEO */}
-       <div className="mt-12 bg-white dark:bg-slate-800 rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
-          {t('jsonSchema.longDesc.title') || 'About Structured Output Schema Generator'}
-        </h2>
-        
-        <div className="space-y-6 text-slate-600 dark:text-slate-300 leading-relaxed">
-          <p>
-            {t('jsonSchema.longDesc.p1') || "This tool is specifically designed to help AI engineers and backend developers generate strict JSON Schemas compatible with the 'Structured Output' feature from OpenAI and Gemini."}
-          </p>
-          <p>
-             {t('jsonSchema.longDesc.p2') || "Unlike standard JSON Schema, LLM Structured Outputs impose strict constraints: additionalProperties: false must be set at every object level, and all fields must be explicitly listed in the required array. Writing this manually is extremely error-prone and time-consuming. This tool automates the process completely locally in your browser."}
-          </p>
-          
-          <div className="mt-8">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">
-              {t('jsonSchema.help.title') || 'How to use this tool'}
-            </h3>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>{t('jsonSchema.help.1') || 'Paste your sample JSON data into the left editor.'}</li>
-              <li>{t('jsonSchema.help.2') || 'The tool will instantly parse the JSON structure.'}</li>
-              <li>{t('jsonSchema.help.3') || 'A strict JSON Schema with required fields and `additionalProperties: false` is output on the right.'}</li>
-              <li>{t('jsonSchema.help.4') || 'Click "Sample Data" to see a complex JSON response parsed instantly.'}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}
       <ToolDetailSection toolId="json-schema-generator" />
     </div>

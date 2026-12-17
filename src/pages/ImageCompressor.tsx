@@ -18,6 +18,8 @@ export function ImageCompressor() {
   const [originalSize, setOriginalSize] = useState<number>(0);
   const [compressedSize, setCompressedSize] = useState<number>(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [outputExt, setOutputExt] = useState<'webp' | 'png' | 'jpg'>('webp');
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -33,10 +35,14 @@ export function ImageCompressor() {
 
   const handleFile = (file: File) => {
     if (!file.type.startsWith('image/')) {
-      alert('Please select an image file.');
+      setErrorMsg(t('imageCompressor.invalidFile') || 'Please select a valid image file (JPEG, PNG, or WebP).');
       return;
     }
 
+    setErrorMsg(null);
+    if (originalUrl) {
+      URL.revokeObjectURL(originalUrl);
+    }
     setOriginalFile(file);
     setOriginalSize(file.size);
     
@@ -54,47 +60,44 @@ export function ImageCompressor() {
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      // Keep original dimensions
       canvas.width = img.width;
       canvas.height = img.height;
       
-      // For PNGs with transparency, we want to keep them as PNG if quality is 100
-      // Otherwise, we convert to WebP which handles transparency and compression much better than JPEG
       const isPng = originalFile.type === 'image/png';
       
       if (isPng) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
       } else {
-        // Fill with white background for JPEGs just in case
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
       
-      // Use better interpolation for drawing
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-      // Use WebP for better quality/size ratio, fallback to JPEG if not supported
-      // If it's a PNG and quality is 100, keep it as PNG
       let mimeType = 'image/webp';
+      let ext: 'webp' | 'png' | 'jpg' = 'webp';
       if (isPng && quality === 100) {
         mimeType = 'image/png';
+        ext = 'png';
       } else if (originalFile.type === 'image/jpeg') {
-        // If original is JPEG, keep it as JPEG or WebP
         mimeType = 'image/jpeg';
+        ext = 'jpg';
       }
 
-      // Convert quality from 1-100 to 0.0-1.0
-      // We removed the artificial quality floor so 1% truly means maximum compression
       const actualQuality = quality / 100;
-      
       const dataUrl = canvas.toDataURL(mimeType, actualQuality);
+      const resolvedExt = dataUrl.startsWith('data:image/png')
+        ? 'png'
+        : dataUrl.startsWith('data:image/jpeg')
+          ? 'jpg'
+          : ext;
       
+      setOutputExt(resolvedExt);
       setCompressedUrl(dataUrl);
       incrementToolUsage('image-compressor', { minIntervalMs: 800 });
       
-      // Calculate compressed size
       const base64str = dataUrl.split(',')[1];
       const decoded = atob(base64str);
       setCompressedSize(decoded.length);
@@ -106,6 +109,14 @@ export function ImageCompressor() {
       compressImage();
     }
   }, [originalUrl, quality]);
+
+  useEffect(() => {
+    return () => {
+      if (originalUrl) {
+        URL.revokeObjectURL(originalUrl);
+      }
+    };
+  }, [originalUrl]);
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -127,11 +138,16 @@ export function ImageCompressor() {
   };
 
   const handleClear = () => {
+    if (originalUrl) {
+      URL.revokeObjectURL(originalUrl);
+    }
     setOriginalFile(null);
     setOriginalUrl('');
     setCompressedUrl('');
     setOriginalSize(0);
     setCompressedSize(0);
+    setOutputExt('webp');
+    setErrorMsg(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -153,6 +169,22 @@ export function ImageCompressor() {
         <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">{t('imageCompressor.title')}</h1>
         <p className="text-sm md:text-base text-slate-500 dark:text-slate-400">{t('imageCompressor.desc')}</p>
       </div>
+
+      {errorMsg && (
+        <div role="alert" className="mb-6 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 px-4 py-3 text-sm text-red-700 dark:text-red-300 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            <span>{errorMsg}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setErrorMsg(null)}
+            className="text-xs font-semibold underline hover:no-underline shrink-0"
+          >
+            {t('common.close') || 'Dismiss'}
+          </button>
+        </div>
+      )}
 
       {!originalFile && (
         <div 
@@ -216,7 +248,7 @@ export function ImageCompressor() {
                 </button>
                 <a
                   href={compressedUrl || '#'}
-                  download={originalFile ? `compressed_${originalFile.name.replace(/\.[^/.]+$/, "")}.jpg` : 'compressed_image.jpg'}
+                  download={originalFile ? `compressed_${originalFile.name.replace(/\.[^/.]+$/, "")}.${outputExt}` : `compressed_image.${outputExt}`}
                   className="flex items-center justify-center px-4 py-2 bg-emerald-600 border border-transparent rounded-lg text-sm font-medium text-white hover:bg-emerald-700 transition-colors shadow-sm"
                 >
                   <Download className="h-4 w-4 mr-2" />
@@ -301,46 +333,6 @@ export function ImageCompressor() {
 
       {/* Hidden canvas for processing */}
       <canvas ref={canvasRef} className="hidden" />
-
-      {/* Help Section */}
-      <div className="bg-slate-50 dark:bg-slate-900/50 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 mt-8">
-        <div className="flex items-center mb-4">
-          <Info className="h-5 w-5 text-slate-500 mr-2" />
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{t('imageCompressor.help.title')}</h2>
-        </div>
-        <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-300">
-          <li className="flex items-start">
-            <span className="flex-shrink-0 w-5 h-5 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full flex items-center justify-center text-xs font-bold mr-3 mt-0.5">1</span>
-            {t('imageCompressor.help.1')}
-          </li>
-          <li className="flex items-start">
-            <span className="flex-shrink-0 w-5 h-5 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full flex items-center justify-center text-xs font-bold mr-3 mt-0.5">2</span>
-            {t('imageCompressor.help.2')}
-          </li>
-          <li className="flex items-start">
-            <span className="flex-shrink-0 w-5 h-5 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full flex items-center justify-center text-xs font-bold mr-3 mt-0.5">3</span>
-            {t('imageCompressor.help.3')}
-          </li>
-        </ul>
-      </div>
-
-      <div className="mt-8 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4 md:p-6 text-sm text-blue-800 dark:text-blue-300">
-        <h3 className="font-bold flex items-center mb-2">
-          <Info className="h-5 w-5 mr-2" />
-          Tip & Disclaimer
-        </h3>
-        <p className="mb-2">
-          {t('imageCompressor.disclaimer')}
-        </p>
-      </div>
-
-      {/* Long Description for SEO */}
-      <div className="prose dark:prose-invert max-w-none mt-8 p-6 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-800">
-        <h2 className="text-2xl font-bold mb-4">{t('imageCompressor.longDesc.title')}</h2>
-        <p>{t('imageCompressor.longDesc.p1')}</p>
-        <p>{t('imageCompressor.longDesc.p2')}</p>
-        <p>{t('imageCompressor.longDesc.p3')}</p>
-      </div>
 
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}
       <ToolDetailSection toolId="image-compressor" />

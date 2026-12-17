@@ -119,6 +119,8 @@ export interface HomeKnowledgeBundle {
       title: string;
       subtitle: string;
       aboutLink: string;
+      editorialPolicyLink: string;
+      methodologyLink: string;
       privacyLink: string;
       termsLink: string;
       changelogLink: string;
@@ -151,7 +153,7 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
       ],
       metrics: [
         { value: '28', label: 'Browser-Local Tools' },
-        { value: '14', label: 'Technical Articles' },
+        { value: '18', label: 'Technical Articles' },
         { value: '0 KB', label: 'Tool Input Uploaded' },
       ],
       aboutLinkLabel: 'About DevToolz',
@@ -204,7 +206,7 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
         subtitle:
           'In-depth engineering articles updated with runnable code snippets, official IETF/W3C spec links, and trilingual review dates.',
         reviewedPrefix: 'Reviewed',
-        viewAll: 'View all 14 articles',
+        viewAll: 'View all 18 articles',
       },
       recentUpdates: {
         index: '07.',
@@ -225,12 +227,14 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
         index: '08.',
         title: 'Service Operations & Security Principles',
         subtitle:
-          'How ZezeLab verifies client-side execution, discloses local browser storage and third-party analytics/ads, and maintains tool accuracy.',
-        aboutLink: 'About & Standards',
+          'How ZezeLab verifies client-side execution, enforces editorial review standards, discloses local browser storage and third-party analytics/ads, and maintains tool accuracy.',
+        aboutLink: 'About & Operator',
+        editorialPolicyLink: 'Editorial Policy',
+        methodologyLink: 'Verification Methodology',
         privacyLink: 'Privacy Policy',
         termsLink: 'Terms of Service',
         changelogLink: 'Verification Ledger',
-        contactLink: 'Contact ZezeLab',
+        contactLink: 'Contact & Bug Reports',
       },
     },
     featuredToolIds: [
@@ -448,8 +452,8 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
           'Chunk #1 (tokens: 18, overlap: 0)  -> Section 1 Web Crypto policy\nChunk #2 (tokens: 21, overlap: 4)  -> Overlap + Section 2 splitter logic',
         productionTip:
           'Pair Chunking Simulator with Token Counter before indexing Korean or Japanese documentation to calibrate real token budgets.',
-        blogSlug: 'prompt-engineering-best-practices',
-        blogLabel: 'Production System Prompt Guide',
+        blogSlug: 'rag-chunking-strategies-and-overlap',
+        blogLabel: 'RAG Chunking & Overlap Design',
       },
       {
         id: 'case-redos',
@@ -507,7 +511,7 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
         description:
           'Operated by ZezeLab with per-tool verification dates, RFC/W3C specification references, known limitation disclosures, and direct bug reporting.',
         highlights: [
-          'All 28 tools & 14 trilingual guides reviewed as of 2026-12-12',
+          'All 28 tools & 18 trilingual guides reviewed as of 2026-12-13',
           'Runtime bugs & browser limitations logged openly in /changelog/',
           'Direct engineering contact: support@zezelab.xyz',
         ],
@@ -521,7 +525,7 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
       subtitleLead:
         '압축된 API JSON 응답을 정렬·검증하고, 외부 유출 없이 JWT 클레임을 점검하며, 정규식 성능 테스트와 LLM 프롬프트 설계까지 브라우저 메모리에서 바로 해결합니다.',
       introSummary:
-        'DevToolz는 28종의 클라이언트 로컬 개발 도구와 14편의 실무 기술 가이드, 표준 레퍼런스를 한곳에 통합한 워크스페이스입니다. 회원가입이나 서버 업로드 없이 매일 반복되는 개발 작업을 즉시 처리하세요.',
+        'DevToolz는 28종의 클라이언트 로컬 개발 도구와 18편의 실무 기술 가이드, 표준 레퍼런스를 한곳에 통합한 워크스페이스입니다. 회원가입이나 서버 업로드 없이 매일 반복되는 개발 작업을 즉시 처리하세요.',
       quickLinks: [
         { href: '#featured-tools', label: '대표 실무 도구' },
         { href: '#tools-by-discipline', label: '분야별 도구 분류' },
@@ -533,7 +537,7 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
       ],
       metrics: [
         { value: '28', label: '브라우저 로컬 도구' },
-        { value: '14', label: '심층 기술 아티클' },
+        { value: '18', label: '심층 기술 아티클' },
         { value: '0 KB', label: '서버 전송 입력 데이터' },
       ],
       aboutLinkLabel: 'DevToolz 소개',
@@ -586,7 +590,7 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
         subtitle:
           '실행 가능한 코드 예제, 공식 표준(RFC·W3C·MDN) 링크 및 최종 검토일이 반영된 최신 엔지니어링 문서입니다.',
         reviewedPrefix: '검토일',
-        viewAll: '전체 14개 아티클 보기',
+        viewAll: '전체 18개 아티클 보기',
       },
       recentUpdates: {
         index: '07.',
@@ -607,12 +611,14 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
         index: '08.',
         title: '서비스 운영 및 보안 원칙',
         subtitle:
-          'ZezeLab의 클라이언트 로컬 실행 검증 원칙, 브라우저 저장소·광고·분석 도구 투명 공개 및 지속적인 검수 기준을 안내합니다.',
-        aboutLink: 'DevToolz 소개·원칙',
+          'ZezeLab의 클라이언트 로컬 실행 검증 방법론, 편집·검수 기준, 브라우저 저장소·광고·분석 도구 투명 공개 및 지속적인 검수 체계를 안내합니다.',
+        aboutLink: 'DevToolz 소개·운영 주체',
+        editorialPolicyLink: '편집·검수 정책',
+        methodologyLink: '도구별 기술 검증 방법',
         privacyLink: '개인정보 처리방침',
         termsLink: '서비스 이용약관',
         changelogLink: '검수 이력·알려진 이슈',
-        contactLink: '운영팀 문의·제보',
+        contactLink: '오류 제보·문의하기',
       },
     },
     featuredToolIds: [
@@ -830,8 +836,8 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
           'Chunk #1 (tokens: 26, overlap: 0) -> 1장 Web Crypto 로컬 원칙\nChunk #2 (tokens: 31, overlap: 5) -> 중첩 문맥 + 2장 재귀 분할 규칙',
         productionTip:
           '한국어 기술 문서 인덱싱 전에는 토큰 계산기에서 실제 토큰 수를 먼저 확인한 뒤 청크 크기와 중첩 비율을 확정하세요.',
-        blogSlug: 'prompt-engineering-best-practices',
-        blogLabel: '실무 AI 시스템 프롬프트 설계',
+        blogSlug: 'rag-chunking-strategies-and-overlap',
+        blogLabel: 'RAG 문서 청킹과 오버랩 설계',
       },
       {
         id: 'case-redos',
@@ -889,7 +895,7 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
         description:
           'ZezeLab이 직접 운영하며 28개 도구별 기능 검수일, 기술 문서 검토일, 알려진 브라우저 한계와 실제 수정 이력을 공개합니다.',
         highlights: [
-          '28개 도구 및 14개 다국어 아티클 2026-12-12 기준 전체 검수 완료',
+          '28개 도구 및 18개 다국어 아티클 2026-12-13 기준 전체 검수 완료',
           '수정된 버그와 알려진 제약 사항을 /changelog/ 기록부로 투명 관리',
           '공식 기술·보안 문의: support@zezelab.xyz',
         ],
@@ -903,7 +909,7 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
       subtitleLead:
         '圧縮されたAPI JSONの整形検証、外部送信なしのJWTクレーム確認、正規表現の安全性検証、LLMプロンプト設計までブラウザメモリ内で完結します。',
       introSummary:
-        'DevToolzは28種類のローカル実行ツールと14本の技術記事・仕様リファレンスを統合した開発者ワークスペースです。登録やサーバー送信なしで日々の開発課題を即座に解決できます。',
+        'DevToolzは28種類のローカル実行ツールと18本の技術記事・仕様リファレンスを統合した開発者ワークスペースです。登録やサーバー送信なしで日々の開発課題を即座に解決できます。',
       quickLinks: [
         { href: '#featured-tools', label: '代表ツール' },
         { href: '#tools-by-discipline', label: '分野別分類' },
@@ -915,7 +921,7 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
       ],
       metrics: [
         { value: '28', label: 'ローカル実行ツール' },
-        { value: '14', label: '技術解説記事' },
+        { value: '18', label: '技術解説記事' },
         { value: '0 KB', label: 'サーバー送信データ' },
       ],
       aboutLinkLabel: 'DevToolzについて',
@@ -968,7 +974,7 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
         subtitle:
           '実行可能なコード例、公式仕様リンク（RFC・W3C・MDN）、および最新レビュー日を明記した技術記事一覧です。',
         reviewedPrefix: '最終確認',
-        viewAll: '全14本の記事を見る',
+        viewAll: '全18本の記事を見る',
       },
       recentUpdates: {
         index: '07.',
@@ -989,12 +995,14 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
         index: '08.',
         title: 'サービス運営・セキュリティ原則',
         subtitle:
-          'ZezeLabによるクライアントローカル処理の監査体制、保存データ・広告・アクセス解析の透明な開示方針をご案内します。',
+          'ZezeLabによるクライアントローカル処理の技術検証手法、編集・査読基準、保存データ・広告・アクセス解析の透明な開示方針をご案内します。',
         aboutLink: '運営・品質基準',
+        editorialPolicyLink: '編集・査読ポリシー',
+        methodologyLink: 'ツール別技術検証手法',
         privacyLink: 'プライバシーポリシー',
         termsLink: '利用規約',
         changelogLink: '検証・既知課題台帳',
-        contactLink: 'お問い合わせ',
+        contactLink: 'お問い合わせ・バグ報告',
       },
     },
     featuredToolIds: [
@@ -1212,8 +1220,8 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
           'Chunk #1 (tokens: 27, overlap: 0) -> 第1章 Web Cryptoローカル原則\nChunk #2 (tokens: 32, overlap: 5) -> 重複文脈 + 第2章 再帰分割ルール',
         productionTip:
           '日本語文書のインデックス作成前は、トークン計算機で実消費トークンを確認してからチャンクサイズを決定してください。',
-        blogSlug: 'prompt-engineering-best-practices',
-        blogLabel: '実務AIシステムプロンプト設計',
+        blogSlug: 'rag-chunking-strategies-and-overlap',
+        blogLabel: 'RAGチャンク分割とオーバーラップ設計',
       },
       {
         id: 'case-redos',
@@ -1271,7 +1279,7 @@ export const homeKnowledge: Record<HomeLang, HomeKnowledgeBundle> = {
         description:
           'ZezeLabが運営し、全28ツールの最終動作確認日・技術文書確認日・既知のブラウザ制約とバグ修正履歴を公開しています。',
         highlights: [
-          '全28ツール・14本の技術記事を2026-12-12基準でレビュー完了',
+          '全28ツール・18本の技術記事を2026-12-13基準でレビュー完了',
           '修正済み不具合や仕様上の制約を/changelog/にて継続記録',
           '公式連絡先：support@zezelab.xyz',
         ],

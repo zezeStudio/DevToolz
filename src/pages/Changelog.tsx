@@ -23,6 +23,7 @@ import {
   ToolMaintenanceRecord,
 } from '../data/toolMaintenance';
 import { SITE_OPERATOR } from '../data/sitePolicies';
+import { blogArticlesMeta } from '../data/blogMeta';
 
 type CategoryFilter = 'all' | ToolMaintenanceRecord['category'];
 
@@ -55,7 +56,8 @@ const COPY: Record<
     feedbackTitle: string;
     feedbackDesc: string;
     feedbackContactBtn: string;
-    feedbackAboutBtn: string;
+    feedbackEditorialBtn: string;
+    feedbackMethodologyBtn: string;
   }
 > = {
   en: {
@@ -111,7 +113,8 @@ const COPY: Record<
     feedbackDesc:
       'Spotted an edge case, encoding mismatch, or inaccurate guide on a specific browser? Send the utility route and sample input so ZezeLab engineering can reproduce and log the fix.',
     feedbackContactBtn: 'Open Bug Report Page',
-    feedbackAboutBtn: 'Editorial & Testing Policy',
+    feedbackEditorialBtn: 'Editorial Policy',
+    feedbackMethodologyBtn: 'Verification Methodology',
   },
   ko: {
     pageTitle: '도구 검수 이력 · 업데이트 및 알려진 이슈 | DevToolz',
@@ -166,7 +169,8 @@ const COPY: Record<
     feedbackDesc:
       '특정 브라우저 환경의 인코딩 오류, 계산 오차 또는 문서 내 오래된 설명을 발견하셨나요? 도구 이름과 재현 예시를 제보해 주시면 검수 후 수정 이력에 반영합니다.',
     feedbackContactBtn: '오류 제보 페이지 이동',
-    feedbackAboutBtn: '검수·운영 원칙 보기',
+    feedbackEditorialBtn: '편집·검수 정책 보기',
+    feedbackMethodologyBtn: '도구별 검증 방법론',
   },
   ja: {
     pageTitle: '動作確認・更新履歴および既知の課題 | DevToolz',
@@ -221,7 +225,8 @@ const COPY: Record<
     feedbackDesc:
       '特定ブラウザでの文字コード不具合や計算結果の違和感、記述の不備を見つけた場合は、対象ツール名と再現例をお知らせください。確認のうえ履歴へ反映します。',
     feedbackContactBtn: 'お問い合わせ・バグ報告へ',
-    feedbackAboutBtn: '運営・検証方針を見る',
+    feedbackEditorialBtn: '編集・査読ポリシー',
+    feedbackMethodologyBtn: '技術検証手法を見る',
   },
 };
 
@@ -250,6 +255,8 @@ export function Changelog() {
         title={copy.pageTitle}
         description={copy.metaDescription}
         url={`${langPrefix}/changelog`}
+        pageType="WebPage"
+        dateModified={MAINTENANCE_LATEST_DATE}
       />
 
       {/* Header & Summary Strip */}
@@ -278,7 +285,7 @@ export function Changelog() {
           </div>
           <div>
             <div className="text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">
-              14
+              {blogArticlesMeta.length}
             </div>
             <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {copy.metrics.articles}
@@ -558,17 +565,23 @@ export function Changelog() {
 
         <div className="flex flex-wrap gap-3 shrink-0">
           <Link
-            to={`${langPrefix}/contact/`}
+            to={`${langPrefix}/contact/?topic=bug`}
             className="inline-flex items-center px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors"
           >
             <Mail className="w-4 h-4 mr-2 shrink-0" />
             <span>{copy.feedbackContactBtn}</span>
           </Link>
           <Link
-            to={`${langPrefix}/about/`}
+            to={`${langPrefix}/methodology/`}
             className="inline-flex items-center px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
           >
-            <span>{copy.feedbackAboutBtn}</span>
+            <span>{copy.feedbackMethodologyBtn}</span>
+          </Link>
+          <Link
+            to={`${langPrefix}/editorial-policy/`}
+            className="inline-flex items-center px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+          >
+            <span>{copy.feedbackEditorialBtn}</span>
           </Link>
         </div>
       </section>

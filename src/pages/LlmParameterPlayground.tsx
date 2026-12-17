@@ -376,23 +376,6 @@ export function LlmParameterPlayground() {
           </div>
         </div>
 
-        <div className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/50 rounded-xl p-6">
-          <div className="flex items-center space-x-2 font-bold text-amber-800 dark:text-amber-400 mb-4 text-lg">
-            <AlertCircle className="w-6 h-6" />
-            <span>{currentGuide.title}</span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {currentGuide.items.map((item, idx) => (
-              <div key={idx} className="bg-white/60 dark:bg-slate-800/50 border border-amber-100 dark:border-amber-900/30 rounded-lg p-4">
-                <h3 className="font-semibold text-amber-900 dark:text-amber-300 mb-2">{item.title}</h3>
-                <p className="text-sm text-amber-800/80 dark:text-amber-200/70 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
       </div>
 
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}

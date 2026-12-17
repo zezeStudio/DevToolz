@@ -156,45 +156,6 @@ Ensure that your output is properly formatted JSON that can be parsed by JSON.pa
         </div>
       </div>
 
-      <div className="mt-12 max-w-4xl">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">{t('systemPrompt.howToUseTitle')}</h2>
-        
-        <div className="mb-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800/50 flex items-start text-amber-800 dark:text-amber-300">
-          <p className="text-sm leading-relaxed">{t('systemPrompt.howToUseSample')}</p>
-        </div>
-
-        <ul className="list-none space-y-3 mb-8">
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-             <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 font-semibold text-sm">1</span>
-            <span>{t('systemPrompt.howToUse1')}</span>
-          </li>
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 font-semibold text-sm">2</span>
-            <span>{t('systemPrompt.howToUse2')}</span>
-          </li>
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 font-semibold text-sm">3</span>
-            <span>{t('systemPrompt.howToUse3')}</span>
-          </li>
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 font-semibold text-sm">4</span>
-            <span>{t('systemPrompt.howToUse4')}</span>
-          </li>
-          <li className="flex items-start text-slate-600 dark:text-slate-400">
-            <span className="shrink-0 mr-2 flex items-center justify-center w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 font-semibold text-sm">5</span>
-            <span>{t('systemPrompt.howToUse5')}</span>
-          </li>
-        </ul>
-
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">{t('systemPrompt.aboutTitle')}</h2>
-        <p className="text-slate-600 dark:text-slate-400 mb-4">
-          {t('systemPrompt.about1')}
-        </p>
-        <p className="text-slate-600 dark:text-slate-400 mb-4">
-          {t('systemPrompt.about2')}
-        </p>
-      </div>
-
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}
       <ToolDetailSection toolId="system-prompt" />
     </div>

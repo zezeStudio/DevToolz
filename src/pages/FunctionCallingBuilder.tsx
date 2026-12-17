@@ -488,33 +488,6 @@ export function FunctionCallingBuilder() {
         </div>
       </div>
       
-       {/* Detailed Description Section for SEO */}
-       <div className="mt-12 bg-white dark:bg-slate-800 rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-slate-700">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
-          {t('functionBuilder.longDesc.title') || 'About the Function Calling Builder'}
-        </h2>
-        
-        <div className="space-y-6 text-slate-600 dark:text-slate-300 leading-relaxed">
-          <p>
-            {t('functionBuilder.longDesc.p1') || "When building AI Agents using major LLM providers, you often need to provide a 'tools' or 'functions' array so the model knows which external APIs or local functions it can invoke. Writing this JSON payload by hand is tedious and error-prone due to deep nesting and specific schema rules."}
-          </p>
-          <p>
-             {t('functionBuilder.longDesc.p2') || "This builder provides a visual GUI to define your functions, descriptions, and parameters. As you type, it instantly generates the correct, perfectly formatted JSON payload tailored for OpenAI (Chat Completions API), Anthropic (Messages API), or Google Gemini (Function Declarations)."}
-          </p>
-          
-          <div className="mt-8">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">
-              {t('functionBuilder.help.title') || 'Supported Providers & Formats'}
-            </h3>
-            <ul className="list-disc pl-6 space-y-2">
-              <li><strong>OpenAI:</strong> {t('functionBuilder.help.openai') || 'Uses the tools array format wrapping a type: "function" and the parameters object in standard JSON Schema.'}</li>
-              <li><strong>Anthropic:</strong> {t('functionBuilder.help.anthropic') || 'Uses the tools array but with an input_schema instead of parameters.'}</li>
-              <li><strong>Gemini:</strong> {t('functionBuilder.help.gemini') || 'Uses functionDeclarations nested inside the tools array.'}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
       {/* Differentiated In-Depth Guide, Scenarios, Examples, FAQs & Related Tools */}
       <ToolDetailSection toolId="function-calling-builder" />
     </div>
