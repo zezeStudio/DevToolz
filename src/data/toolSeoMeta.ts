@@ -69,7 +69,7 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ko": "한 줄로 압축된 복잡한 JSON 데이터를 읽기 쉽게 자동 정렬하고 문법 오류 위치를 즉시 찾아주는 무료 웹 도구입니다. 100% 브라우저 처리로 데이터 유출 걱정 없이 안전합니다.",
       "ja": "圧縮されたJSONデータを瞬時に見やすくインデント整形・構文チェックできる無料Webツール。完全ブラウザ完結でデータ送信なし。"
     },
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "featureList": {
       "en": [
         "Isolated Web Worker Formatting & Validation",
@@ -131,7 +131,7 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ko": "URL에 포함된 한글, 공백, 특수문자를 RFC 3986 규격의 퍼센트 인코딩(%XX)으로 변환하거나, 인코딩된 복잡한 주소를 읽기 쉬운 원문으로 디코딩합니다.",
       "ja": "URLクエリパラメータの特殊文字や日本語をRFC 3986標準のパーセントエンコード（%XX）に変換、またはデコードして可読化します。"
     },
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "featureList": {
       "en": [
         "Component Mode (encodeURIComponent) for Query Values",
@@ -189,9 +189,9 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ja": "JSONスキーマジェネレーター - JSONからスキーマ仕様を自動生成"
     },
     "description": {
-      "en": "Generate standard JSON Schema specifications (Draft-07 / Draft-2020-12) from sample JSON payloads. Perfect for API validation and OpenAPI/Swagger documentation.",
-      "ko": "샘플 JSON 데이터로부터 Draft-07 표준 규격의 JSON Schema를 자동 생성합니다. REST API 요청 유효성 검증(Ajv) 및 Swagger/OpenAPI 문서 작성에 필수적입니다.",
-      "ja": "サンプルJSONから標準JSONスキーマ（Draft-07等）を自動生成。Ajv等のバリデーションやOpenAPI/Swaggerドキュメント作成に最適。"
+      "en": "Generate strict JSON Schema objects (type, properties, required, additionalProperties: false) from sample JSON for Structured Outputs and API validation.",
+      "ko": "샘플 JSON 데이터로부터 type, properties, required, additionalProperties: false 규칙을 갖춘 엄격한 JSON Schema를 자동 생성합니다.",
+      "ja": "サンプルJSONからtype・properties・required・additionalProperties: falseを備えた厳密なJSONスキーマを自動生成します。"
     },
     "lastVerified": "2026-12-12",
     "featureList": {
@@ -224,7 +224,7 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ko": "브라우저에서 JSON Web Token(JWT)의 Header와 Payload를 안전하게 디코딩합니다. 토큰 만료 시간(exp), 발급자(iss), 사용자 권한 클레임을 서버 전송 없이 즉시 확인하세요.",
       "ja": "ブラウザ上で安全にJWTトークンをデコード・解析。Header、Payload、有効期限（exp）を外部送信なしで瞬時に確認できます。"
     },
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "featureList": {
       "en": [
         "Instant Base64URL Header & Payload Claim Parsing",
@@ -255,7 +255,7 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ko": "영문 대소문자, 숫자, 특수문자 조합 및 헷갈리는 문자 제외 옵션을 지원하는 고보안 무작위 비밀번호 생성기입니다. Web Crypto API 기반의 암호학적 난수를 사용합니다.",
       "ja": "Web Crypto APIの暗号学的乱数を用いた高セキュリティなランダムパスワード生成ツール。長さ、記号、紛らわしい文字の除外などを自由に設定可能。"
     },
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "featureList": {
       "en": [
         "Unbiased Web Crypto CSPRNG Character & Word Sampling",
@@ -534,7 +534,7 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ko": "웹사이트 URL, Wi-Fi 접속, 텍스트, 명함 정보를 담은 고해상도 QR 코드를 생성합니다. 색상 커스텀, 오류 복원율(ECC) 설정, PNG/SVG 다운로드를 지원합니다.",
       "ja": "URL、Wi-Fi接続、テキスト用の高画質QRコードを無料作成。カラーカスタマイズ、誤り訂正レベル設定、PNG/SVG画像ダウンロードに対応。"
     },
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-17",
     "featureList": {
       "en": [
         "5 Structured Payload Builders (Text/URL, Wi-Fi, vCard, Email, SMS)",
@@ -557,13 +557,13 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
     "id": "image-compressor",
     "title": {
       "en": "Image Compressor - Compress PNG, JPEG & WebP Online Free",
-      "ko": "이미지 압축기 - 무손실 웹 이미지 용량 최적화 도구",
+      "ko": "이미지 압축기 - PNG·JPEG·WebP 브라우저 용량 최적화 도구",
       "ja": "画像圧縮ツール - PNG、JPEG、WebP無料オンライン軽量化"
     },
     "description": {
-      "en": "Compress JPEG, PNG, and WebP images up to 80% without noticeable quality loss. Operates completely in your browser memory for total privacy.",
-      "ko": "웹 업로드용 JPEG, PNG, WebP 이미지 용량을 화질 저하 없이 최대 80% 압축합니다. 모든 처리가 브라우저 로컬에서 이루어져 개인 사진 유출 위험이 없습니다.",
-      "ja": "JPEG、PNG、WebP画像を画質を維持したまま最大80%軽量化。完全ブラウザ完結処理のため写真が外部送信されず安全。"
+      "en": "Resize and re-encode JPEG, PNG, and WebP images locally via HTML5 Canvas with adjustable quality (PNG converts to WebP below 100%).",
+      "ko": "HTML5 Canvas로 JPEG·PNG·WebP 이미지를 브라우저 로컬에서 품질 조절 압축합니다(PNG는 품질 100% 미만 시 WebP 변환).",
+      "ja": "HTML5 CanvasでJPEG・PNG・WebP画像をブラウザ内で画質調整・再エンコードします（PNGは品質100%未満でWebP変換）。"
     },
     "lastVerified": "2026-12-12",
     "featureList": {
@@ -592,25 +592,25 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ja": "LLMトークン計算機 - GPT-4o, Claude, Geminiのトークン数＆コスト試算"
     },
     "description": {
-      "en": "Calculate exact token counts and estimated API inference costs across OpenAI GPT-4o, Anthropic Claude 3.5, and Google Gemini models in real time.",
-      "ko": "OpenAI GPT-4o, Anthropic Claude 3.5 Sonnet, Google Gemini 1.5 등 주요 거대언어모델(LLM)의 토큰 수와 예상 API 호출 비용을 실시간 정밀 계산합니다.",
-      "ja": "OpenAI GPT-4o、Claude 3.5、Geminiのトークン数およびAPI呼び出し費用をリアルタイム計算。プロンプト長やコンテキスト制限の事前検証に最適。"
+      "en": "Measure BPE tokens locally with gpt-tokenizer (o200k_base) and estimate API costs for GPT, Claude, and Gemini presets (non-OpenAI counts are approximate).",
+      "ko": "gpt-tokenizer(o200k_base) 기반으로 로컬에서 BPE 토큰 수를 계산하고 GPT·Claude·Gemini 모델별 예상 API 비용을 산출합니다(타사 모델은 추정치).",
+      "ja": "gpt-tokenizer（o200k_base）でBPEトークン数をローカル計測し、GPT・Claude・GeminiのAPI費用を試算します（OpenAI以外は概算値）。"
     },
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "featureList": {
       "en": [
-        "Exact BPE Subword Tokenization via gpt-tokenizer",
-        "Side-by-Side 6-Model Pricing Matrix",
+        "Local BPE Tokenization via gpt-tokenizer (o200k_base)",
+        "Side-by-Side 6-Model Cost Estimate Matrix",
         "Sample Prompt Presets & Confidential Local Analysis"
       ],
       "ko": [
-        "gpt-tokenizer 기반 실제 BPE 서브워드 토큰 계측",
-        "GPT-4o · Claude 3.5 · Gemini 1.5 실시간 비용 산출 표",
+        "gpt-tokenizer(o200k_base) 기반 로컬 BPE 토큰 계측",
+        "GPT · Claude · Gemini 6개 모델 예상 비용 비교 표",
         "비공개 프롬프트·사내 문서 안전 검증"
       ],
       "ja": [
-        "gpt-tokenizerによる正確なBPEトークン計測",
-        "GPT-4o・Claude・Geminiリアルタイム料金見積表",
+        "gpt-tokenizer（o200k_base）によるローカルBPE計測",
+        "GPT・Claude・Gemini 6モデルの推定料金比較表",
         "機密プロンプトのサーバー非送信事前チェック"
       ]
     }
@@ -689,7 +689,7 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ko": "검색 증강 생성(RAG) 파이프라인의 벡터 임베딩 품질을 좌우하는 텍스트 청크 분할 및 오버랩(Overlap) 경계를 실시간 인터랙티브 시각화합니다.",
       "ja": "RAG（検索拡張生成）におけるテキスト分割戦略をシミュレーション。チャンクサイズや重複率（Overlap）の境界をリアルタイムに色分け可視化。"
     },
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "featureList": {
       "en": [
         "Dual Character & Token-Equivalent Window Sizing",
@@ -906,7 +906,7 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ko": "함수 이름, 상세 설명, 매개변수(Parameter) 타입을 시각적으로 설계하여 OpenAI, Claude, Gemini API에서 즉시 호출 가능한 표준 Function Calling / Tools 스키마 코드를 자동 생성합니다.",
       "ja": "関数名、説明文、引数型を直感的に定義し、OpenAIやClaudeのAPIで即座に利用できる「tools」定義JSONスキーマを自動生成。"
     },
-    "lastVerified": "2026-12-12",
+    "lastVerified": "2026-12-13",
     "featureList": {
       "en": [
         "Multi-Provider Tool Schema Compiler",

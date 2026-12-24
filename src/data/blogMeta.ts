@@ -59,7 +59,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
       ja: '大規模APIのための堅牢なJSON解析：BigInt精度保持・汚染対策・NDJSONストリーム',
     },
     excerpt: {
-      en: 'Prevent prototype pollution, stop 64-bit Snowflake ID rounding with raw revivers, stream multi-megabyte NDJSON chunks, and enforce JSON Schema 2020-12 contracts.',
+      en: 'Prevent prototype pollution, keep 64-bit Snowflake IDs intact with revivers, stream large NDJSON logs, and enforce JSON Schema 2020-12 contracts.',
       ko: '프로토타입 오염 차단, 64비트 Snowflake ID 정밀도 손실 방지 reviver, NDJSON 스트리밍 파싱 및 JSON Schema 2020-12 검증 전략을 실무 코드로 다룹니다.',
       ja: 'プロトタイプ汚染対策、64bit Snowflake IDの丸め誤差防止、NDJSONストリーム解析、JSON Schema 2020-12検証を実コードで解説します。',
     },
@@ -179,7 +179,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
       ja: 'UUID v1・v4・RFC 9562 v7徹底比較：高負荷B-Tree書き込み性能を守る主キー設計',
     },
     excerpt: {
-      en: 'Compare RFC 9562 bit layouts across UUID v1, v4, and time-ordered v7, build a zero-dependency Web Crypto UUIDv7 generator, and stop PostgreSQL index page fragmentation.',
+      en: 'Compare RFC 9562 layouts for UUID v1, v4, and time-ordered v7, build a Web Crypto UUIDv7 generator, and stop PostgreSQL index fragmentation.',
       ko: 'RFC 9562 기준 UUID v1·v4·v7 비트 레이아웃을 비교하고, Web Crypto 기반 UUIDv7 생성 코드와 PostgreSQL/InnoDB B-Tree 페이지 분할 방지 원리를 설명합니다.',
       ja: 'RFC 9562準拠のUUID v1・v4・v7のビット構成を比較し、Web CryptoでのUUIDv7生成コードとB-Tree断片化対策を詳説します。',
     },
@@ -363,7 +363,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
       ja: 'ゼロ送信ブラウザ暗号・計算基盤：SubtleCrypto SHA-256とWeb Worker・Wasm分離',
     },
     excerpt: {
-      en: 'Compute hardware-accelerated SHA-256/SHA-512 checksums in browser RAM, offload heavy buffers via Transferable Web Workers, and isolate secrets from remote servers.',
+      en: 'Compute hardware-accelerated SHA-256/512 checksums in browser RAM, offload buffers via Web Workers, and isolate secrets from remote servers.',
       ko: '민감한 파일이나 인증 토큰을 외부 서버에 올리지 않고 브라우저 메모리에서 하드웨어 가속 SHA-256 해시와 Transferable 워커 처리를 구현하는 보안 설계를 다룹니다.',
       ja: '機密ファイルを外部送信せずブラウザRAM上で高速SHA-256ハッシュ検証やTransferable Worker処理を実行するセキュリティ設計を解説します。',
     },
@@ -547,7 +547,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
       ja: 'コード差分エンジンの内部構造：Myers O(ND)編集グラフとPatience・Histogram比較',
     },
     excerpt: {
-      en: 'Understand Shortest Edit Scripts on (N×M) edit graphs, inspect a runnable TypeScript Myers line diff engine, and learn why Git prefers histogram diff for moved blocks.',
+      en: 'Explore Shortest Edit Scripts on (N×M) edit graphs, a TypeScript Myers line diff engine, and why Git favors histogram diff for moved blocks.',
       ko: 'LCS와 (N×M) 편집 그래프의 최단 편집 스크립트 원리를 이해하고, 직접 실행되는 TypeScript Myers Diff 구현과 Git histogram 알고리즘의 차이를 검증합니다.',
       ja: '(N×M)編集グラフ上の最短編集スクリプトを解説し、実行可能なTypeScript製Myers Diff実装とGit histogram方式の違いを比較します。',
     },
@@ -792,7 +792,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
       ja: 'BPEトークナイズとCJKトークン倍率の正体：予測可能なLLMコンテキスト予算設計',
     },
     excerpt: {
-      en: 'Understand Byte-Pair Encoding vocabularies (o200k_base vs cl100k_base), why Korean/Japanese text consumes 2–4x more tokens than character intuition, and run a budget allocator.',
+      en: 'Understand BPE vocabularies (o200k_base vs cl100k_base), why Korean/Japanese text uses 2–4x more tokens, and run a context budget allocator.',
       ko: 'BPE 서브워드 어휘(o200k_base vs cl100k_base)의 작동 방식과 한국어·일본어 UTF-8 바이트 분할로 인한 토큰 비용 급증 원인을 분석하고 예산 분할기를 구현합니다.',
       ja: 'BPEサブワード語彙（o200k_base対cl100k_base）の仕組みと日本語・韓国語のトークン倍率増大を解明し、安全な予算配分コードを実装します。',
     },
@@ -897,7 +897,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
       ja: '堅牢なLLM Function Calling設計：Strictスキーマ定義・引数検証・安全実行ガード',
     },
     excerpt: {
-      en: 'Design unambiguous tool schemas with enums and additionalProperties: false, validate model-generated arguments before side effects, and format structured tool errors.',
+      en: 'Design strict tool schemas with enums and additionalProperties: false, validate model arguments before side effects, and return structured errors.',
       ko: '모델이 존재하지 않는 파라미터나 잘못된 enum을 생성하지 못하도록 Strict Tool Schema를 설계하고, 실행 전 인자 검증·오류 피드백 루프를 구현합니다.',
       ja: '不正な引数や未定義パラメータの生成を抑止するStrict Tool Schemaの設計と、副作用実行前の検証・エラーフィードバックループを実装します。',
     },
@@ -954,7 +954,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
       ja: '障害ポストモーテム：ネストした量指定子によるReDoS CPU 100%停止の原因究明と修正',
     },
     excerpt: {
-      en: 'Diagnose why a benign email/slug validator hangs for minutes on a 30-character mismatch, reproduce the exponential 2^n latency spike safely, and refactor to O(n).',
+      en: 'Diagnose why a benign validator hangs on a 30-char mismatch, reproduce exponential 2^n backtracking safely, and refactor regex patterns to O(n).',
       ko: '30자 남짓의 잘못된 입력만으로 서버 CPU가 100%에 도달한 실제 ReDoS 장애 상황을 재현 코드로 확인하고, 2^n 백트래킹 원인과 O(n) 선형 패턴 수정 과정을 정리합니다.',
       ja: 'わずか30文字の不正入力でサーバーが応答不能になるReDoS障害を再現ベンチマークで検証し、2^nバックトラッキングからO(n)線形パターンへの修正手順を追います。',
     },
@@ -1074,7 +1074,7 @@ export const blogArticlesMeta: BlogArticleMeta[] = [
       ja: '実務APIペイロード障害の解体：二重URLエンコード(%252F)・UTF-8 btoaクラッシュ・64bit ID桁落ち',
     },
     excerpt: {
-      en: 'Walk step-by-step through three notorious integration bugs: double-encoded S3/OAuth paths, InvalidCharacterError on non-ASCII tokens, and silent order_id rounding.',
+      en: 'Walk through three real API bugs: double-encoded S3/OAuth paths, InvalidCharacterError on non-ASCII tokens, and silent 64-bit order_id rounding.',
       ko: 'OAuth 콜백 %252F 이중 인코딩, 한글/이모지 btoa 크래시, 그리고 JSON.parse에서 order_id 끝자리가 0으로 변조되는 세 가지 실무 장애의 재현과 수정 코드를 공개합니다.',
       ja: 'OAuth・署名付きURLの二重エンコード、非ASCII文字列でのbtoa例外、JSON.parseによる64bit注文IDの末尾丸め障害を再現・修正コード付きで解明します。',
     },

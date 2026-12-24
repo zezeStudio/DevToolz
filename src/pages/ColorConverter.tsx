@@ -146,12 +146,26 @@ export function ColorConverter() {
   };
 
   const processImageFile = (file: File) => {
+    if (!file.type.startsWith('image/')) {
+      setIsExtracting(false);
+      return;
+    }
     setIsExtracting(true);
     const reader = new FileReader();
+    reader.onerror = () => {
+      setIsExtracting(false);
+    };
     reader.onload = (event) => {
       const result = event.target?.result as string;
+      if (!result) {
+        setIsExtracting(false);
+        return;
+      }
       setUploadedImage(result);
       const img = new Image();
+      img.onerror = () => {
+        setIsExtracting(false);
+      };
       img.onload = () => {
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
@@ -197,7 +211,7 @@ export function ColorConverter() {
         setExtractedPalette(sortedColors);
         setIsExtracting(false);
       };
-      img.src = event.target?.result as string;
+      img.src = result;
     };
     reader.readAsDataURL(file);
   };
@@ -205,6 +219,7 @@ export function ColorConverter() {
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) processImageFile(file);
+    e.target.value = '';
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
@@ -327,7 +342,7 @@ export function ColorConverter() {
                   {isEyeDropperSupported && (
                     <button 
                       onClick={openEyeDropper}
-                      className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:text-gray-100 flex items-center hover:bg-gray-100 dark:hover:bg-gray-600 dark:bg-gray-700 px-2 py-1 rounded transition-colors"
+                      className="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white flex items-center hover:bg-gray-100 dark:hover:bg-gray-600 dark:bg-gray-700 px-2 py-1 rounded transition-colors"
                     >
                       <Pipette className="w-4 h-4 mr-1" /> {t('color.eyedropper')}
                     </button>
@@ -531,7 +546,7 @@ export function ColorConverter() {
                 </h3>
                 <button 
                   onClick={() => setShowContrastInfo(!showContrastInfo)}
-                  className={`p-1.5 rounded-full transition-colors ${showContrastInfo ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-600 dark:bg-gray-700 hover:text-gray-600 dark:text-gray-400'}`}
+                  className={`p-1.5 rounded-full transition-colors ${showContrastInfo ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-600 dark:bg-gray-700 hover:text-gray-700 dark:hover:text-white'}`}
                   title="What do these scores mean?"
                 >
                   <HelpCircle className="w-4 h-4" />
@@ -699,10 +714,10 @@ export function ColorConverter() {
               {renderHarmony(t('color.tetradic'), color.harmonies('tetradic'))}
               
               {/* CSS Variables Output */}
-              <div className="mt-8 pt-6 border-t border-gray-100">
+              <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-700">
                 <div className="flex justify-between items-center mb-3">
                   <h4 className="text-sm font-bold text-gray-700 dark:text-gray-300">CSS Variables</h4>
-                  <button onClick={() => copyToClipboard(`--color-primary: ${color.toHex()};\n--color-primary-rgb: ${color.toRgb().r}, ${color.toRgb().g}, ${color.toRgb().b};\n--color-primary-hsl: ${color.toHsl().h}, ${color.toHsl().s}%, ${color.toHsl().l}%;`, 'css')} className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:text-gray-100 flex items-center">
+                  <button onClick={() => copyToClipboard(`--color-primary: ${color.toHex()};\n--color-primary-rgb: ${color.toRgb().r}, ${color.toRgb().g}, ${color.toRgb().b};\n--color-primary-hsl: ${color.toHsl().h}, ${color.toHsl().s}%, ${color.toHsl().l}%;`, 'css')} className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white flex items-center">
                     {copiedStates['css'] ? <Check className="w-3 h-3 mr-1 text-green-500" /> : <Copy className="w-3 h-3 mr-1" />}
                     {copiedStates['css'] ? t('color.copied') : t('color.copy')}
                   </button>

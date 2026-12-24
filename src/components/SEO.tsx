@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { CANONICAL_TOOL_CATEGORY_MAP, CANONICAL_TOOL_ID_SET } from '../data/siteRegistry';
 import { TOOL_APPLICATION_CATEGORIES, toolSeoMetaMap } from '../data/toolSeoMeta';
+import { toolGovernanceMap } from '../data/toolsContent/toolGovernance';
 
 export type SeoPageType =
   | 'WebPage'
@@ -55,14 +56,17 @@ export function SEO({
 }: SEOProps) {
   const { i18n } = useTranslation();
   const { lang } = useParams();
+  const normalizedI18nLang = (i18n.language || 'en').toLowerCase();
   const activeLang: 'en' | 'ko' | 'ja' =
     lang === 'ko' || lang === 'ja'
       ? lang
       : lang === 'en'
         ? 'en'
-        : i18n.language === 'ko' || i18n.language === 'ja'
-          ? i18n.language
-          : 'en';
+        : normalizedI18nLang.startsWith('ko')
+          ? 'ko'
+          : normalizedI18nLang.startsWith('ja')
+            ? 'ja'
+            : 'en';
 
   const baseUrl = 'https://www.zezelab.xyz';
   const cleanPath = url.replace(/^\/(en|ko|ja)(?=\/|$)/, '').replace(/^\/+|\/+$/g, '');
@@ -82,9 +86,38 @@ export function SEO({
     '@type': 'Organization',
     '@id': `${baseUrl}/#organization`,
     name: 'DevToolz',
+    description:
+      'Browser-based developer utilities, AI prompt engineering tools, and technically reviewed engineering guides operated by ZezeLab.',
     url: `${baseUrl}/`,
-    logo: `${baseUrl}/favicon.svg`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${baseUrl}/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
     email: 'support@zezelab.xyz',
+    parentOrganization: {
+      '@type': 'Organization',
+      name: 'ZezeLab',
+    },
+    publishingPrinciples: `${homeUrl}editorial-policy/`,
+    correctionsPolicy: `${homeUrl}contact/`,
+    knowsAbout: [
+      'JSON',
+      'Web Crypto API',
+      'JWT',
+      'Regular Expressions',
+      'TypeScript',
+      'LLM Prompt Engineering',
+      'RAG Chunking',
+      'Tokenization',
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: 'support@zezelab.xyz',
+      contactType: 'technical support',
+      availableLanguage: ['en', 'ko', 'ja'],
+    },
   };
 
   const websiteSchema = {
@@ -113,6 +146,7 @@ export function SEO({
 
   if (isCanonicalTool && toolSeo && toolCategory) {
     const catMeta = TOOL_APPLICATION_CATEGORIES[toolCategory];
+    const toolGov = toolGovernanceMap[cleanPath as keyof typeof toolGovernanceMap];
     primarySchemaNode = {
       '@type': 'SoftwareApplication',
       name: effectiveTitle,
@@ -125,7 +159,17 @@ export function SEO({
       browserRequirements: 'Requires JavaScript. Executes locally in modern web browsers.',
       isAccessibleForFree: true,
       featureList: toolSeo.featureList[activeLang],
-      dateModified: toolSeo.lastVerified,
+      ...(toolGov?.createdAt ? { datePublished: toolGov.createdAt } : {}),
+      dateModified: toolGov?.lastModified || toolSeo.lastVerified,
+      ...(toolGov?.references && toolGov.references.length > 0
+        ? {
+            citation: toolGov.references.map((ref) => ({
+              '@type': 'CreativeWork',
+              name: `${ref.code} — ${ref.title}`,
+              url: ref.url,
+            })),
+          }
+        : {}),
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -148,7 +192,7 @@ export function SEO({
       ...(datePublished
         ? { datePublished, dateModified: dateModified || datePublished }
         : {}),
-      image: `${baseUrl}/og-image.png`,
+      image: `${baseUrl}/og-image.jpg`,
       author: authorName
         ? {
             '@type': 'Person',
@@ -186,6 +230,9 @@ export function SEO({
       url: fullUrl,
       inLanguage: activeLang,
       ...(dateModified ? { dateModified } : {}),
+      ...(resolvedPageType === 'AboutPage'
+        ? { mainEntity: { '@id': `${baseUrl}/#organization` } }
+        : {}),
       isPartOf: { '@id': `${baseUrl}/#website` },
     };
   }
@@ -214,7 +261,16 @@ export function SEO({
     document.head
       .querySelectorAll('[data-static-seo="true"]')
       .forEach((el) => el.remove());
-  }, []);
+
+    const titleTags = Array.from(document.head.querySelectorAll('title'));
+    if (titleTags.length > 1) {
+      const rhTitle = titleTags.find((el) => el.hasAttribute('data-rh'));
+      const keep = rhTitle || titleTags[titleTags.length - 1];
+      titleTags.forEach((el) => {
+        if (el !== keep) el.remove();
+      });
+    }
+  }, [effectiveTitle]);
 
   const ogType =
     resolvedPageType === 'Article' || resolvedPageType === 'BlogPosting'
@@ -250,14 +306,27 @@ export function SEO({
             content={OG_LOCALES[l]}
           />
         ))}
-      <meta property="og:image" content={`${baseUrl}/og-image.png`} />
+      <meta property="og:image" content={`${baseUrl}/og-image.jpg`} />
+      <meta property="og:image:type" content="image/jpeg" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={effectiveTitle} />
+
+      {!noindex && ogType === 'article' && datePublished && (
+        <meta property="article:published_time" content={datePublished} />
+      )}
+      {!noindex && ogType === 'article' && (dateModified || datePublished) && (
+        <meta property="article:modified_time" content={dateModified || datePublished} />
+      )}
+      {!noindex && ogType === 'article' && articleSection && (
+        <meta property="article:section" content={articleSection} />
+      )}
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={effectiveTitle} />
       <meta name="twitter:description" content={effectiveDescription} />
-      <meta name="twitter:image" content={`${baseUrl}/og-image.png`} />
+      <meta name="twitter:image" content={`${baseUrl}/og-image.jpg`} />
+      <meta name="twitter:image:alt" content={effectiveTitle} />
 
       {!noindex && <link rel="alternate" hrefLang="en" href={`${baseUrl}${routeSegment}`} />}
       {!noindex && <link rel="alternate" hrefLang="ko" href={`${baseUrl}/ko${routeSegment}`} />}

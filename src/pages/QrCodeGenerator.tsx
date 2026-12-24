@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { QrCode, Download, Settings, Image as ImageIcon, FileText, Wifi, Contact, Mail, MessageSquare, HelpCircle, Lightbulb, AlertTriangle } from 'lucide-react';
 import { SEO } from '../components/SEO';
@@ -49,13 +49,17 @@ export function QrCodeGenerator() {
   const [margin, setMargin] = useState(4);
   const [errorCorrection, setErrorCorrection] = useState<ErrorCorrectionLevel>('H');
   const [logoUrl, setLogoUrl] = useState('');
+  const [downloadError, setDownloadError] = useState<string | null>(null);
   
   const canvasRef = useRef<HTMLDivElement>(null);
+
+  const escapeWifiField = (val: string) =>
+    val.replace(/([\\;,":])/g, '\\$1');
 
   const qrValue = useMemo(() => {
     switch (payloadType) {
       case 'wifi':
-        return `WIFI:T:${wifiEncryption};S:${wifiSsid};P:${wifiPassword};H:${wifiHidden};;`;
+        return `WIFI:T:${wifiEncryption};S:${escapeWifiField(wifiSsid)};P:${escapeWifiField(wifiPassword)};H:${wifiHidden};;`;
       case 'vcard':
         return `BEGIN:VCARD\nVERSION:3.0\nN:${vcardName}\nFN:${vcardName}\nORG:${vcardOrg}\nTEL:${vcardPhone}\nEMAIL:${vcardEmail}\nEND:VCARD`;
       case 'email':
@@ -68,17 +72,32 @@ export function QrCodeGenerator() {
     }
   }, [payloadType, textInput, wifiSsid, wifiPassword, wifiEncryption, wifiHidden, vcardName, vcardPhone, vcardEmail, vcardOrg, emailTo, emailSubject, emailBody, smsPhone, smsMessage]);
 
+  useEffect(() => {
+    setDownloadError(null);
+  }, [qrValue, logoUrl]);
+
   useActiveToolUsage('qr-code', qrValue);
 
   const downloadPng = () => {
     const canvas = canvasRef.current?.querySelector('canvas');
     if (canvas) {
-      const url = canvas.toDataURL('image/png');
-      const link = document.createElement('a');
-      link.download = 'qrcode.png';
-      link.href = url;
-      link.click();
-      incrementToolUsage('qr-code', { minIntervalMs: 800 });
+      try {
+        const url = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = 'qrcode.png';
+        link.href = url;
+        link.click();
+        setDownloadError(null);
+        incrementToolUsage('qr-code', { minIntervalMs: 800 });
+      } catch {
+        setDownloadError(
+          currentLang === 'ko'
+            ? '외부 로고 이미지의 CORS 제한으로 PNG로 내보낼 수 없습니다. SVG 다운로드를 이용해 주세요.'
+            : currentLang === 'ja'
+              ? '外部ロゴ画像のCORS制限によりPNGを書き出せません。SVGダウンロードをご利用ください。'
+              : 'Cannot export PNG due to cross-origin (CORS) restrictions on the logo image. Please download as SVG instead.'
+        );
+      }
     }
   };
 
@@ -93,6 +112,7 @@ export function QrCodeGenerator() {
       link.href = url;
       link.click();
       URL.revokeObjectURL(url);
+      setDownloadError(null);
       incrementToolUsage('qr-code', { minIntervalMs: 800 });
     }
   };
@@ -205,7 +225,7 @@ export function QrCodeGenerator() {
 
       <div className="max-w-5xl mx-auto space-y-8">
         <div className="text-center">
-          <div className="inline-flex items-center justify-center p-3 bg-emerald-100 rounded-2xl mb-4">
+          <div className="inline-flex items-center justify-center p-3 bg-emerald-100 dark:bg-emerald-900/40 rounded-2xl mb-4">
             <QrCode className="h-8 w-8 text-emerald-600 dark:text-emerald-400" />
           </div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">{t('qr.title')}</h1>
@@ -421,12 +441,17 @@ export function QrCodeGenerator() {
               <button
                 onClick={downloadSvg}
                 disabled={!qrValue}
-                className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 dark:border-gray-600 text-sm sm:text-base font-medium rounded-xl shadow-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 dark:border-gray-600 text-sm sm:text-base font-medium rounded-xl shadow-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
               >
                 <Download className="h-5 w-5 mr-2" />
                 {t('qr.downloadSvg')}
               </button>
             </div>
+            {downloadError && (
+              <p role="alert" className="mt-3 text-sm text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-xl px-4 py-2.5 text-center">
+                {downloadError}
+              </p>
+            )}
           </div>
         </div>
 

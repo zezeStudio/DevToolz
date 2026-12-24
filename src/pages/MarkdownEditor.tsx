@@ -339,7 +339,7 @@ ${previewRef.current?.innerHTML || ''}
                             className="rounded-xl !m-0 border border-gray-200 dark:border-gray-700"
                           />
                         ) : (
-                          <code {...props} className={`${className} bg-gray-100 dark:bg-gray-700/50 px-1.5 py-0.5 rounded-md font-mono text-sm`}>
+                          <code {...props} className={`${className ? `${className} ` : ''}bg-gray-100 dark:bg-gray-700/50 px-1.5 py-0.5 rounded-md font-mono text-sm`}>
                             {children}
                           </code>
                         )

@@ -414,9 +414,9 @@ export const dataTools: ToolContentData[] = [
         ja: 'JSONスキーマジェネレーター - JSONからスキーマ仕様を自動生成'
       },
       description: {
-        en: 'Generate standard JSON Schema specifications (Draft-07 / Draft-2020-12) from sample JSON payloads. Perfect for API validation and OpenAPI/Swagger documentation.',
-        ko: '샘플 JSON 데이터로부터 Draft-07 표준 규격의 JSON Schema를 자동 생성합니다. REST API 요청 유효성 검증(Ajv) 및 Swagger/OpenAPI 문서 작성에 필수적입니다.',
-        ja: 'サンプルJSONから標準JSONスキーマ（Draft-07等）を自動生成。Ajv等のバリデーションやOpenAPI/Swaggerドキュメント作成に最適。'
+        en: 'Generate strict JSON Schema objects (type, properties, required, additionalProperties: false) from sample JSON for Structured Outputs and API validation.',
+        ko: '샘플 JSON 데이터로부터 type, properties, required, additionalProperties: false 규칙을 갖춘 엄격한 JSON Schema를 자동 생성합니다.',
+        ja: 'サンプルJSONからtype・properties・required・additionalProperties: falseを備えた厳密なJSONスキーマを自動生成します。'
       }
     },
     overview: {
@@ -448,39 +448,39 @@ export const dataTools: ToolContentData[] = [
       en: [
         { step: 1, title: 'Input Sample JSON', desc: 'Paste a representative JSON payload containing the fields you want in the schema.' },
         { step: 2, title: 'Generate Schema', desc: 'Click generate to analyze property types, required keys, and array structures.' },
-        { step: 3, title: 'Inspect Specifications', desc: 'Review the generated JSON Schema with "$schema", "type", "properties", and "required".' },
-        { step: 4, title: 'Export & Implement', desc: 'Copy the schema into your backend validation files or download it as schema.json.' }
+        { step: 3, title: 'Inspect Specifications', desc: 'Review the generated JSON Schema with "type", "properties", "required", and "additionalProperties": false.' },
+        { step: 4, title: 'Export & Implement', desc: 'Copy the schema into your backend validation files or LLM Structured Outputs config, adding a "$schema" header if your validator requires one.' }
       ],
       ko: [
         { step: 1, title: '샘플 JSON 붙여넣기', desc: '스키마를 도출하고자 하는 온전한 샘플 JSON 데이터를 입력창에 넣습니다.' },
-        { step: 2, title: '스키마 자동 생성', desc: '"스키마 생성"을 실행하여 필드별 타입, 필수 프로퍼티, 배열 구조를 파싱합니다.' },
-        { step: 3, title: '규격 검토', desc: '$schema(Draft-07), type: object, properties, required 배열이 올바르게 생성되었는지 확인합니다.' },
-        { step: 4, title: '프로젝트에 적용', desc: '생성된 스키마를 복사하여 백엔드 Ajv 검증기나 OpenAPI 문서에 등록합니다.' }
+        { step: 2, title: '스키마 자동 생성', desc: '입력 후 자동 디바운스 또는 버튼 실행으로 필드별 타입, 필수 프로퍼티, 배열 구조를 파싱합니다.' },
+        { step: 3, title: '규격 검토', desc: 'type: object, properties, required, additionalProperties: false 규칙이 올바르게 생성되었는지 확인합니다.' },
+        { step: 4, title: '프로젝트에 적용', desc: '생성된 스키마를 복사하여 LLM Structured Outputs나 백엔드 검증기에 등록하고, 필요 시 "$schema" 선언을 추가하세요.' }
       ],
       ja: [
         { step: 1, title: 'サンプルJSONを入力', desc: 'スキーマの雛形としたい代表的なJSONデータを入力します。' },
         { step: 2, title: 'スキーマ生成実行', desc: 'フィールドの型情報や必須プロパティ、配列の定義を自動推論します。' },
-        { step: 3, title: '生成仕様の確認', desc: 'Draft-07規格に準拠したスキーマ定義（properties, requiredなど）を確認します。' },
-        { step: 4, title: 'プロジェクトへ適用', desc: '生成されたJSONスキーマをコピーし、バックエンドのバリデーションに導入します。' }
+        { step: 3, title: '生成仕様の確認', desc: 'type・properties・required・additionalProperties: falseの構造を確認します。' },
+        { step: 4, title: 'プロジェクトへ適用', desc: '生成されたJSONスキーマをコピーし、必要に応じて"$schema"宣言を付与して検証環境へ導入します。' }
       ]
     },
     example: {
       input: '{\n  "productId": 456,\n  "productName": "DevToolz Pro",\n  "inStock": true\n}',
-      output: '{\n  "$schema": "http://json-schema.org/draft-07/schema#",\n  "type": "object",\n  "properties": {\n    "productId": {\n      "type": "integer"\n    },\n    "productName": {\n      "type": "string"\n    },\n    "inStock": {\n      "type": "boolean"\n    }\n  },\n  "required": [\n    "productId",\n    "productName",\n    "inStock"\n  ]\n}'
+      output: '{\n  "type": "object",\n  "properties": {\n    "productId": {\n      "type": "integer"\n    },\n    "productName": {\n      "type": "string"\n    },\n    "inStock": {\n      "type": "boolean"\n    }\n  },\n  "required": [\n    "productId",\n    "productName",\n    "inStock"\n  ],\n  "additionalProperties": false\n}'
     },
     faq: {
       en: [
-        { q: 'Which JSON Schema draft standard is generated?', a: 'It outputs standard Draft-07 by default, which is the most widely supported draft across modern backend validation engines like Ajv and OpenAPI 3.0.' },
+        { q: 'Which JSON Schema draft standard is generated?', a: 'The generator emits a core draft-agnostic JSON Schema object with type, properties, required, and additionalProperties: false (without a $schema URI header). You can add a Draft-07 or Draft-2020-12 $schema property manually if your validator requires it.' },
         { q: 'Does it automatically mark all properties as "required"?', a: 'By default, present keys are categorized under the "required" array to encourage strict data validation. You can easily remove optional fields from the required list in your code.' },
         { q: 'Can it detect specific string formats like date-time or email?', a: 'Common patterns (ISO dates, emails) can be enriched with "format": "date-time" or "format": "email" according to your API validation requirements.' }
       ],
       ko: [
-        { q: '어떤 버전의 JSON Schema 표준으로 생성되나요?', a: '현재 업계와 OpenAPI 3.0, Ajv 등 주요 라이브러리에서 가장 안정적이고 널리 호환되는 Draft-07 표준 규격으로 출력됩니다.' },
+        { q: '어떤 버전의 JSON Schema 표준으로 생성되나요?', a: '별도의 $schema 헤더 없이 type, properties, required, additionalProperties: false 핵심 키워드로 구성된 범용 JSON Schema 객체를 출력합니다. 검증 라이브러리가 특정 버전을 요구하면 Draft-07 또는 Draft-2020-12 $schema 필드를 직접 추가해 사용할 수 있습니다.' },
         { q: '모든 속성이 "required"(필수)로 지정되나요?', a: '엄격한 유효성 검증을 위해 입력된 샘플의 모든 키가 required 목록에 기본 포함됩니다. 선택적(Optional) 필드는 필요에 따라 required 배열에서 제외하시면 됩니다.' },
         { q: '이메일이나 날짜 같은 특수 포맷도 지정 가능한가요?', a: '생성된 기본 스키마의 해당 속성에 "format": "email" 또는 "format": "date-time"을 손쉽게 덧붙여 더 정교한 검증 규칙을 구축할 수 있습니다.' }
       ],
       ja: [
-        { q: 'どのバージョンのJSONスキーマ標準が出力されますか？', a: 'OpenAPI 3.0や主要なバリデーションライブラリ（Ajvなど）で最も広く普及しているDraft-07規格で生成されます。' },
+        { q: 'どのバージョンのJSONスキーマ標準が出力されますか？', a: '$schemaヘッダーは付与せず、type・properties・required・additionalProperties: falseのコアキーワードで構成された汎用スキーマを出力します。検証器がバージョン指定を求める場合はDraft-07またはDraft-2020-12の$schemaを追記して利用できます。' },
         { q: 'すべてのフィールドが「required（必須）」になりますか？', a: '厳格な検証を初期値とするため、入力されたキーはrequired配列に含まれます。任意項目とする場合は該当キーを配列から削除してください。' },
         { q: '日付やメールアドレスなどのフォーマット指定は可能ですか？', a: '生成された各プロパティに「"format": "email"」や「"format": "date-time"」を追加することで、さらに詳細なバリデーションが可能です。' }
       ]

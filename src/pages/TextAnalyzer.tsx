@@ -140,12 +140,12 @@ export function TextAnalyzer() {
     if (!findText) return;
     const escapedFind = findText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const regex = new RegExp(escapedFind, 'g');
-    applyTool(t => t.replace(regex, replaceText));
+    applyTool(t => t.replace(regex, () => replaceText));
   };
 
   const toUpperCase = () => applyTool(t => t.toUpperCase());
   const toLowerCase = () => applyTool(t => t.toLowerCase());
-  const toTitleCase = () => applyTool(t => t.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()));
+  const toTitleCase = () => applyTool(t => t.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.slice(1).toLowerCase()));
   const removeExtraSpaces = () => applyTool(t => t.replace(/[ \t]{2,}/g, ' ').trim());
   const removeEmptyLines = () => applyTool(t => t.replace(/^\s*[\r\n]/gm, ''));
   const sortLines = () => applyTool(t => t.split('\n').sort().join('\n'));
@@ -316,15 +316,15 @@ export function TextAnalyzer() {
                 </div>
               </div>
               <div className="space-y-3">
-                <div className="flex justify-between items-center border-b border-gray-100 pb-2">
+                <div className="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-2">
                   <span className="text-sm text-gray-600 dark:text-gray-400">{t('text.byteSize')}</span>
                   <span className="font-semibold text-gray-900 dark:text-gray-100">{stats.byteSize} B</span>
                 </div>
-                <div className="flex justify-between items-center border-b border-gray-100 pb-2">
+                <div className="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-2">
                   <span className="text-sm text-gray-600 dark:text-gray-400">{t('text.letters')}</span>
                   <span className="font-semibold text-gray-900 dark:text-gray-100">{stats.letters}</span>
                 </div>
-                <div className="flex justify-between items-center border-b border-gray-100 pb-2">
+                <div className="flex justify-between items-center border-b border-gray-100 dark:border-gray-700 pb-2">
                   <span className="text-sm text-gray-600 dark:text-gray-400">{t('text.numbers')}</span>
                   <span className="font-semibold text-gray-900 dark:text-gray-100">{stats.numbers}</span>
                 </div>

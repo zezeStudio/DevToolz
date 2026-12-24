@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { ToolDetailSection } from '../components/ToolDetailSection';
 import { ListPlus, Copy, CheckCircle2, Plus, Trash2, ArrowRight, RefreshCw, Info, HelpCircle, Lightbulb, AlertTriangle } from 'lucide-react';
@@ -14,6 +15,7 @@ interface Example {
 
 export function FewShotBuilder() {
   const { t, i18n } = useTranslation();
+  const { lang: routeLang } = useParams();
   const [examples, setExamples] = useState<Example[]>([
     { input: '', output: '' }
   ]);
@@ -72,7 +74,8 @@ export function FewShotBuilder() {
     } 
     
     if (format === 'xml') {
-      return `<examples>\n` + validExamples.map(ex => `  <example>\n    <input>\n<![CDATA[\n${ex.input}\n]]>\n    </input>\n    <output>\n<![CDATA[\n${ex.output}\n]]>\n    </output>\n  </example>`).join('\n\n') + `\n</examples>`;
+      const escapeCdata = (str: string) => str.replace(/\]\]>/g, ']]]]><![CDATA[>');
+      return `<examples>\n` + validExamples.map(ex => `  <example>\n    <input>\n<![CDATA[\n${escapeCdata(ex.input)}\n]]>\n    </input>\n    <output>\n<![CDATA[\n${escapeCdata(ex.output)}\n]]>\n    </output>\n  </example>`).join('\n\n') + `\n</examples>`;
     }
     
     if (format === 'json') {
@@ -123,12 +126,14 @@ export function FewShotBuilder() {
   const lang = i18n.language.startsWith('ko') ? 'ko' : i18n.language.startsWith('ja') ? 'ja' : 'en';
   const currentGuide = guideText[lang as 'ko'|'en'|'ja'];
 
+  const currentLang = routeLang || lang;
+
   return (
     <>
       <SEO 
         title={t('fewShotBuilder.pageTitle') || 'Few-Shot Example Builder | DevToolz'}
         description={t('fewShotBuilder.subtitle') || 'Construct optimized few-shot examples in Markdown, XML, or JSON formats.'}
-        url={`/${i18n.language}/few-shot-builder`}
+        url={currentLang === 'en' ? '/few-shot-builder' : `/${currentLang}/few-shot-builder`}
       />
       
       <div className="max-w-7xl mx-auto pb-12">
@@ -181,7 +186,7 @@ export function FewShotBuilder() {
             <div className="space-y-4 pb-4">
               {examples.map((example, i) => (
                 <div key={i} className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm relative group">
-                  <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute top-3 right-3 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                     <button 
                       onClick={() => removeExample(i)}
                       disabled={examples.length <= 1}

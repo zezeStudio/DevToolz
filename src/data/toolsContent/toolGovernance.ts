@@ -181,7 +181,7 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
     createdAt: '2026-04-12',
     lastModified: '2026-12-13',
     lastReviewed: '2026-12-13',
-    testedVersion: 'TextDecoder UTF-8 · Web Crypto SubtleCrypto HMAC (HS256/384/512)',
+    testedVersion: 'TextDecoder UTF-8 · CryptoJS 4.2.x HMAC (HS256/384/512)',
     reviewStatus: 'fixed',
     references: [
       {
@@ -233,9 +233,9 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
         date: '2026-12-13',
         type: 'audit',
         summary: {
-          en: 'Cross-verified SubtleCrypto HMAC verification vectors and offline JWKS network boundary.',
-          ko: 'SubtleCrypto HMAC 검증 벡터와 외부 JWKS 미조회 네트워크 경계를 감사했습니다.',
-          ja: 'SubtleCrypto HMAC検証ベクターと外部JWKS非通信境界を監査しました。',
+          en: 'Cross-verified CryptoJS HMAC-SHA256/384/512 verification vectors and offline JWKS network boundary.',
+          ko: 'CryptoJS HMAC-SHA256/384/512 검증 벡터와 외부 JWKS 미조회 네트워크 경계를 감사했습니다.',
+          ja: 'CryptoJS HMAC-SHA256/384/512検証ベクターと外部JWKS非通信境界を監査しました。',
         },
       },
       {
@@ -967,7 +967,7 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
     createdAt: '2026-09-18',
     lastModified: '2026-12-12',
     lastReviewed: '2026-12-13',
-    testedVersion: 'JSON Schema Draft-07 / 2020-12 Deterministic AST Inference',
+    testedVersion: 'Recursive Schema Inference (type, properties, required, additionalProperties: false)',
     reviewStatus: 'verified',
     references: [
       {
@@ -1067,7 +1067,7 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
     createdAt: '2026-05-10',
     lastModified: '2026-12-13',
     lastReviewed: '2026-12-13',
-    testedVersion: 'gpt-tokenizer 3.4.x (cl100k_base / o200k_base BPE)',
+    testedVersion: 'gpt-tokenizer 3.4.x (o200k_base BPE)',
     reviewStatus: 'limitation',
     references: [
       {

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { ToolDetailSection } from '../components/ToolDetailSection';
 import { SlidersHorizontal, Info, Sparkles, Shield, BookOpen, AlertCircle, HelpCircle, Lightbulb, AlertTriangle } from 'lucide-react';
@@ -8,6 +9,7 @@ import { useActiveToolUsage } from '../hooks/useToolUsage';
 
 export function LlmParameterPlayground() {
   const { t, i18n } = useTranslation();
+  const { lang: routeLang } = useParams();
   const [temperature, setTemperature] = useState(0.7);
   const [topP, setTopP] = useState(0.9);
   const [freqPenalty, setFreqPenalty] = useState(0.0);
@@ -216,12 +218,14 @@ export function LlmParameterPlayground() {
 
   const currentGuide = guideText[lang as 'ko'|'en'|'ja'];
 
+  const currentLang = routeLang || lang;
+
   return (
     <>
       <SEO 
         title={t('llmPlayground.pageTitle') || 'LLM Parameter Playground | DevToolz'}
         description={t('llmPlayground.subtitle') || 'Interactive guide to understand AI parameters like Temperature, Top-P, and Penalties.'}
-        url={`/${i18n.language}/llm-parameter-playground`}
+        url={currentLang === 'en' ? '/llm-parameter-playground' : `/${currentLang}/llm-parameter-playground`}
       />
       
       <div className="max-w-5xl mx-auto">

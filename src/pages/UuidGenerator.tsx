@@ -62,7 +62,9 @@ export function UuidGenerator() {
     setUuids(newUuids);
     setCopiedIndex(null);
     setCopiedAll(false);
-    incrementToolUsage('uuid-generator', { minIntervalMs: 800 });
+    if (newUuids.some(u => !u.startsWith('Error'))) {
+      incrementToolUsage('uuid-generator', { minIntervalMs: 800 });
+    }
   };
 
   const decodeUuid = (input: string) => {
@@ -267,7 +269,7 @@ export function UuidGenerator() {
                 <div className="bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden max-h-96 overflow-y-auto">
                   <ul className="divide-y divide-gray-200 dark:divide-gray-700">
                     {uuids.map((uuid, index) => (
-                      <li key={index} className="px-4 py-3 flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-600 dark:bg-gray-700 transition-colors">
+                      <li key={index} className="px-4 py-3 flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                         <span className="font-mono text-sm text-gray-800 dark:text-gray-200">{uuid}</span>
                         <button
                           onClick={() => copyToClipboard(uuid, index)}

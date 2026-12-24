@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Bot, Copy, RefreshCw, Trash2, CheckCircle2, HelpCircle, Lightbulb, AlertTriangle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { ToolDetailSection } from '../components/ToolDetailSection';
 import { cn } from '../lib/utils';
@@ -9,6 +10,8 @@ import { useActiveToolUsage } from '../hooks/useToolUsage';
 
 export function PromptVariableInjector() {
   const { t, i18n } = useTranslation();
+  const { lang } = useParams();
+  const currentLang = lang || (i18n.language?.startsWith('ko') ? 'ko' : i18n.language?.startsWith('ja') ? 'ja' : 'en');
   const [template, setTemplate] = useState<string>("");
   const [variables, setVariables] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState(false);
@@ -63,13 +66,12 @@ export function PromptVariableInjector() {
   };
 
   const generateOutput = () => {
-    let output = template;
-    extractedVariables.forEach(v => {
-      const val = variables[v] || `{{${v}}}`;
-      const escapedV = v.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
-      output = output.replace(new RegExp(`\\{\\{\\s*${escapedV}\\s*\\}\\}`, 'g'), val);
+    return template.replace(/\{\{([^}]+)\}\}/g, (match, rawName: string) => {
+      const key = rawName.trim();
+      return Object.prototype.hasOwnProperty.call(variables, key) && variables[key] !== ''
+        ? variables[key]
+        : match;
     });
-    return output;
   };
 
   const output = generateOutput();
@@ -98,7 +100,7 @@ export function PromptVariableInjector() {
       <SEO 
         title={t('promptInjector.pageTitle') || 'Prompt Variable Injector - DevToolz'}
         description={t('promptInjector.subtitle') || 'Dynamically inject variables into your AI prompt templates.'}
-        url={`/${i18n.language}/prompt-variable-injector`}
+        url={currentLang === 'en' ? '/prompt-variable-injector' : `/${currentLang}/prompt-variable-injector`}
       />
       <div className="max-w-5xl mx-auto relative">
         {/* Toast Notification */}

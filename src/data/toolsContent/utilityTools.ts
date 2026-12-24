@@ -713,13 +713,13 @@ export const utilityTools: ToolContentData[] = [
     meta: {
       title: {
         en: 'Image Compressor - Compress PNG, JPEG & WebP Online Free',
-        ko: '이미지 압축기 - 무손실 웹 이미지 용량 최적화 도구',
+        ko: '이미지 압축기 - PNG·JPEG·WebP 브라우저 용량 최적화 도구',
         ja: '画像圧縮ツール - PNG、JPEG、WebP無料オンライン軽量化'
       },
       description: {
-        en: 'Compress JPEG, PNG, and WebP images up to 80% without noticeable quality loss. Operates completely in your browser memory for total privacy.',
-        ko: '웹 업로드용 JPEG, PNG, WebP 이미지 용량을 화질 저하 없이 최대 80% 압축합니다. 모든 처리가 브라우저 로컬에서 이루어져 개인 사진 유출 위험이 없습니다.',
-        ja: 'JPEG、PNG、WebP画像を画質を維持したまま最大80%軽量化。完全ブラウザ完結処理のため写真が外部送信されず安全。'
+        en: 'Resize and re-encode JPEG, PNG, and WebP images locally via HTML5 Canvas with adjustable quality (PNG converts to WebP below 100%).',
+        ko: 'HTML5 Canvas로 JPEG·PNG·WebP 이미지를 브라우저 로컬에서 품질 조절 압축합니다(PNG는 품질 100% 미만 시 WebP 변환).',
+        ja: 'HTML5 CanvasでJPEG・PNG・WebP画像をブラウザ内で画質調整・再エンコードします（PNGは品質100%未満でWebP変換）。'
       }
     },
     overview: {

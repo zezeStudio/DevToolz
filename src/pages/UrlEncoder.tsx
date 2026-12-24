@@ -104,7 +104,11 @@ export function UrlEncoder() {
     try {
       // Add a dummy protocol if missing so URL parser doesn't throw for valid domains
       let urlString = input.trim();
-      if (!urlString.startsWith('http://') && !urlString.startsWith('https://') && urlString.includes('.')) {
+      if (
+        !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(urlString) &&
+        !/%3a%2f%2f/i.test(urlString) &&
+        (urlString.includes('.') || /^localhost(:\d+)?(\/|$)/i.test(urlString))
+      ) {
         urlString = 'https://' + urlString;
       }
       const url = new URL(urlString);

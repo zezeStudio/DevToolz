@@ -23,7 +23,7 @@ const blogPageCopy: Record<BlogLang, {
 }> = {
   en: {
     seoTitle: 'Engineering Blog & Technical Guides | DevToolz',
-    seoDesc: '18 in-depth engineering articles across 5 categories: Data Processing & JSON, Web Security & Cryptography, Programming & Development, AI Engineering, and Production Troubleshooting.',
+    seoDesc: '18 technical guides across 5 tracks: Data & JSON, Web Security & Crypto, Programming, AI Engineering, and Production Troubleshooting.',
     kicker: 'DevToolz Engineering Knowledge Base',
     heading: 'DevToolz Engineering Blog',
     subtitle: 'Eighteen trilingual engineering guides across five core disciplines—complete with writing purpose, author & reviewer verification, runnable TypeScript snippets, verified execution outputs, official specs, and companion browser tools.',

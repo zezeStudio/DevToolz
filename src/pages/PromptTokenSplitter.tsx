@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { ToolDetailSection } from '../components/ToolDetailSection';
 import { Scissors, Copy, CheckCircle2, ChevronDown, ListEnd, HelpCircle, Lightbulb, AlertTriangle } from 'lucide-react';
@@ -9,6 +10,8 @@ import { incrementToolUsage } from '../lib/toolUsage';
 
 export function PromptTokenSplitter() {
   const { t, i18n } = useTranslation();
+  const { lang: routeLang } = useParams();
+  const currentLang = routeLang || (i18n.language?.startsWith('ko') ? 'ko' : i18n.language?.startsWith('ja') ? 'ja' : 'en');
   const [inputText, setInputText] = useState("");
   const [tokenLimit, setTokenLimit] = useState<number>(4000);
   const [addPrompts, setAddPrompts] = useState<boolean>(true);
@@ -23,15 +26,16 @@ export function PromptTokenSplitter() {
   // Split text based on token limit
   const splitTextIntelligently = (text: string, maxTokens: number): string[] => {
     if (!text.trim()) return [];
-    
-    const paragraphs = text.split('\n\n');
+
+    const sepTokens = encode('\n\n').length;
+    const paragraphs = text.replace(/\r\n/g, '\n').split('\n\n');
     const resultChunks: string[] = [];
     let currentChunk = '';
     let currentTokens = 0;
 
     for (const para of paragraphs) {
       const paraTokens = encode(para).length;
-      const separatorTokens = currentChunk ? encode('\n\n').length : 0;
+      const separatorTokens = currentChunk ? sepTokens : 0;
       
       if (currentTokens + paraTokens + separatorTokens > maxTokens && currentChunk) {
         resultChunks.push(currentChunk.trim());
@@ -153,7 +157,7 @@ export function PromptTokenSplitter() {
       <SEO 
         title={t('promptSplitter.pageTitle') || 'AI Prompt Token Splitter | DevToolz'}
         description={t('promptSplitter.subtitle') || 'Split long texts into smaller LLM-friendly chunks.'}
-        url={`/${i18n.language}/prompt-token-splitter`}
+        url={currentLang === 'en' ? '/prompt-token-splitter' : `/${currentLang}/prompt-token-splitter`}
       />
       <div className="max-w-5xl mx-auto">
         <div className="mb-8 relative">

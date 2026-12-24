@@ -178,7 +178,7 @@ export const categoryProtocols: CategoryVerificationProtocol[] = [
       ja: 'データ処理・開発コアツール (8種)',
     },
     standards: 'RFC 8259 · RFC 4648 · RFC 3986 · RFC 7519 · RFC 9562 · ISO 8601 · ECMA-262',
-    runtimeApis: 'Web Worker, TextEncoder/TextDecoder, SubtleCrypto, Intl.RelativeTimeFormat, RegExp',
+    runtimeApis: 'Web Worker, TextEncoder/TextDecoder, CryptoJS HMAC, Intl.RelativeTimeFormat, RegExp',
     protocolSummary: {
       en: 'Verified strict syntax parsing vs forgiving recovery modes, multi-byte UTF-8 round-trips (Korean/Japanese/Emoji), signed/fractional timestamps, and UI responsiveness under large inputs.',
       ko: '엄격 파싱과 자동 복구 모드의 구분, 한글·일본어·이모지 UTF-8 다바이트 왕복 변환, 음수·소수점·공백 포함 타임스탬프 판별, 대용량 입력 시 UI 응답성을 집중 검증합니다.',
@@ -332,7 +332,7 @@ export const toolVerificationDossiers: ToolVerificationEntry[] = [
     id: 'jwt-decoder',
     category: 'developer',
     name: { en: 'JWT Decoder & Claims Inspector', ko: 'JWT 디코더 & 클레임 분석기', ja: 'JWTデコーダー・クレーム検証' },
-    standardSpec: 'RFC 7519 · SubtleCrypto HMAC',
+    standardSpec: 'RFC 7519 · CryptoJS HMAC (HS256/384/512)',
     verificationMethod: {
       en: 'Decodes Header/Payload Base64URL segments with TextDecoder (UTF-8 safe), verifies exp/iat/nbf Epoch formatting, and validates local HS256/384/512 HMAC signatures.',
       ko: 'TextDecoder로 UTF-8 클레임을 안전하게 복호화하고 exp/iat/nbf 시각 표기 및 로컬 HS256/384/512 HMAC 서명 일치 여부를 검증합니다.',
@@ -530,7 +530,7 @@ export const toolVerificationDossiers: ToolVerificationEntry[] = [
       ko: 'ZezeLab 전송 0 KB · 단, 선택 항목인 외부 로고 URL 입력 시 브라우저가 해당 호스트에 직접 이미지를 요청합니다.',
       ja: 'ZezeLab送信 0 KB · 任意ロゴURL入力時のみ指定ホストへブラウザが直接画像リクエストを行います。',
     },
-    lastVerified: '2026-12-13',
+    lastVerified: '2026-12-17',
   },
   {
     id: 'image-compressor',

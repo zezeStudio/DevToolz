@@ -50,13 +50,20 @@ export function ImageCompressor() {
     setOriginalUrl(url);
   };
 
-  const compressImage = () => {
+  const compressImage = (isCancelled: () => boolean = () => false) => {
     if (!originalUrl || !canvasRef.current || !originalFile) return;
 
     const img = new Image();
     img.src = originalUrl;
+    img.onerror = () => {
+      if (isCancelled()) return;
+      setCompressedUrl(null);
+      setCompressedSize(0);
+      setErrorMsg(t('imageCompressor.errorInvalid') || 'Failed to decode the selected image file.');
+    };
     img.onload = () => {
-      const canvas = canvasRef.current!;
+      if (isCancelled() || !canvasRef.current) return;
+      const canvas = canvasRef.current;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
@@ -88,6 +95,7 @@ export function ImageCompressor() {
 
       const actualQuality = quality / 100;
       const dataUrl = canvas.toDataURL(mimeType, actualQuality);
+      if (isCancelled()) return;
       const resolvedExt = dataUrl.startsWith('data:image/png')
         ? 'png'
         : dataUrl.startsWith('data:image/jpeg')
@@ -105,9 +113,13 @@ export function ImageCompressor() {
   };
 
   useEffect(() => {
+    let cancelled = false;
     if (originalUrl) {
-      compressImage();
+      compressImage(() => cancelled);
     }
+    return () => {
+      cancelled = true;
+    };
   }, [originalUrl, quality]);
 
   useEffect(() => {
@@ -247,9 +259,15 @@ export function ImageCompressor() {
                   {t('common.clear') || 'Clear'}
                 </button>
                 <a
-                  href={compressedUrl || '#'}
+                  href={compressedUrl || undefined}
+                  aria-disabled={!compressedUrl}
+                  onClick={(e) => {
+                    if (!compressedUrl) e.preventDefault();
+                  }}
                   download={originalFile ? `compressed_${originalFile.name.replace(/\.[^/.]+$/, "")}.${outputExt}` : `compressed_image.${outputExt}`}
-                  className="flex items-center justify-center px-4 py-2 bg-emerald-600 border border-transparent rounded-lg text-sm font-medium text-white hover:bg-emerald-700 transition-colors shadow-sm"
+                  className={`flex items-center justify-center px-4 py-2 bg-emerald-600 border border-transparent rounded-lg text-sm font-medium text-white transition-colors shadow-sm ${
+                    compressedUrl ? 'hover:bg-emerald-700' : 'opacity-50 pointer-events-none cursor-not-allowed'
+                  }`}
                 >
                   <Download className="h-4 w-4 mr-2" />
                   {t('imageCompressor.download')}

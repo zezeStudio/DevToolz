@@ -25,6 +25,7 @@ export function HashGenerator() {
   const [isHashing, setIsHashing] = useState(false);
   const [fileError, setFileError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const hashRequestRef = useRef(0);
 
   const [hashes, setHashes] = useState({
     md5: '',
@@ -80,12 +81,13 @@ export function HashGenerator() {
     }
   }, [calculateTextHashes, mode]);
 
-  const calculateFileHashes = async (selectedFile: File) => {
+  const calculateFileHashes = async (selectedFile: File, requestId: number) => {
     setIsHashing(true);
     setFileError(null);
     
     try {
       const arrayBuffer = await selectedFile.arrayBuffer();
+      if (hashRequestRef.current !== requestId) return;
       const wordArray = CryptoJS.lib.WordArray.create(arrayBuffer as any);
       
       const formatOutput = (wa: CryptoJS.lib.WordArray) => {
@@ -114,17 +116,27 @@ export function HashGenerator() {
         });
       }
     } catch (err) {
+      if (hashRequestRef.current !== requestId) return;
       console.error("File hashing error", err);
       setFileError(t('hash.fileError') || 'Unable to hash this file in browser memory. Try a smaller file.');
     } finally {
-      setIsHashing(false);
+      if (hashRequestRef.current === requestId) {
+        setIsHashing(false);
+      }
     }
   };
 
   useEffect(() => {
     if (mode === 'file' && file) {
-      // Small delay to allow UI to update to "Hashing..." state
-      setTimeout(() => calculateFileHashes(file), 50);
+      const requestId = ++hashRequestRef.current;
+      const timerId = window.setTimeout(() => calculateFileHashes(file, requestId), 50);
+      return () => {
+        window.clearTimeout(timerId);
+        if (hashRequestRef.current === requestId) {
+          hashRequestRef.current += 1;
+          setIsHashing(false);
+        }
+      };
     } else if (mode === 'file' && !file) {
       setHashes({ md5: '', sha1: '', sha256: '', sha512: '', sha3: '', ripemd160: '' });
     }
@@ -254,8 +266,17 @@ export function HashGenerator() {
                   value={hmacKey}
                   onChange={(e) => setHmacKey(e.target.value)}
                   placeholder={t('hash.hmacKey') || 'Secret Key'}
-                  className="w-full px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-1 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 dark:bg-gray-800 bg-slate-50 dark:bg-black/20"
+                  className="w-full px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-1 focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 bg-slate-50 dark:bg-gray-800"
                 />
+                {!hmacKey && (
+                  <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">
+                    {currentLang === 'ko'
+                      ? '비밀 키를 입력하기 전까지 일반(비키) 해시가 표시됩니다.'
+                      : currentLang === 'ja'
+                        ? 'シークレットキーを入力するまで通常のハッシュが表示されます。'
+                        : 'Showing unkeyed digest until a secret key is entered.'}
+                  </p>
+                )}
               </div>
             )}
           </div>
@@ -284,7 +305,7 @@ export function HashGenerator() {
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
                   className={`w-full h-32 border-2 border-dashed rounded-xl flex flex-col items-center justify-center cursor-pointer transition-colors ${
-                    isDragging ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/10' : 'border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 bg-white dark:bg-gray-800'
+                    isDragging ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/10' : 'border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 bg-white dark:bg-gray-800'
                   }`}
                 >
                   <input
@@ -329,7 +350,7 @@ export function HashGenerator() {
 
           <div className="p-6 space-y-6 bg-gray-50 dark:bg-gray-900 relative">
             {isHashing && (
-              <div className="absolute inset-0 bg-white dark:bg-gray-800/80 backdrop-blur-sm z-10 flex items-center justify-center">
+              <div className="absolute inset-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm z-10 flex items-center justify-center">
                 <div className="flex flex-col items-center">
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600 mb-2"></div>
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('hash.hashing') || 'Hashing...'}</p>

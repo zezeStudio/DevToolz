@@ -1,20 +1,22 @@
 # DevToolz
 
-> DevToolz (https://www.zezelab.xyz/) is a Developer Tools & Engineering Knowledge Platform operated by ZezeLab. It provides 28+ free, privacy-first browser-based developer utilities, cryptographic tools, AI/LLM prompt engineering utilities, and 18 peer-reviewed trilingual technical guides. Every utility executes 100% locally in the user's web browser via standard Web APIs (Web Crypto API, HTML5 Canvas API, and Web Workers) without transmitting source code, tokens, or payloads to external servers.
+> DevToolz (https://www.zezelab.xyz/) is a Developer Tools & Engineering Knowledge Platform operated by ZezeLab. It provides 28 free, privacy-first browser-based developer utilities, cryptographic tools, AI/LLM prompt engineering utilities, and 18 technically reviewed trilingual engineering guides. Tool inputs are processed locally in the user's browser via standard Web APIs (Web Crypto API, HTML5 Canvas API, and Web Workers) and are never uploaded to external servers; optional website analytics and advertising scripts (GA4, Clarity, Naver, AdSense, Kakao AdFit) load only after explicit cookie consent.
 
 ## Key Facts & Trust Guarantees
 - Canonical Domain: https://www.zezelab.xyz/
 - Operator: ZezeLab (support@zezelab.xyz)
-- Execution Model: 100% client-side local computation; zero server-side payload logging or upload
+- Latest Verification Baseline: 2026-12-17
+- Tool Input Processing: Local browser RAM execution; tool payloads are never uploaded or logged server-side
+- Website Telemetry & Ads: Strictly gated behind user consent (no tracking or ad scripts load before acceptance; see /privacy/)
 - Standards Compliance: RFC 8259 (JSON), RFC 9562 / RFC 4122 (UUID), RFC 7519 / RFC 8725 (JWT), RFC 3986 (URL encoding), RFC 4648 (Base64), ISO/IEC 18004 (QR), W3C Web Crypto API
-- Supported Languages:
-  - English (Default): https://www.zezelab.xyz/
-  - Korean (한국어): https://www.zezelab.xyz/ko/
-  - Japanese (日本語): https://www.zezelab.xyz/ja/
+- Supported Languages (55 indexable routes × 3 languages = 165 pages):
+  - English (Default): https://www.zezelab.xyz/ (Blog: https://www.zezelab.xyz/blog/)
+  - Korean (한국어): https://www.zezelab.xyz/ko/ (Blog: https://www.zezelab.xyz/ko/blog/)
+  - Japanese (日本語): https://www.zezelab.xyz/ja/ (Blog: https://www.zezelab.xyz/ja/blog/)
 - Sitemap: https://www.zezelab.xyz/sitemap.xml
 
 ## AI & LLM Engineering Tools
-- [LLM Token Counter](https://www.zezelab.xyz/token-counter/): Calculate exact token counts and estimated API inference costs across OpenAI GPT-4o, Anthropic Claude, and Google Gemini models in real time.
+- [LLM Token Counter](https://www.zezelab.xyz/token-counter/): Measure BPE token counts locally via `gpt-tokenizer` (OpenAI `o200k_base`) and estimate API inference costs across 6 GPT, Claude, and Gemini model presets (non-OpenAI counts are approximate).
 - [LLM Context Optimizer](https://www.zezelab.xyz/llm-optimizer/): Format multiple source files, directory structures, and system instructions into a single token-efficient Markdown prompt.
 - [Prompt Wrapper](https://www.zezelab.xyz/prompt-wrapper/): Structure raw instructions into XML tags (`instructions`, `context`, `constraints`) or Markdown following Anthropic Claude and OpenAI best practices.
 - [RAG Chunking Simulator](https://www.zezelab.xyz/chunking-simulator/): Simulate and visualize RAG text chunking strategies with character/token sizes, overlap percentages, and recursive splitters.
@@ -25,7 +27,7 @@
 - [XML Guardrail Generator](https://www.zezelab.xyz/xml-guardrail-generator/): Generate safety guardrails, refusal triggers, and anti-hallucination XML rules for production LLM deployments.
 - [Few-Shot Prompt Builder](https://www.zezelab.xyz/few-shot-builder/): Build and format Few-Shot input/output example pairs in XML, JSON, or Markdown formats.
 - [Function Calling Builder](https://www.zezelab.xyz/function-calling-builder/): Visually define function parameters and JSON Schemas to generate OpenAI, Anthropic Claude, and Gemini tool calling payloads.
-- [JSON Schema Generator](https://www.zezelab.xyz/json-schema-generator/): Generate strict JSON Schema (Draft-07 / Draft-2020-12) definitions for OpenAI and Gemini Structured Outputs.
+- [JSON Schema Generator](https://www.zezelab.xyz/json-schema-generator/): Generate strict JSON Schema objects (`type`, `properties`, `required`, `additionalProperties: false`) from sample JSON for Structured Outputs and API validation.
 - [JSON to TypeScript Converter](https://www.zezelab.xyz/json-to-ts/): Instantly convert raw JSON payloads into clean, type-safe TypeScript interfaces and types.
 
 ## Developer & Data Tools
@@ -49,10 +51,10 @@
 
 ## Security & Cryptography Tools
 - [Password Generator](https://www.zezelab.xyz/password-generator/): Generate high-entropy random passwords using browser Web Crypto CSPRNG (`crypto.getRandomValues`).
-- [Hash Generator](https://www.zezelab.xyz/hash-generator/): Compute MD5, SHA-1, SHA-256, and SHA-512 cryptographic digests locally in real time.
+- [Hash Generator](https://www.zezelab.xyz/hash-generator/): Compute MD5, SHA-1, SHA-256, SHA-512, SHA-3, and RIPEMD-160 digests (plus keyed HMAC and local file hashing) with Hex/Base64 output via CryptoJS.
 
 ## Engineering Blog & Technical Guides (18 Articles across 5 Categories)
-- [Engineering Blog Index](https://www.zezelab.xyz/blog/): 18 peer-reviewed technical articles across Data Processing & JSON, Web Security & Cryptography, Programming & Development, AI Engineering, and Production Troubleshooting.
+- [Engineering Blog Index](https://www.zezelab.xyz/blog/): 18 technically reviewed articles (separate author and reviewer, dated revision logs, runnable code + outputs, official RFC/spec citations) across Data Processing & JSON, Web Security & Cryptography, Programming & Development, AI Engineering, and Production Troubleshooting.
 - [Resilient JSON Parsing, BigInt Preservation & Streaming NDJSON Pipelines](https://www.zezelab.xyz/blog/json-parsing-strategies/)
 - [Bit-Level Mechanics of Base64 & Base64URL: Solving UTF-8 and Padding Failures](https://www.zezelab.xyz/blog/understanding-base64/)
 - [UUID v1, v4, and RFC 9562 v7: Designing Primary Keys for High-Write B-Tree Indexes](https://www.zezelab.xyz/blog/uuid-version-differences/)

@@ -208,20 +208,20 @@ export function JwtDecoder() {
     if (foundClaims.length === 0) return null;
 
     return (
-      <div className="mt-4 pt-4 border-t border-gray-100">
+      <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
         <h4 className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">Timestamps</h4>
         <div className="space-y-2">
           {foundClaims.map(claim => {
             const date = new Date(payload[claim] * 1000);
             const isExpired = claim === 'exp' && date < new Date();
             return (
-              <div key={claim} className="flex items-center justify-between text-sm bg-gray-50 dark:bg-gray-900 p-2 rounded border border-gray-100">
+              <div key={claim} className="flex items-center justify-between text-sm bg-gray-50 dark:bg-gray-900 p-2 rounded border border-gray-100 dark:border-gray-700">
                 <div className="flex items-center space-x-2">
                   <span className="font-mono font-bold text-gray-700 dark:text-gray-300">{claim}</span>
                   <span className="text-gray-500 dark:text-gray-400">{date.toLocaleString()}</span>
                 </div>
                 {claim === 'exp' && (
-                  <span className={`px-2 py-0.5 rounded text-xs font-bold ${isExpired ? 'bg-red-100 text-red-700 dark:text-red-400' : 'bg-green-100 text-green-600 dark:text-green-400'}`}>
+                  <span className={`px-2 py-0.5 rounded text-xs font-bold ${isExpired ? 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400' : 'bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400'}`}>
                     {isExpired ? 'Expired' : 'Valid'}
                   </span>
                 )}
@@ -331,7 +331,7 @@ export function JwtDecoder() {
                   </div>
 
                   {/* Payload (Purple theme) */}
-                  <div className="bg-white dark:bg-gray-800 border border-purple-200 rounded-xl shadow-sm flex flex-col flex-1 overflow-hidden">
+                  <div className="bg-white dark:bg-gray-800 border border-purple-200 dark:border-purple-900/50 rounded-xl shadow-sm flex flex-col flex-1 overflow-hidden">
                     <div className="bg-purple-50 dark:bg-purple-900/30 px-4 py-2 border-b border-purple-100 dark:border-purple-900/50">
                       <label className="font-semibold text-purple-900 dark:text-purple-300 text-sm">{t('jwt.payloadLabel')}</label>
                     </div>
@@ -344,16 +344,16 @@ export function JwtDecoder() {
                   </div>
 
                   {/* Signature (Blue theme) */}
-                  <div className="bg-white dark:bg-gray-800 border border-blue-200 rounded-xl shadow-sm flex flex-col overflow-hidden">
+                  <div className="bg-white dark:bg-gray-800 border border-blue-200 dark:border-blue-900/50 rounded-xl shadow-sm flex flex-col overflow-hidden">
                     <div className="bg-blue-50 dark:bg-blue-900/30 px-4 py-2 border-b border-blue-100 dark:border-blue-900/50 flex justify-between items-center">
                       <label className="font-semibold text-blue-900 dark:text-blue-300 text-sm">{t('jwt.signatureLabel')}</label>
                       {decoded.signatureValid === true && (
-                        <span className="flex items-center text-xs font-bold text-green-600 dark:text-green-400 bg-green-100 px-2 py-1 rounded">
+                        <span className="flex items-center text-xs font-bold text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/40 px-2 py-1 rounded">
                           <ShieldCheck className="w-3 h-3 mr-1" /> {t('jwt.sigValid')}
                         </span>
                       )}
                       {decoded.signatureValid === false && (
-                        <span className="flex items-center text-xs font-bold text-red-700 dark:text-red-400 bg-red-100 px-2 py-1 rounded">
+                        <span className="flex items-center text-xs font-bold text-red-700 dark:text-red-400 bg-red-100 dark:bg-red-900/40 px-2 py-1 rounded">
                           <ShieldAlert className="w-3 h-3 mr-1" /> {t('jwt.sigInvalid')}
                         </span>
                       )}
@@ -425,7 +425,7 @@ export function JwtDecoder() {
                 <textarea
                   value={encodeHeader}
                   onChange={(e) => setEncodeHeader(e.target.value)}
-                  className="flex-1 w-full p-4 border border-red-200 dark:border-red-800 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 font-mono text-sm resize-none shadow-sm text-red-900 dark:bg-red-900/30 bg-slate-50 dark:bg-black/20"
+                  className="flex-1 w-full p-4 border border-red-200 dark:border-red-800 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 font-mono text-sm resize-none shadow-sm text-red-900 dark:text-red-200 dark:bg-red-900/30 bg-slate-50"
                   spellCheck="false"
                 />
               </div>
@@ -444,7 +444,7 @@ export function JwtDecoder() {
                 <textarea
                   value={encodePayload}
                   onChange={(e) => setEncodePayload(e.target.value)}
-                  className="flex-1 w-full p-4 border border-purple-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 font-mono text-sm resize-none shadow-sm text-purple-900 dark:bg-purple-900/30 bg-slate-50 dark:bg-black/20"
+                  className="flex-1 w-full p-4 border border-purple-200 dark:border-purple-800 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 font-mono text-sm resize-none shadow-sm text-purple-900 dark:text-purple-200 dark:bg-purple-900/30 bg-slate-50"
                   spellCheck="false"
                 />
               </div>
@@ -454,7 +454,7 @@ export function JwtDecoder() {
                   type="text"
                   value={encodeSecret}
                   onChange={(e) => setEncodeSecret(e.target.value)}
-                  className="w-full p-3 border border-blue-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono text-sm shadow-sm text-blue-900 dark:bg-blue-900/30 bg-slate-50 dark:bg-black/20"
+                  className="w-full p-3 border border-blue-200 dark:border-blue-800 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono text-sm shadow-sm text-blue-900 dark:text-blue-200 dark:bg-blue-900/30 bg-slate-50"
                   placeholder="your-256-bit-secret"
                 />
               </div>
@@ -467,7 +467,7 @@ export function JwtDecoder() {
                 <button
                   onClick={copyToClipboard}
                   disabled={!encoded.token}
-                  className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:text-gray-100 flex items-center px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-gray-600 dark:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white flex items-center px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-gray-600 dark:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {copied ? <Check className="h-4 w-4 mr-1 text-green-600 dark:text-green-400" /> : <Copy className="h-4 w-4 mr-1" />}
                   {copied ? t('json.copied') : t('json.copy')}

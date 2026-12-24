@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
   Sparkles,
@@ -107,7 +107,18 @@ function GuideCard({ kicker, block }: { kicker: string; block: ToolGuideBlock })
 
 export function ToolDetailSection({ toolId }: ToolDetailSectionProps) {
   const { i18n } = useTranslation();
-  const lang = (['en', 'ko', 'ja'].includes(i18n.language) ? i18n.language : 'en') as SupportedLang;
+  const { lang: routeLang } = useParams();
+  const normalizedI18nLang = (i18n.language || 'en').toLowerCase();
+  const lang: SupportedLang =
+    routeLang === 'ko' || routeLang === 'ja'
+      ? routeLang
+      : routeLang === 'en'
+        ? 'en'
+        : normalizedI18nLang.startsWith('ko')
+          ? 'ko'
+          : normalizedI18nLang.startsWith('ja')
+            ? 'ja'
+            : 'en';
   const tool = getToolContent(toolId);
 
   if (!tool) {
@@ -300,26 +311,46 @@ export function ToolDetailSection({ toolId }: ToolDetailSectionProps) {
 
   const h = profile?.headings || labels.fallbackHeadings;
   const faqs = tool.faq[lang] || [];
-  const faqSchema = faqs.length > 0
+  const howToSteps = tool.howToUse[lang] || [];
+  const detailGraph: object[] = [];
+  if (faqs.length > 0) {
+    detailGraph.push({
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    });
+  }
+  if (howToSteps.length > 0) {
+    detailGraph.push({
+      '@type': 'HowTo',
+      name: h.howToUseTitle,
+      description: tool.meta.description[lang],
+      step: howToSteps.map((s) => ({
+        '@type': 'HowToStep',
+        position: s.step,
+        name: s.title,
+        text: s.desc,
+      })),
+    });
+  }
+  const detailSchema = detailGraph.length > 0
     ? {
         '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((item) => ({
-          '@type': 'Question',
-          name: item.q,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.a,
-          },
-        })),
+        '@graph': detailGraph,
       }
     : null;
 
   return (
     <div className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-700/80 max-w-5xl mx-auto space-y-14 pb-16 px-4">
-      {faqSchema && (
+      {detailSchema && (
         <Helmet>
-          <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+          <script type="application/ld+json">{JSON.stringify(detailSchema)}</script>
         </Helmet>
       )}
       {/* 04 · 기능 설명 (Capabilities & Applicable Scenarios) */}

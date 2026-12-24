@@ -439,7 +439,46 @@ function runRegistryConsistencyAudit() {
     }
   }
 
-  console.log(`Consistency audit passed: ${CANONICAL_TOOL_IDS.length} tools and ${blogArticlesMeta.length} blog posts verified 1:1 across registry, router, navigation, toolSeoMeta, llms.txt, methodology, and content.`);
+  // Verify governance/maintenance/methodology/seo date parity, known issues parity, and release affectedTools routes
+  const govKnownIssueIds = new Set();
+  const ledgerIssueIds = new Set(knownIssuesLedger.map(item => item.id));
+  for (const id of CANONICAL_TOOL_IDS) {
+    const gov = toolsContentMap[id].governance;
+    const maint = toolMaintenanceMap[id];
+    const meth = toolVerificationMap[id];
+    const seoRec = toolSeoMetaMap[id];
+    const maintMax = maint.lastFunctionalCheck > maint.lastDocReview ? maint.lastFunctionalCheck : maint.lastDocReview;
+    if (gov.lastModified !== maintMax) {
+      throw new Error(`Date mismatch for "${id}": governance.lastModified (${gov.lastModified}) !== max(toolMaintenance) (${maintMax})`);
+    }
+    if (gov.lastModified !== seoRec.lastVerified) {
+      throw new Error(`Date mismatch for "${id}": governance.lastModified (${gov.lastModified}) !== toolSeoMeta.lastVerified (${seoRec.lastVerified})`);
+    }
+    if (gov.lastReviewed !== meth.lastVerified) {
+      throw new Error(`Date mismatch for "${id}": governance.lastReviewed (${gov.lastReviewed}) !== toolMethodology.lastVerified (${meth.lastVerified})`);
+    }
+    for (const ki of gov.knownIssues) {
+      govKnownIssueIds.add(ki.id);
+      if (!ledgerIssueIds.has(ki.id)) {
+        throw new Error(`Known issue "${ki.id}" on tool "${id}" is missing from knownIssuesLedger in src/data/toolMaintenance.ts`);
+      }
+    }
+  }
+  for (const ledgerId of ledgerIssueIds) {
+    if (!govKnownIssueIds.has(ledgerId)) {
+      throw new Error(`Known issue "${ledgerId}" in knownIssuesLedger is missing from toolGovernance.ts`);
+    }
+  }
+  const validAffectedRoutes = new Set([...CANONICAL_TOOL_IDS, ...PUBLIC_INFO_ROUTES, 'home']);
+  for (const rel of siteReleaseHistory) {
+    for (const affected of (rel.affectedTools || [])) {
+      if (!validAffectedRoutes.has(affected)) {
+        throw new Error(`Release "${rel.date}" references invalid affectedTool route "${affected}"`);
+      }
+    }
+  }
+
+  console.log(`Consistency audit passed: ${CANONICAL_TOOL_IDS.length} tools and ${blogArticlesMeta.length} blog posts verified 1:1 across registry, router, navigation, toolSeoMeta, llms.txt, methodology, knownIssues, dates, and content.`);
 }
 
 runRegistryConsistencyAudit();
@@ -497,14 +536,43 @@ function createStaticPage(route, lang) {
   let staticHtml = '';
   let isNoindex = route === 'donate';
   let ogType = 'website';
+  let articleMetaTags = '';
 
   const organizationNode = {
     "@type": "Organization",
     "@id": `${DOMAIN}/#organization`,
     "name": "DevToolz",
+    "description": "Browser-based developer utilities, AI prompt engineering tools, and technically reviewed engineering guides operated by ZezeLab.",
     "url": `${DOMAIN}/`,
-    "logo": `${DOMAIN}/favicon.svg`,
-    "email": "support@zezelab.xyz"
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${DOMAIN}/icon-512.png`,
+      "width": 512,
+      "height": 512
+    },
+    "email": "support@zezelab.xyz",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "ZezeLab"
+    },
+    "publishingPrinciples": `${homeUrl}editorial-policy/`,
+    "correctionsPolicy": `${homeUrl}contact/`,
+    "knowsAbout": [
+      "JSON",
+      "Web Crypto API",
+      "JWT",
+      "Regular Expressions",
+      "TypeScript",
+      "LLM Prompt Engineering",
+      "RAG Chunking",
+      "Tokenization"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "support@zezelab.xyz",
+      "contactType": "technical support",
+      "availableLanguage": ["en", "ko", "ja"]
+    }
   };
 
   let pageGraph = [
@@ -515,7 +583,7 @@ function createStaticPage(route, lang) {
       "name": "DevToolz",
       "url": `${DOMAIN}/`,
       "inLanguage": langKey,
-      "description": "Free, private, and client-side online developer tools and LLM utilities.",
+      "description": "Free online developer utilities and AI prompt engineering tools processing tool inputs locally in your browser.",
       "publisher": { "@id": `${DOMAIN}/#organization` },
       "potentialAction": {
         "@type": "SearchAction",
@@ -648,6 +716,14 @@ function createStaticPage(route, lang) {
 
     ogType = 'article';
     const articleSection = articleMeta ? (articleMeta.category[langKey] || articleMeta.category.en) : undefined;
+    const articlePub = articleMeta?.date;
+    const articleMod = articleMeta?.lastReviewed || articlePub;
+    const articleTagLines = [];
+    if (articlePub) articleTagLines.push(`<meta property="article:published_time" content="${escapeAttr(articlePub)}" data-static-seo="true" />`);
+    if (articleMod) articleTagLines.push(`<meta property="article:modified_time" content="${escapeAttr(articleMod)}" data-static-seo="true" />`);
+    if (articleSection) articleTagLines.push(`<meta property="article:section" content="${escapeAttr(articleSection)}" data-static-seo="true" />`);
+    articleMetaTags = articleTagLines.length ? `\n    ${articleTagLines.join('\n    ')}` : '';
+
     const citations = articleMeta?.standards?.length
       ? articleMeta.standards.map(ref => ({
           "@type": "CreativeWork",
@@ -668,7 +744,7 @@ function createStaticPage(route, lang) {
       "inLanguage": langKey,
       ...(articleSection ? { "articleSection": articleSection } : {}),
       ...(articleMeta?.date ? { "datePublished": articleMeta.date, "dateModified": articleMeta.lastReviewed || articleMeta.date } : {}),
-      "image": `${DOMAIN}/og-image.png`,
+      "image": `${DOMAIN}/og-image.jpg`,
       "author": {
         "@type": "Person",
         "name": articleMeta?.author?.[langKey] || "DevToolz Engineering"
@@ -688,7 +764,7 @@ function createStaticPage(route, lang) {
       ja: '技術ブログ & エンジニアリングガイド | DevToolz'
     };
     const descs = {
-      en: '18 in-depth engineering articles across 5 categories: Data Processing & JSON, Web Security & Cryptography, Programming & Development, AI Engineering, and Production Troubleshooting.',
+      en: '18 technical guides across 5 tracks: Data & JSON, Web Security & Crypto, Programming, AI Engineering, and Production Troubleshooting.',
       ko: '데이터 처리 및 JSON, 웹 보안 및 암호학, 프로그래밍 및 개발, AI 엔지니어링, 실무 문제 해결 5대 카테고리로 구성된 18편의 심층 기술 아티클.',
       ja: 'データ処理とJSON、Webセキュリティと暗号技術、プログラミング・開発、AIエンジニアリング、実務トラブルシューティングの5領域・全18本の技術記事。'
     };
@@ -1042,6 +1118,13 @@ function createStaticPage(route, lang) {
       ...(toolSeo?.featureList?.[langKey] ? { "featureList": toolSeo.featureList[langKey] } : {}),
       ...(gov?.createdAt ? { "datePublished": gov.createdAt } : {}),
       ...(gov?.lastModified ? { "dateModified": gov.lastModified } : (toolSeo?.lastVerified ? { "dateModified": toolSeo.lastVerified } : {})),
+      ...(gov?.references && gov.references.length > 0 ? {
+        "citation": gov.references.map(ref => ({
+          "@type": "CreativeWork",
+          "name": `${ref.code} — ${ref.title}`,
+          "url": ref.url
+        }))
+      } : {}),
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -1060,6 +1143,21 @@ function createStaticPage(route, lang) {
             "@type": "Answer",
             "text": item.a
           }
+        }))
+      });
+    }
+
+    const howToSteps = toolData.howToUse[langKey] || toolData.howToUse.en || [];
+    if (howToSteps.length > 0) {
+      pageGraph.push({
+        "@type": "HowTo",
+        "name": h.howToUseTitle,
+        "description": pageDesc,
+        "step": howToSteps.map(s => ({
+          "@type": "HowToStep",
+          "position": s.step,
+          "name": s.title,
+          "text": s.desc
         }))
       });
     }
@@ -1240,6 +1338,7 @@ function createStaticPage(route, lang) {
       "url": currentUrl,
       "dateModified": SITE_OPERATOR.lastUpdated,
       "inLanguage": langKey,
+      "mainEntity": { "@id": `${DOMAIN}/#organization` },
       "isPartOf": { "@id": `${DOMAIN}/#website` }
     });
     const aboutBreadcrumb = buildBreadcrumbList(langKey, 'about', pageTitle);
@@ -1479,7 +1578,7 @@ function createStaticPage(route, lang) {
     const changelogCopy = {
       en: {
         pageTitle: 'Verification, Changelog & Known Issues | DevToolz',
-        metaDescription: 'Operational verification dates, feature updates, resolved runtime bugfixes, known browser limitations, and direct bug-reporting across all 28 DevToolz utilities.',
+        metaDescription: 'Verification dates, feature updates, resolved bugfixes, known browser limits, and bug reporting across all 28 DevToolz developer utilities.',
         heading: 'Operations, Verification & Release Changelog',
         subtitle: 'Every utility on DevToolz tracks its last functional verification date, technical documentation review date, recent code changes, and known browser or cryptographic boundaries.',
         releasesTitle: 'New Features, Bugfixes & Audits',
@@ -1658,15 +1757,18 @@ function createStaticPage(route, lang) {
         .join('');
 
   let newHtml = safeReplace(baseHtml, /<html lang="[^"]*">/, `<html lang="${langKey}">`);
-  newHtml = safeReplace(newHtml, /<title>.*?<\/title>/, `<title>${safeTitleHtml}</title>`);
+  newHtml = safeReplace(newHtml, /<title(?: data-static-seo="true")?>.*?<\/title>/, `<title data-static-seo="true">${safeTitleHtml}</title>`);
   newHtml = safeReplace(newHtml, /<meta name="robots" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="robots" content="${robotsContent}" data-static-seo="true" />`);
   newHtml = safeReplace(newHtml, /<meta name="description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="description" content="${safeDescAttr}" data-static-seo="true" />`);
+  newHtml = newHtml.replace(/\s*<meta property="og:locale:alternate" content="[^"]*"(?: data-static-seo="true")? \/>\n?/g, '\n');
   newHtml = safeReplace(newHtml, /<meta property="og:locale" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:locale" content="${OG_LOCALES[langKey]}" data-static-seo="true" />${altOgLocaleTags}`);
-  newHtml = safeReplace(newHtml, /<meta property="og:type" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:type" content="${ogType}" data-static-seo="true" />`);
+  newHtml = safeReplace(newHtml, /<meta property="og:type" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:type" content="${ogType}" data-static-seo="true" />${articleMetaTags}`);
   newHtml = safeReplace(newHtml, /<meta property="og:description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:description" content="${safeDescAttr}" data-static-seo="true" />`);
   newHtml = safeReplace(newHtml, /<meta name="twitter:description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="twitter:description" content="${safeDescAttr}" data-static-seo="true" />`);
   newHtml = safeReplace(newHtml, /<meta property="og:title" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:title" content="${safeTitleAttr}" data-static-seo="true" />`);
   newHtml = safeReplace(newHtml, /<meta name="twitter:title" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="twitter:title" content="${safeTitleAttr}" data-static-seo="true" />`);
+  newHtml = safeReplace(newHtml, /<meta property="og:image:alt" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:image:alt" content="${safeTitleAttr}" data-static-seo="true" />`);
+  newHtml = safeReplace(newHtml, /<meta name="twitter:image:alt" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="twitter:image:alt" content="${safeTitleAttr}" data-static-seo="true" />`);
   newHtml = safeReplace(newHtml, /<meta property="og:url" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:url" content="${currentUrl}" data-static-seo="true" />`);
 
   if (isNoindex) {
@@ -1726,13 +1828,16 @@ function create404Page() {
     </article>
   `;
   let html404 = baseHtml;
-  html404 = safeReplace(html404, /<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
+  html404 = safeReplace(html404, /<title(?: data-static-seo="true")?>.*?<\/title>/, `<title data-static-seo="true">${escapeHtml(title)}</title>`);
   html404 = safeReplace(html404, /<meta name="robots" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="robots" content="noindex, nofollow" data-static-seo="true" />`);
   html404 = safeReplace(html404, /<meta name="description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="description" content="${escapeAttr(desc)}" data-static-seo="true" />`);
+  html404 = html404.replace(/\s*<meta property="og:locale:alternate" content="[^"]*"(?: data-static-seo="true")? \/>\n?/g, '\n');
   html404 = safeReplace(html404, /<meta property="og:description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:description" content="${escapeAttr(desc)}" data-static-seo="true" />`);
   html404 = safeReplace(html404, /<meta name="twitter:description" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="twitter:description" content="${escapeAttr(desc)}" data-static-seo="true" />`);
   html404 = safeReplace(html404, /<meta property="og:title" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:title" content="${escapeAttr(title)}" data-static-seo="true" />`);
   html404 = safeReplace(html404, /<meta name="twitter:title" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="twitter:title" content="${escapeAttr(title)}" data-static-seo="true" />`);
+  html404 = safeReplace(html404, /<meta property="og:image:alt" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:image:alt" content="${escapeAttr(title)}" data-static-seo="true" />`);
+  html404 = safeReplace(html404, /<meta name="twitter:image:alt" content=".*?"(?: data-static-seo="true")? \/>/, `<meta name="twitter:image:alt" content="${escapeAttr(title)}" data-static-seo="true" />`);
   html404 = safeReplace(html404, /<meta property="og:url" content=".*?"(?: data-static-seo="true")? \/>/, `<meta property="og:url" content="${DOMAIN}/404.html" data-static-seo="true" />`);
   html404 = html404.replace(/\s*<link rel="canonical" href=".*?"(?: data-static-seo="true")? \/>\n?/g, '\n');
   html404 = html404.replace(/\s*<link rel="alternate" hreflang="[^"]*" href=".*?"(?: data-static-seo="true")? \/>\n?/g, '\n');
@@ -1783,10 +1888,13 @@ function runDistOutputVerification() {
         throw new Error(`Detected corrupted/duplicated HTML head inside #static-content in ${filePath}`);
       }
 
-      const titleMatch = html.match(/<title>(.*?)<\/title>/);
+      const titleMatch = html.match(/<title data-static-seo="true">(.*?)<\/title>/);
       const descMatch = html.match(/<meta name="description" content="(.*?)"/);
       if (!titleMatch || !descMatch) {
-        throw new Error(`Missing title or description in ${filePath}`);
+        throw new Error(`Missing data-static-seo title or description in ${filePath}`);
+      }
+      if (!html.includes('property="og:image:type"') || !html.includes('property="og:image:alt"') || !html.includes('name="twitter:image:alt"')) {
+        throw new Error(`Missing og:image:type / og:image:alt / twitter:image:alt in ${filePath}`);
       }
       const pageTitle = titleMatch[1];
       const pageDesc = descMatch[1];
@@ -1828,14 +1936,31 @@ function runDistOutputVerification() {
         const isToolRoute = CANONICAL_TOOL_ID_SET.has(route);
         const isBlogPost = route.startsWith('blog/');
 
-        if (isToolRoute && (!types.includes('SoftwareApplication') || !types.includes('FAQPage') || !types.includes('BreadcrumbList'))) {
-          throw new Error(`Tool page ${filePath} missing SoftwareApplication/FAQPage/BreadcrumbList: [${types.join(', ')}]`);
+        if (isToolRoute && (!types.includes('SoftwareApplication') || !types.includes('FAQPage') || !types.includes('HowTo') || !types.includes('BreadcrumbList'))) {
+          throw new Error(`Tool page ${filePath} missing SoftwareApplication/FAQPage/HowTo/BreadcrumbList: [${types.join(', ')}]`);
+        }
+        if (isToolRoute) {
+          const appNode = graph.find(n => n['@type'] === 'SoftwareApplication');
+          if (!appNode || !Array.isArray(appNode.citation) || appNode.citation.length === 0) {
+            throw new Error(`Tool page ${filePath} missing SoftwareApplication.citation references`);
+          }
+          const howToNode = graph.find(n => n['@type'] === 'HowTo');
+          if (!howToNode || !Array.isArray(howToNode.step) || howToNode.step.length === 0) {
+            throw new Error(`Tool page ${filePath} missing HowTo steps`);
+          }
         }
         if (!isToolRoute && types.includes('SoftwareApplication')) {
           throw new Error(`Non-tool page ${filePath} must not emit SoftwareApplication: [${types.join(', ')}]`);
         }
         if (isBlogPost && (!types.includes('Article') || !types.includes('BreadcrumbList'))) {
           throw new Error(`Blog post ${filePath} missing Article/BreadcrumbList: [${types.join(', ')}]`);
+        }
+        if (isBlogPost && !html.includes('property="article:published_time"')) {
+          throw new Error(`Blog post ${filePath} missing article:published_time`);
+        }
+        const orgNode = graph.find(n => n['@type'] === 'Organization');
+        if (!orgNode || !orgNode.logo || typeof orgNode.logo !== 'object' || !String(orgNode.logo.url || '').endsWith('.png')) {
+          throw new Error(`Organization.logo must be a raster PNG ImageObject in ${filePath}`);
         }
       }
 

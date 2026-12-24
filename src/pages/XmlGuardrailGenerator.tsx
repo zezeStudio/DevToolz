@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { ToolDetailSection } from '../components/ToolDetailSection';
 import { FileCode2, Copy, CheckCircle2, AlertTriangle, Lightbulb, Info, RefreshCw, Trash2, HelpCircle } from 'lucide-react';
@@ -9,6 +10,7 @@ import { useActiveToolUsage } from '../hooks/useToolUsage';
 
 export function XmlGuardrailGenerator() {
   const { t, i18n } = useTranslation();
+  const { lang: routeLang } = useParams();
   const [taskDescription, setTaskDescription] = useState('');
   const [outputFormat, setOutputFormat] = useState('');
   const [constraints, setConstraints] = useState('');
@@ -55,32 +57,38 @@ export function XmlGuardrailGenerator() {
     setExampleOutput('');
   };
 
+  const escapeXml = (str: string) =>
+    str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  const escapeCdata = (str: string) =>
+    str.replace(/\]\]>/g, ']]]]><![CDATA[>');
+
   const generateXml = () => {
     return `<system_prompt>
 ${taskDescription.trim() ? `  <task>
-    ${taskDescription}
+    ${escapeXml(taskDescription)}
   </task>
 ` : ''}
 ${constraints.trim() ? `  <rules>
-${constraints.split('\n').filter(r => r.trim() !== '').map(r => `    <rule>${r}</rule>`).join('\n')}
+${constraints.split('\n').filter(r => r.trim() !== '').map(r => `    <rule>${escapeXml(r)}</rule>`).join('\n')}
   </rules>
 ` : ''}
 ${outputFormat.trim() ? `  <output_format>
     Please provide the output matching the structure below:
     <![CDATA[
-${outputFormat}
+${escapeCdata(outputFormat)}
     ]]>
   </output_format>
 ` : ''}
 ${(exampleInput.trim() || exampleOutput.trim()) ? `  <example>
 ${exampleInput.trim() ? `    <input>
       <![CDATA[
-${exampleInput}
+${escapeCdata(exampleInput)}
       ]]>
     </input>` : ''}
 ${exampleOutput.trim() ? `    <output>
       <![CDATA[
-${exampleOutput}
+${escapeCdata(exampleOutput)}
       ]]>
     </output>` : ''}
   </example>
@@ -128,12 +136,14 @@ ${exampleOutput}
   const lang = i18n.language.startsWith('ko') ? 'ko' : i18n.language.startsWith('ja') ? 'ja' : 'en';
   const currentGuide = guideText[lang as 'ko'|'en'|'ja'];
 
+  const currentLang = routeLang || lang;
+
   return (
     <>
       <SEO 
         title={t('xmlGuardrail.pageTitle') || 'XML Guardrail Generator | DevToolz'}
         description={t('xmlGuardrail.subtitle') || 'Instantly generate Claude/GPT-optimized XML system prompts.'}
-        url={`/${i18n.language}/xml-guardrail-generator`}
+        url={currentLang === 'en' ? '/xml-guardrail-generator' : `/${currentLang}/xml-guardrail-generator`}
       />
       
       <div className="max-w-7xl mx-auto">

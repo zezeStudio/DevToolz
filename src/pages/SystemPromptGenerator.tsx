@@ -39,7 +39,7 @@ export function SystemPromptGenerator() {
       const isLast = index === validFields.length - 1;
       const safeKey = JSON.stringify(f.key);
       const descPart = f.description ? ` ${f.description}` : '';
-      jsonLines.push(`  ${safeKey}: "<${f.type}>${descPart}"${isLast ? '' : ','}`);
+      jsonLines.push(`  ${safeKey}: ${JSON.stringify(`<${f.type}>${descPart}`)}${isLast ? '' : ','}`);
     });
     jsonLines.push('}');
 

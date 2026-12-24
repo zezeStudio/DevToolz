@@ -47,7 +47,7 @@ export const toolMaintenanceRecords: ToolMaintenanceRecord[] = [
     name: { en: 'JSON Formatter & Validator', ko: 'JSON 포매터 & 문법 검사기', ja: 'JSON整形・検証ツール' },
     category: 'developer',
     lastFunctionalCheck: '2026-12-12',
-    lastDocReview: '2026-12-12',
+    lastDocReview: '2026-12-13',
     verificationScope: {
       en: 'Verified Web Worker parsing, jsonrepair recovery, YAML/CSV conversion, and line/column error reporting against RFC 8259.',
       ko: 'RFC 8259 기준으로 Web Worker 파싱, jsonrepair 복구, YAML/CSV 변환 및 오류 줄·열 위치 계산을 점검했습니다.',
@@ -93,7 +93,7 @@ export const toolMaintenanceRecords: ToolMaintenanceRecord[] = [
     name: { en: 'URL Encoder & Decoder', ko: 'URL 인코더 & 디코더', ja: 'URLエンコード・デコード' },
     category: 'developer',
     lastFunctionalCheck: '2026-12-12',
-    lastDocReview: '2026-12-12',
+    lastDocReview: '2026-12-13',
     verificationScope: {
       en: 'Verified encodeURIComponent vs encodeURI handling of reserved delimiters (?, &, =, /) and malformed % sequences.',
       ko: '예약 문자(?, &, =, /) 구분 기준(encodeURIComponent/encodeURI) 및 잘못된 % 시퀀스 예외 처리를 점검했습니다.',
@@ -116,7 +116,7 @@ export const toolMaintenanceRecords: ToolMaintenanceRecord[] = [
     name: { en: 'JWT Decoder & Claims Inspector', ko: 'JWT 디코더 & 클레임 분석기', ja: 'JWTデコーダー・クレーム検証' },
     category: 'developer',
     lastFunctionalCheck: '2026-12-12',
-    lastDocReview: '2026-12-12',
+    lastDocReview: '2026-12-13',
     verificationScope: {
       en: 'Verified UTF-8 Base64URL claim decoding via TextDecoder, HS256/384/512 local HMAC verification, and exp/iat/nbf timestamp rendering.',
       ko: 'TextDecoder 기반 UTF-8 클레임 디코딩, HS256/384/512 로컬 HMAC 서명 검증 및 exp/iat/nbf 시간 표시를 점검했습니다.',
@@ -231,7 +231,7 @@ export const toolMaintenanceRecords: ToolMaintenanceRecord[] = [
     name: { en: 'Strong Password Generator', ko: '안전한 비밀번호 생성기', ja: '強力なパスワード自動生成' },
     category: 'security',
     lastFunctionalCheck: '2026-12-12',
-    lastDocReview: '2026-12-12',
+    lastDocReview: '2026-12-13',
     verificationScope: {
       en: 'Verified window.crypto.getRandomValues unbiased modulo sampling, passphrase entropy, and zero localStorage persistence.',
       ko: 'window.crypto.getRandomValues 편향 제거 난수 샘플링, 패스프레이즈 엔트로피 및 저장소 미기록을 검증했습니다.',
@@ -346,7 +346,7 @@ export const toolMaintenanceRecords: ToolMaintenanceRecord[] = [
     name: { en: 'QR Code Generator', ko: 'QR 코드 생성기', ja: 'QRコード作成ツール' },
     category: 'design',
     lastFunctionalCheck: '2026-12-12',
-    lastDocReview: '2026-12-12',
+    lastDocReview: '2026-12-17',
     verificationScope: {
       en: 'Verified Reed-Solomon L/M/Q/H error correction rendering, Wi-Fi/vCard payload formatting, and PNG/SVG export.',
       ko: 'Reed-Solomon L/M/Q/H 오류 정정 단계, Wi-Fi/vCard 포맷 및 PNG/SVG 내보내기를 점검했습니다.',
@@ -392,7 +392,7 @@ export const toolMaintenanceRecords: ToolMaintenanceRecord[] = [
     name: { en: 'Function Calling Payload Builder', ko: '함수 호출 페이로드 빌더', ja: 'Function Calling ペイロードビルダー' },
     category: 'ai',
     lastFunctionalCheck: '2026-12-12',
-    lastDocReview: '2026-12-12',
+    lastDocReview: '2026-12-13',
     verificationScope: {
       en: 'Verified OpenAI tools[], Anthropic input_schema, and Gemini functionDeclarations JSON schema generation.',
       ko: 'OpenAI tools[], Anthropic input_schema, Gemini functionDeclarations JSON 스키마 생성을 점검했습니다.',
@@ -461,7 +461,7 @@ export const toolMaintenanceRecords: ToolMaintenanceRecord[] = [
     name: { en: 'AI Token Counter & Cost Calculator', ko: 'AI 토큰 계산기 및 비용 예측기', ja: 'AIトークン計算機・コスト見積もり' },
     category: 'ai',
     lastFunctionalCheck: '2026-12-12',
-    lastDocReview: '2026-12-12',
+    lastDocReview: '2026-12-13',
     verificationScope: {
       en: 'Verified client-bundled gpt-tokenizer BPE counting and 1,000-request USD projection arithmetic.',
       ko: '클라이언트 내장 gpt-tokenizer BPE 토큰 계산 및 1,000건 호출 기준 USD 예상 비용 산출을 점검했습니다.',
@@ -530,7 +530,7 @@ export const toolMaintenanceRecords: ToolMaintenanceRecord[] = [
     name: { en: 'RAG Text Chunking Simulator', ko: 'RAG 텍스트 청킹 시뮬레이터', ja: 'RAG テキストチャンキングシミュレーター' },
     category: 'ai',
     lastFunctionalCheck: '2026-12-12',
-    lastDocReview: '2026-12-12',
+    lastDocReview: '2026-12-13',
     verificationScope: {
       en: 'Verified chunk size, overlap window stepping, and visual boundary highlight calculation.',
       ko: '청크 크기, 오버랩 윈도우 슬라이딩 및 경계 시각화 하이라이트 계산을 검증했습니다.',
@@ -954,6 +954,94 @@ export const knownIssuesLedger: KnownIssueLedgerEntry[] = [
       en: 'Intentional security boundary documented in Terms of Service and JWT technical guide.',
       ko: '이용약관 및 JWT 기술 가이드에 명시된 의도된 보안 경계입니다.',
       ja: '利用規約およびJWT技術ガイドに明記された設計上のセキュリティ境界です。',
+    },
+  },
+  {
+    id: 'KI-JSON-01',
+    toolId: 'json-formatter',
+    toolLabel: { en: 'JSON Formatter', ko: 'JSON 포매터', ja: 'JSON整形ツール' },
+    status: 'limitation',
+    reportedOrFoundDate: '2026-09-18',
+    title: {
+      en: 'IEEE 754 precision loss above Number.MAX_SAFE_INTEGER (2^53 - 1)',
+      ko: 'Number.MAX_SAFE_INTEGER(2^53 - 1) 초과 64비트 정수 정밀도 손실',
+      ja: 'Number.MAX_SAFE_INTEGER (2^53 - 1) を超える整数の精度丸め',
+    },
+    detail: {
+      en: 'Native browser JSON.parse stores all numbers as IEEE 754 double-precision floats, so 19-digit Snowflake IDs or int64 database keys can lose precision.',
+      ko: '브라우저 표준 JSON.parse는 모든 숫자를 IEEE 754 배정밀도 부동소수점으로 변환하므로 19자리 Snowflake ID 등은 정밀도가 손실될 수 있습니다.',
+      ja: '標準JSON.parseは数値をIEEE 754倍精度浮動小数点として扱うため、19桁のSnowflake ID等は精度が失われます。',
+    },
+    resolution: {
+      en: 'Known JS runtime boundary: serialize 64-bit integer IDs as quoted JSON strings before parsing.',
+      ko: 'JavaScript 런타임 표준 한계입니다. 64비트 정수 ID는 문자열로 직렬화하여 전달하세요.',
+      ja: 'JavaScript標準仕様の制約です。64bit整数IDは文字列として受け渡してください。',
+    },
+  },
+  {
+    id: 'KI-HASH-01',
+    toolId: 'hash-generator',
+    toolLabel: { en: 'Hash Generator', ko: '해시 생성기', ja: 'ハッシュ生成ツール' },
+    status: 'limitation',
+    reportedOrFoundDate: '2026-05-10',
+    title: {
+      en: 'MD5 & SHA-1 retained for legacy checksum verification only',
+      ko: 'MD5·SHA-1은 레거시 파일 체크섬 확인 전용 (비밀번호 저장 부적합)',
+      ja: 'MD5およびSHA-1はレガシーチェックサム確認専用（パスワード用途非推奨）',
+    },
+    detail: {
+      en: 'Both MD5 and SHA-1 are vulnerable to practical collision attacks and must not be used for digital signatures or password hashing.',
+      ko: 'MD5와 SHA-1은 충돌 취약점이 알려져 있어 전자서명이나 비밀번호 저장 용도로 사용하면 안 됩니다.',
+      ja: 'MD5およびSHA-1は衝突攻撃に脆弱なため、電子署名やパスワード保護には使用できません。',
+    },
+    resolution: {
+      en: 'Use SHA-256/512 for integrity digests and salted Argon2id/scrypt/bcrypt for password storage.',
+      ko: '무결성 검증에는 SHA-256 이상, 비밀번호 저장에는 반드시 솔트와 Argon2id/bcrypt 등 KDF를 사용하세요.',
+      ja: '改ざん検知にはSHA-256以上、パスワード保護には必ずArgon2id/bcrypt等のKDFをご利用ください。',
+    },
+  },
+  {
+    id: 'KI-IMG-01',
+    toolId: 'image-compressor',
+    toolLabel: { en: 'Image Compressor', ko: '이미지 압축기', ja: '画像圧縮ツール' },
+    status: 'limitation',
+    reportedOrFoundDate: '2026-05-10',
+    title: {
+      en: 'Animated GIF/WebP inputs flatten to a single still frame on Canvas re-encoding',
+      ko: 'HTML5 Canvas 재인코딩 특성상 애니메이션 GIF/WebP는 첫 프레임 정지 이미지로 변환됨',
+      ja: 'HTML5 Canvas再描画の仕様によりアニメーションGIF/WebPは静止画として出力されます',
+    },
+    detail: {
+      en: 'Re-drawing source images onto an HTML5 2D Canvas encodes only the initial frame and discards multi-frame animation timelines and EXIF tags.',
+      ko: 'HTML5 2D Canvas에 다시 그리는 방식으로 재인코딩하므로 다중 프레임 애니메이션과 EXIF 메타데이터가 제거됩니다.',
+      ja: 'HTML5 2D Canvasへ再描画して出力するため、複数フレームアニメーションとEXIF情報が失われます。',
+    },
+    resolution: {
+      en: 'EXIF GPS/camera metadata stripping is intentional for privacy; keep animated GIF/WebP files outside Canvas compression.',
+      ko: 'EXIF 위치·카메라 메타데이터 제거는 개인정보 보호를 위한 의도된 동작입니다. 움직이는 이미지는 원본을 유지하세요.',
+      ja: 'EXIF位置情報の削除はプライバシー保護仕様です。アニメーション画像はそのまま保存してください。',
+    },
+  },
+  {
+    id: 'KI-TOK-01',
+    toolId: 'token-counter',
+    toolLabel: { en: 'Token Counter', ko: '토큰 계산기', ja: 'トークン計算機' },
+    status: 'limitation',
+    reportedOrFoundDate: '2026-12-12',
+    title: {
+      en: 'Uses OpenAI BPE locally; Claude/Gemini counts & USD table rates are approximations',
+      ko: 'OpenAI BPE 로컬 계산 기반이므로 Claude·Gemini 토큰 수와 요금 표는 근사치입니다',
+      ja: 'OpenAI BPEローカル計算のためClaude・Geminiのトークン数と料金表は参考概算値です',
+    },
+    detail: {
+      en: 'Client-side counting executes gpt-tokenizer locally with zero API calls; non-OpenAI models use distinct tokenizers and vendor pricing tables change over time.',
+      ko: '외부 API 호출 없이 내장 gpt-tokenizer로 계산하므로 타사 토크나이저와 차이가 날 수 있으며 모델 요금표는 변동될 수 있습니다.',
+      ja: '外部API通信ゼロで内蔵gpt-tokenizerを実行するため、他社トークナイザーとの差分や料金改定の可能性があります。',
+    },
+    resolution: {
+      en: 'Check vendor count_tokens API endpoints before committing exact production billing budgets.',
+      ko: '정확한 과금·한도 산정이 필요한 경우 각 모델 프로바이더의 공식 count_tokens API로 교차 확인하세요.',
+      ja: '正確な請求見積りには各プロバイダー公式のcount_tokens APIの併用を推奨します。',
     },
   },
 ];

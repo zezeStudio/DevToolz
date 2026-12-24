@@ -7,18 +7,36 @@ import { cn } from "../lib/utils";
 import { ToolDetailSection } from '../components/ToolDetailSection';
 import { useActiveToolUsage } from '../hooks/useToolUsage';
 
+function parseJsonWithUnionFallback(jsonString: string): any {
+  try {
+    return JSON.parse(jsonString);
+  } catch {
+    let sanitizedInput = jsonString.replace(/:\s*"([^"]+)"\s*\|\s*[^\n,]+/g, ': "$1"');
+    sanitizedInput = sanitizedInput.replace(/:\s*([0-9]+)\s*\|\s*[^\n,]+/g, ': $1');
+    return JSON.parse(sanitizedInput);
+  }
+}
+
+function toSafeIdentifier(raw: string, fallback: string = "Root"): string {
+  const cleaned = raw
+    .trim()
+    .replace(/[^a-zA-Z0-9_$\s-]+/g, " ")
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
+  if (!cleaned) return fallback;
+  return /^[0-9]/.test(cleaned) ? `_${cleaned}` : cleaned;
+}
+
 function generateTypeScriptInterfaces(
   jsonString: string,
   rootName: string = "Root",
 ): string {
   try {
-    let sanitizedInput = jsonString.replace(/:\s*"([^"]+)"\s*\|\s*[^\n,]+/g, ': "$1"');
-    // Also strip union primitive numbers if any
-    sanitizedInput = sanitizedInput.replace(/:\s*([0-9]+)\s*\|\s*[^\n,]+/g, ': $1');
-
-    const obj = JSON.parse(sanitizedInput);
+    const obj = parseJsonWithUnionFallback(jsonString);
+    const safeRootName = toSafeIdentifier(rootName, "Root");
     let interfaces: Record<string, string[]> = {};
-    let currentInterfaceName = rootName;
 
     function getType(val: any, arrayName: string): string {
       if (val === null) return "any | null";
@@ -28,8 +46,7 @@ function generateTypeScriptInterfaces(
         return `${type.includes("|") ? `(${type})` : type}[]`;
       }
       if (typeof val === "object") {
-        const interfaceName =
-          arrayName.charAt(0).toUpperCase() + arrayName.slice(1);
+        const interfaceName = toSafeIdentifier(arrayName, "Item");
         parseObject(val, interfaceName);
         return interfaceName;
       }
@@ -44,17 +61,17 @@ function generateTypeScriptInterfaces(
         // Check if key is valid identifier
         const safeKey = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key)
           ? key
-          : `"${key}"`;
+          : JSON.stringify(key);
         fields.push(`  ${safeKey}: ${type};`);
       }
       interfaces[name] = fields;
     }
 
     if (typeof obj !== "object" || obj === null || Array.isArray(obj)) {
-      return `type ${rootName} = ${getType(obj, rootName)};`;
+      return `type ${safeRootName} = ${getType(obj, safeRootName)};`;
     }
 
-    parseObject(obj, rootName);
+    parseObject(obj, safeRootName);
 
     let output = "";
     for (const [name, fields] of Object.entries(interfaces)) {
@@ -87,12 +104,9 @@ export function JsonToTsConverter() {
       return;
     }
     try {
-      let sanitizedInput = jsonInput.replace(/:\s*"([^"]+)"\s*\|\s*[^\n,]+/g, ': "$1"');
-      sanitizedInput = sanitizedInput.replace(/:\s*([0-9]+)\s*\|\s*[^\n,]+/g, ': $1');
-
-      JSON.parse(sanitizedInput);
+      parseJsonWithUnionFallback(jsonInput);
       const result = generateTypeScriptInterfaces(
-        sanitizedInput,
+        jsonInput,
         interfaceName || "Root",
       );
       setTsOutput(result);
@@ -166,9 +180,9 @@ export function JsonToTsConverter() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6 h-[500px]">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6 lg:h-[500px]">
         {/* Input Section */}
-        <div className="flex flex-col h-full bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div className="flex flex-col h-full min-h-[300px] bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
           <div className="bg-slate-50 dark:bg-slate-900/50 px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
             <div className="flex items-center space-x-3 w-full">
               <span className="font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">
@@ -220,7 +234,7 @@ export function JsonToTsConverter() {
         </div>
 
         {/* Output Section */}
-        <div className="flex flex-col h-full bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div className="flex flex-col h-full min-h-[300px] bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
           <div className="bg-slate-50 dark:bg-slate-900/50 px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
             <span className="font-semibold text-slate-700 dark:text-slate-200">
               TypeScript Interfaces

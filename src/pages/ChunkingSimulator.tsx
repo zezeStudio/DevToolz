@@ -87,6 +87,11 @@ export function ChunkingSimulator() {
                 <input type="number" min="0" value={overlap} onChange={e => setOverlap(parseInt(e.target.value) || 0)} className="w-full p-2 border border-slate-200 dark:border-white/[0.06] rounded dark:bg-black/20 bg-slate-50 dark:bg-slate-900 focus:ring-2 focus:ring-emerald-500/50" />
               </div>
             </div>
+            {overlap >= chunkSize && (
+              <p role="alert" className="mt-3 text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-lg px-3 py-2">
+                Overlap size must be smaller than chunk size; only one chunk is emitted to avoid an infinite loop.
+              </p>
+            )}
           </div>
 
           <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex-1">

@@ -247,6 +247,11 @@ export function PasswordGenerator() {
 
   const calculateEntropy = (pass: string) => {
     if (!pass) return 0;
+    if (mode === 'passphrase') {
+      const wordCount = Math.max(3, Math.floor(length / 5));
+      const numberBits = passphraseIncludeNumber ? Math.log2(100) : 0;
+      return Math.floor(wordCount * Math.log2(WORDLIST.length) + numberBits);
+    }
     let poolSize = 0;
     if (/[a-z]/.test(pass)) poolSize += 26;
     if (/[A-Z]/.test(pass)) poolSize += 26;
@@ -567,7 +572,7 @@ export function PasswordGenerator() {
 
             <div className="relative overflow-hidden bg-slate-900 dark:bg-slate-950 border border-slate-800 rounded-3xl p-8 ">
               <div className="absolute -right-8 -top-8 w-32 h-32 bg-white dark:bg-slate-800/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
-              <h3 className="text-xl font-black mb-4 flex items-center">
+              <h3 className="text-xl font-black text-white mb-4 flex items-center">
                 <Info className="h-6 w-6 mr-2" />
                 {t('pass.help.title')}
               </h3>

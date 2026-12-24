@@ -353,7 +353,7 @@ export function RegexTester() {
               />
               <div
                 ref={highlightOverlayRef}
-                className="absolute inset-0 p-3 md:p-4 whitespace-pre-wrap break-words pointer-events-none overflow-auto text-slate-900 dark:text-slate-300"
+                className="absolute inset-0 p-3 md:p-4 border-2 border-transparent whitespace-pre-wrap break-words pointer-events-none overflow-auto text-slate-900 dark:text-slate-300"
                 style={{ lineHeight: '1.625' }}
               >
                 {highlightedText}

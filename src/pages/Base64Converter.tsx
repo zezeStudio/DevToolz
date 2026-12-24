@@ -29,11 +29,13 @@ export function Base64Converter() {
       return;
     }
     try {
-      let encoded = btoa(encodeURIComponent(textToEncode).replace(/%([0-9A-F]{2})/g,
-        function toSolidBytes(match, p1) {
-          return String.fromCharCode(Number('0x' + p1));
-        }));
-      
+      const bytes = new TextEncoder().encode(textToEncode);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      let encoded = btoa(binary);
+
       if (isUrlSafe) {
         encoded = encoded.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       }
@@ -56,23 +58,30 @@ export function Base64Converter() {
       return;
     }
     try {
-      let base64Str = textToDecode;
-      
-      base64Str = base64Str.replace(/-/g, '+').replace(/_/g, '/');
-      while (base64Str.length % 4) {
-        base64Str += '=';
-      }
+      let base64Str = textToDecode.trim();
 
       if (base64Str.startsWith('data:')) {
-        const parts = base64Str.split(',');
-        if (parts.length === 2) {
-          base64Str = parts[1];
+        const commaIdx = base64Str.indexOf(',');
+        if (commaIdx !== -1) {
+          base64Str = base64Str.slice(commaIdx + 1);
         }
       }
 
-      const decoded = decodeURIComponent(atob(base64Str).split('').map(function (c) {
-        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-      }).join(''));
+      base64Str = base64Str.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+      const remainder = base64Str.length % 4;
+      if (remainder === 1) {
+        throw new Error('Invalid Base64 length');
+      }
+      if (remainder > 0) {
+        base64Str += '='.repeat(4 - remainder);
+      }
+
+      const binary = atob(base64Str);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const decoded = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
       
       setOutput(decoded);
       setError(null);
@@ -132,7 +141,7 @@ export function Base64Converter() {
       const result = event.target?.result as string;
       setInput(result);
       if (isLiveMode) {
-        setLastAction('encode');
+        setLastAction('decode');
       }
     };
     reader.readAsDataURL(file);
@@ -201,12 +210,7 @@ export function Base64Converter() {
                   type="checkbox" 
                   className="sr-only" 
                   checked={isUrlSafe}
-                  onChange={() => {
-                    setIsUrlSafe(!isUrlSafe);
-                    if (isLiveMode && input) {
-                      lastAction === 'encode' ? handleEncode(input) : handleDecode(input);
-                    }
-                  }}
+                  onChange={() => setIsUrlSafe(prev => !prev)}
                 />
                 <div className={`block w-10 h-5 sm:w-11 sm:h-6 rounded-full transition-colors ${isUrlSafe ? 'bg-emerald-500' : 'bg-gray-300 dark:bg-gray-600'}`}></div>
                 <div className={`absolute left-1 top-1 bg-white dark:bg-gray-800 w-3 h-3 sm:w-4 sm:h-4 rounded-full transition-transform ${isUrlSafe ? 'transform translate-x-5' : ''}`}></div>

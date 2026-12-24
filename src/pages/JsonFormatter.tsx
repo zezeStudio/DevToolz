@@ -37,6 +37,7 @@ export function JsonFormatter() {
   }, []);
   const [history, setHistory] = useState<string[]>([]);
   const [output, setOutput] = useState('');
+  const [outputFormat, setOutputFormat] = useState<'json' | 'yaml' | 'ts'>('json');
   const [error, setError] = useState<string | null>(null);
   const [errorLine, setErrorLine] = useState<number | null>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -98,18 +99,59 @@ export function JsonFormatter() {
     }
     return null;
   };
-  const formatJson = () => {
+  const runJsonWorker = async (type: 'format' | 'minify' | 'validate' | 'sort', payload: string) => {
+    if (workerRef.current) {
+      return processInWorker(type, payload);
+    }
+    const parsed = JSON.parse(payload);
+    if (type === 'format') return JSON.stringify(parsed, null, 2);
+    if (type === 'minify') return JSON.stringify(parsed);
+    if (type === 'validate') return parsed;
+    const sortObj = (obj: any): any => {
+      if (obj === null || typeof obj !== 'object') return obj;
+      if (Array.isArray(obj)) return obj.map(sortObj);
+      return Object.keys(obj).sort().reduce((acc: any, key) => {
+        acc[key] = sortObj(obj[key]);
+        return acc;
+      }, {});
+    };
+    return JSON.stringify(sortObj(parsed), null, 2);
+  };
+
+  const offerAutoFix = (
+    rawInput: string,
+    onRepair: (parsedRepaired: any) => void
+  ) => {
+    try {
+      const repaired = jsonrepair(rawInput);
+      if (repaired !== rawInput) {
+        const parsedRepaired = JSON.parse(repaired);
+        setPendingAction(() => () => {
+          onRepair(parsedRepaired);
+        });
+        setShowAutoFixDialog(true);
+      }
+    } catch {
+      // If repair also fails, just show the original error
+    }
+  };
+
+  const formatJson = async () => {
     if (!input.trim()) {
       setOutput('');
+      setOutputFormat('json');
       setError(null);
-    setErrorLine(null);
-    setIsValid(null);
+      setErrorLine(null);
+      setIsValid(null);
       return;
     }
+    setIsProcessing(true);
     try {
-      const parsed = JSON.parse(input);
-      setOutput(JSON.stringify(parsed, null, 2));
+      const formatted = await runJsonWorker('format', input);
+      setOutput(formatted);
+      setOutputFormat('json');
       setError(null);
+      setErrorLine(null);
       setIsValid(true);
       incrementToolUsage('json-formatter', { minIntervalMs: 800 });
     } catch (err) {
@@ -117,34 +159,30 @@ export function JsonFormatter() {
       setError(errorMessage);
       setErrorLine(getErrorLine(errorMessage, input));
       setIsValid(false);
-      
-      // Check if it can be repaired
-      try {
-        const repaired = jsonrepair(input);
-        if (repaired !== input) {
-          setPendingAction(() => () => {
-            const parsedRepaired = JSON.parse(repaired);
-            const formatted = JSON.stringify(parsedRepaired, null, 2);
-            saveToHistory(input);
-            setInput(formatted);
-            setOutput(formatted);
-            setError(null);
-            setIsValid(true);
-          });
-          setShowAutoFixDialog(true);
-        }
-      } catch {
-        // If repair also fails, just show the original error
-      }
+      offerAutoFix(input, (parsedRepaired) => {
+        const formatted = JSON.stringify(parsedRepaired, null, 2);
+        saveToHistory(input);
+        setInput(formatted);
+        setOutput(formatted);
+        setOutputFormat('json');
+        setError(null);
+        setErrorLine(null);
+        setIsValid(true);
+      });
+    } finally {
+      setIsProcessing(false);
     }
   };
 
-  const minifyJson = () => {
+  const minifyJson = async () => {
     if (!input.trim()) return;
+    setIsProcessing(true);
     try {
-      const parsed = JSON.parse(input);
-      setOutput(JSON.stringify(parsed));
+      const minified = await runJsonWorker('minify', input);
+      setOutput(minified);
+      setOutputFormat('json');
       setError(null);
+      setErrorLine(null);
       setIsValid(true);
       incrementToolUsage('json-formatter', { minIntervalMs: 800 });
     } catch (err) {
@@ -152,61 +190,51 @@ export function JsonFormatter() {
       setError(errorMessage);
       setErrorLine(getErrorLine(errorMessage, input));
       setIsValid(false);
-
-      try {
-        const repaired = jsonrepair(input);
-        if (repaired !== input) {
-          setPendingAction(() => () => {
-            const parsedRepaired = JSON.parse(repaired);
-            const minified = JSON.stringify(parsedRepaired);
-            saveToHistory(input);
-            setInput(JSON.stringify(parsedRepaired, null, 2));
-            setOutput(minified);
-            setError(null);
-            setIsValid(true);
-          });
-          setShowAutoFixDialog(true);
-        }
-      } catch {
-        // Ignore
-      }
+      offerAutoFix(input, (parsedRepaired) => {
+        const minified = JSON.stringify(parsedRepaired);
+        saveToHistory(input);
+        setInput(JSON.stringify(parsedRepaired, null, 2));
+        setOutput(minified);
+        setOutputFormat('json');
+        setError(null);
+        setErrorLine(null);
+        setIsValid(true);
+      });
+    } finally {
+      setIsProcessing(false);
     }
   };
 
-  const validateJson = () => {
+  const validateJson = async () => {
     if (!input.trim()) {
       setIsValid(null);
       setError(null);
+      setErrorLine(null);
       return;
     }
+    setIsProcessing(true);
     try {
-      JSON.parse(input);
+      await runJsonWorker('validate', input);
       setIsValid(true);
       setError(null);
+      setErrorLine(null);
     } catch (err) {
       const errorMessage = (err as Error).message;
       setIsValid(false);
       setError(errorMessage);
       setErrorLine(getErrorLine(errorMessage, input));
-
-      // Check if it can be repaired
-      try {
-        const repaired = jsonrepair(input);
-        if (repaired !== input) {
-          setPendingAction(() => () => {
-            const parsedRepaired = JSON.parse(repaired);
-            const formatted = JSON.stringify(parsedRepaired, null, 2);
-            saveToHistory(input);
-            setInput(formatted);
-            setOutput(formatted);
-            setError(null);
-            setIsValid(true);
-          });
-          setShowAutoFixDialog(true);
-        }
-      } catch {
-        // Ignore
-      }
+      offerAutoFix(input, (parsedRepaired) => {
+        const formatted = JSON.stringify(parsedRepaired, null, 2);
+        saveToHistory(input);
+        setInput(formatted);
+        setOutput(formatted);
+        setOutputFormat('json');
+        setError(null);
+        setErrorLine(null);
+        setIsValid(true);
+      });
+    } finally {
+      setIsProcessing(false);
     }
   };
 
@@ -236,6 +264,7 @@ export function JsonFormatter() {
       const parsed = JSON.parse(input);
       const yamlString = yaml.dump(parsed);
       setOutput(yamlString);
+      setOutputFormat('yaml');
       setError(null);
       setIsValid(true);
       setViewMode('text');
@@ -245,24 +274,16 @@ export function JsonFormatter() {
       setErrorLine(getErrorLine(errorMessage, input));
       setIsValid(false);
 
-      try {
-        const repaired = jsonrepair(input);
-        if (repaired !== input) {
-          setPendingAction(() => () => {
-            const parsedRepaired = JSON.parse(repaired);
-            const yamlString = yaml.dump(parsedRepaired);
-            saveToHistory(input);
-            setInput(JSON.stringify(parsedRepaired, null, 2));
-            setOutput(yamlString);
-            setError(null);
-            setIsValid(true);
-            setViewMode('text');
-          });
-          setShowAutoFixDialog(true);
-        }
-      } catch {
-        // Ignore
-      }
+      offerAutoFix(input, (parsedRepaired) => {
+        const yamlString = yaml.dump(parsedRepaired);
+        saveToHistory(input);
+        setInput(JSON.stringify(parsedRepaired, null, 2));
+        setOutput(yamlString);
+        setOutputFormat('yaml');
+        setError(null);
+        setIsValid(true);
+        setViewMode('text');
+      });
     }
   };
 
@@ -274,7 +295,9 @@ export function JsonFormatter() {
       saveToHistory(input);
       setInput(jsonString);
       setOutput(jsonString);
+      setOutputFormat('json');
       setError(null);
+      setErrorLine(null);
       setIsValid(true);
     } catch (err) {
       const errMessage = (err as Error).message;
@@ -285,29 +308,17 @@ export function JsonFormatter() {
   };
 
 
-  const sortKeys = () => {
+  const sortKeys = async () => {
     if (!input.trim()) return;
+    setIsProcessing(true);
     try {
-      const parsed = JSON.parse(input);
-      
-      const sortObject = (obj: any): any => {
-        if (obj === null || typeof obj !== 'object') return obj;
-        if (Array.isArray(obj)) return obj.map(sortObject);
-        
-        return Object.keys(obj)
-          .sort()
-          .reduce((acc: any, key) => {
-            acc[key] = sortObject(obj[key]);
-            return acc;
-          }, {});
-      };
-
-      const sorted = sortObject(parsed);
-      const formatted = JSON.stringify(sorted, null, 2);
+      const formatted = await runJsonWorker('sort', input);
       saveToHistory(input);
       setInput(formatted);
       setOutput(formatted);
+      setOutputFormat('json');
       setError(null);
+      setErrorLine(null);
       setIsValid(true);
     } catch (err) {
       const errorMessage = (err as Error).message;
@@ -315,192 +326,178 @@ export function JsonFormatter() {
       setErrorLine(getErrorLine(errorMessage, input));
       setIsValid(false);
 
-      try {
-        const repaired = jsonrepair(input);
-        if (repaired !== input) {
-          setPendingAction(() => () => {
-            const parsedRepaired = JSON.parse(repaired);
-            const sortObject = (obj: any): any => {
-              if (obj === null || typeof obj !== 'object') return obj;
-              if (Array.isArray(obj)) return obj.map(sortObject);
-              return Object.keys(obj).sort().reduce((acc: any, key) => {
-                acc[key] = sortObject(obj[key]);
-                return acc;
-              }, {});
-            };
-            const sorted = sortObject(parsedRepaired);
-            const formatted = JSON.stringify(sorted, null, 2);
-      saveToHistory(input);
-      setInput(formatted);
-            setOutput(formatted);
-            setError(null);
-            setIsValid(true);
-          });
-          setShowAutoFixDialog(true);
-        }
-      } catch {
-        // Ignore
-      }
+      offerAutoFix(input, (parsedRepaired) => {
+        const sortObject = (obj: any): any => {
+          if (obj === null || typeof obj !== 'object') return obj;
+          if (Array.isArray(obj)) return obj.map(sortObject);
+          return Object.keys(obj).sort().reduce((acc: any, key) => {
+            acc[key] = sortObject(obj[key]);
+            return acc;
+          }, {});
+        };
+        const formatted = JSON.stringify(sortObject(parsedRepaired), null, 2);
+        saveToHistory(input);
+        setInput(formatted);
+        setOutput(formatted);
+        setOutputFormat('json');
+        setError(null);
+        setErrorLine(null);
+        setIsValid(true);
+      });
+    } finally {
+      setIsProcessing(false);
     }
+  };
+
+  const maskValue = (key: string, value: any): any => {
+    if (value === null || value === undefined) return value;
+    if (typeof value === 'object') {
+      if (Array.isArray(value)) return value.map(v => maskValue(key, v));
+      return Object.keys(value).reduce((acc: any, k) => {
+        acc[k] = maskValue(k, value[k]);
+        return acc;
+      }, {});
+    }
+
+    const lowerKey = key.toLowerCase();
+    const strVal = String(value).trim();
+
+    if (lowerKey.includes('email')) {
+      const [local, domain] = strVal.split('@');
+      if (!domain) return '****@****';
+      if (local.length <= 2) return local[0] + '*@' + domain;
+      return local.slice(0, 2) + '*'.repeat(local.length - 2) + '@' + domain;
+    }
+    if (lowerKey.includes('phone') || lowerKey.includes('tel') || lowerKey.includes('mobile')) {
+      const digits = strVal.replace(/\D/g, '');
+      if (digits.length < 7) return strVal.slice(0, 3) + '****';
+      return strVal.slice(0, 3) + '-****-' + strVal.slice(-4);
+    }
+    if (lowerKey.includes('name')) {
+      if (strVal.length <= 1) return strVal;
+      if (strVal.length === 2) return strVal[0] + '*';
+      return strVal[0] + '*'.repeat(strVal.length - 2) + strVal[strVal.length - 1];
+    }
+    if (lowerKey.includes('password') || lowerKey.includes('pwd')) return '********';
+    if (lowerKey.includes('token') || lowerKey.includes('secret') || lowerKey.includes('key')) {
+      if (strVal.length <= 6) return '******';
+      return strVal.slice(0, 3) + '****' + strVal.slice(-3);
+    }
+    if (lowerKey.includes('address')) {
+      if (strVal.length <= 10) return strVal.slice(0, 4) + ' ****';
+      return strVal.slice(0, 6) + ' **** ' + strVal.slice(-4);
+    }
+    if (lowerKey.includes('ssn') || lowerKey.includes('resident')) {
+      const clean = strVal.replace(/\D/g, '');
+      if (clean.length < 7) return '******-*******';
+      return clean.slice(0, 6) + '-*******';
+    }
+    if (lowerKey.includes('birth')) {
+      if (strVal.length < 4) return '****-**-**';
+      return strVal.slice(0, 4) + '-**-**';
+    }
+
+    return value;
   };
 
   const maskData = () => {
     if (!input.trim()) return;
     try {
       const parsed = JSON.parse(input);
-      
-      const maskValue = (key: string, value: any): any => {
-        if (value === null || value === undefined) return value;
-        if (typeof value === 'object') {
-          if (Array.isArray(value)) return value.map(v => maskValue(key, v));
-          return Object.keys(value).reduce((acc: any, k) => {
-            acc[k] = maskValue(k, value[k]);
-            return acc;
-          }, {});
-        }
-
-        const lowerKey = key.toLowerCase();
-        const strVal = String(value).trim();
-        
-        if (lowerKey.includes('email')) {
-          const [local, domain] = strVal.split('@');
-          if (!domain) return '****@****';
-          if (local.length <= 2) return local[0] + '*@' + domain;
-          return local.slice(0, 2) + '*'.repeat(local.length - 2) + '@' + domain;
-        }
-        if (lowerKey.includes('phone') || lowerKey.includes('tel') || lowerKey.includes('mobile')) {
-          const digits = strVal.replace(/\D/g, '');
-          if (digits.length < 7) return strVal.slice(0, 3) + '****';
-          return strVal.slice(0, 3) + '-****-' + strVal.slice(-4);
-        }
-        if (lowerKey.includes('name')) {
-          if (strVal.length <= 1) return strVal;
-          if (strVal.length === 2) return strVal[0] + '*';
-          return strVal[0] + '*'.repeat(strVal.length - 2) + strVal[strVal.length - 1];
-        }
-        if (lowerKey.includes('password') || lowerKey.includes('pwd')) return '********';
-        if (lowerKey.includes('token') || lowerKey.includes('secret') || lowerKey.includes('key')) {
-          if (strVal.length <= 6) return '******';
-          return strVal.slice(0, 3) + '****' + strVal.slice(-3);
-        }
-        if (lowerKey.includes('address')) {
-          if (strVal.length <= 10) return strVal.slice(0, 4) + ' ****';
-          return strVal.slice(0, 6) + ' **** ' + strVal.slice(-4);
-        }
-        if (lowerKey.includes('ssn') || lowerKey.includes('resident')) {
-          const clean = strVal.replace(/\D/g, '');
-          if (clean.length < 7) return '******-*******';
-          return clean.slice(0, 6) + '-*******';
-        }
-        if (lowerKey.includes('birth')) {
-          if (strVal.length < 4) return '****-**-**';
-          return strVal.slice(0, 4) + '-**-**';
-        }
-        
-        return value;
-      };
-
       const masked = maskValue('', parsed);
       const formatted = JSON.stringify(masked, null, 2);
       saveToHistory(input);
       setInput(formatted);
       setOutput(formatted);
+      setOutputFormat('json');
       setError(null);
+      setErrorLine(null);
       setIsValid(true);
     } catch (err) {
       const errorMessage = (err as Error).message;
       setError(errorMessage);
       setErrorLine(getErrorLine(errorMessage, input));
       setIsValid(false);
-      
-      try {
-        const repaired = jsonrepair(input);
-        if (repaired !== input) {
-          setPendingAction(() => () => {
-            const parsedRepaired = JSON.parse(repaired);
-            const maskValue = (key: string, value: any): any => {
-              if (value === null || typeof value !== 'object') {
-                const lowerKey = key.toLowerCase();
-                const strVal = String(value).trim();
-                
-                if (lowerKey.includes('email')) {
-                  const [local, domain] = strVal.split('@');
-                  if (!domain) return '****@****';
-                  if (local.length <= 2) return local[0] + '*@' + domain;
-                  return local.slice(0, 2) + '*'.repeat(local.length - 2) + '@' + domain;
-                }
-                if (lowerKey.includes('phone')) {
-                  return strVal.slice(0, 3) + '-****-' + strVal.slice(-4);
-                }
-                if (lowerKey.includes('name')) {
-                  if (strVal.length <= 1) return strVal;
-                  if (strVal.length === 2) return strVal[0] + '*';
-                  return strVal[0] + '*'.repeat(strVal.length - 2) + strVal[strVal.length - 1];
-                }
-                return value;
-              }
-              if (Array.isArray(value)) return value.map(v => maskValue(key, v));
-              return Object.keys(value).reduce((acc: any, k) => {
-                acc[k] = maskValue(k, value[k]);
-                return acc;
-              }, {});
-            };
-            const masked = maskValue('', parsedRepaired);
-            const formatted = JSON.stringify(masked, null, 2);
-      saveToHistory(input);
-      setInput(formatted);
-            setOutput(formatted);
-            setError(null);
-            setIsValid(true);
-          });
-          setShowAutoFixDialog(true);
-        }
-      } catch { /* Ignore */ }
+
+      offerAutoFix(input, (parsedRepaired) => {
+        const masked = maskValue('', parsedRepaired);
+        const formatted = JSON.stringify(masked, null, 2);
+        saveToHistory(input);
+        setInput(formatted);
+        setOutput(formatted);
+        setOutputFormat('json');
+        setError(null);
+        setErrorLine(null);
+        setIsValid(true);
+      });
     }
   };
+
+  const toPascalIdentifier = (raw: string, fallback: string = 'Item'): string => {
+    const cleaned = raw
+      .trim()
+      .replace(/[^a-zA-Z0-9_$\s-]+/g, ' ')
+      .split(/[\s-]+/)
+      .filter(Boolean)
+      .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+      .join('');
+    if (!cleaned) return fallback;
+    return /^[0-9]/.test(cleaned) ? `_${cleaned}` : cleaned;
+  };
+
+  const safeTsKey = (key: string): string =>
+    /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key) ? key : JSON.stringify(key);
 
   const toTypeScript = () => {
     if (!input.trim()) return;
 
     const generateInterface = (obj: any, name: string = 'RootObject'): string => {
-      if (obj === null) return `export type ${name} = null;`;
+      const safeName = toPascalIdentifier(name, 'RootObject');
+      if (obj === null) return `export type ${safeName} = null;`;
       if (Array.isArray(obj)) {
-        if (obj.length === 0) return `export type ${name} = any[];`;
-        const itemType = typeof obj[0];
+        if (obj.length === 0) return `export type ${safeName} = any[];`;
+        const first = obj[0];
+        if (first === null) return `export type ${safeName} = null[];`;
+        const itemType = typeof first;
         if (itemType === 'object') {
-          return generateInterface(obj[0], name.endsWith('s') ? name.slice(0, -1) : name + 'Item') + `\nexport type ${name} = ${name.endsWith('s') ? name.slice(0, -1) : name + 'Item'}[];`;
+          const itemName = safeName.endsWith('s') ? safeName.slice(0, -1) : safeName + 'Item';
+          return generateInterface(first, itemName) + `\nexport type ${safeName} = ${itemName}[];`;
         }
-        return `export type ${name} = ${itemType}[];`;
+        return `export type ${safeName} = ${itemType}[];`;
       }
-      
-      let result = `export interface ${name} {\n`;
+      if (typeof obj !== 'object') {
+        return `export type ${safeName} = ${typeof obj};`;
+      }
+
+      let result = `export interface ${safeName} {\n`;
       const subInterfaces: string[] = [];
-      
+
       Object.keys(obj).forEach(key => {
         const value = obj[key];
+        const tsKey = safeTsKey(key);
         const type = typeof value;
-        
+
         if (value === null) {
-          result += `  ${key}: any | null;\n`;
+          result += `  ${tsKey}: any | null;\n`;
         } else if (type === 'object') {
-          const subName = key.charAt(0).toUpperCase() + key.slice(1);
+          const subName = toPascalIdentifier(key, 'SubObject');
           if (Array.isArray(value)) {
-            if (value.length > 0 && typeof value[0] === 'object') {
+            if (value.length > 0 && value[0] !== null && typeof value[0] === 'object') {
               const itemSubName = subName.endsWith('s') ? subName.slice(0, -1) : subName + 'Item';
-              result += `  ${key}: ${itemSubName}[];\n`;
+              result += `  ${tsKey}: ${itemSubName}[];\n`;
               subInterfaces.push(generateInterface(value[0], itemSubName));
             } else {
-              result += `  ${key}: any[];\n`;
+              result += `  ${tsKey}: any[];\n`;
             }
           } else {
-            result += `  ${key}: ${subName};\n`;
+            result += `  ${tsKey}: ${subName};\n`;
             subInterfaces.push(generateInterface(value, subName));
           }
         } else {
-          result += `  ${key}: ${type};\n`;
+          result += `  ${tsKey}: ${type};\n`;
         }
       });
-      
+
       result += `}`;
       return subInterfaces.length > 0 ? subInterfaces.join('\n\n') + '\n\n' + result : result;
     };
@@ -509,7 +506,9 @@ export function JsonFormatter() {
       const parsed = JSON.parse(input);
       const tsCode = generateInterface(parsed);
       setOutput(tsCode);
+      setOutputFormat('ts');
       setError(null);
+      setErrorLine(null);
       setIsValid(true);
       setViewMode('text');
     } catch (err) {
@@ -517,23 +516,18 @@ export function JsonFormatter() {
       setError(errorMessage);
       setErrorLine(getErrorLine(errorMessage, input));
       setIsValid(false);
-      
-      try {
-        const repaired = jsonrepair(input);
-        if (repaired !== input) {
-          setPendingAction(() => () => {
-            const parsedRepaired = JSON.parse(repaired);
-            const tsCode = generateInterface(parsedRepaired);
-            saveToHistory(input);
-            setInput(JSON.stringify(parsedRepaired, null, 2));
-            setOutput(tsCode);
-            setError(null);
-            setIsValid(true);
-            setViewMode('text');
-          });
-          setShowAutoFixDialog(true);
-        }
-      } catch { /* Ignore */ }
+
+      offerAutoFix(input, (parsedRepaired) => {
+        const tsCode = generateInterface(parsedRepaired);
+        saveToHistory(input);
+        setInput(JSON.stringify(parsedRepaired, null, 2));
+        setOutput(tsCode);
+        setOutputFormat('ts');
+        setError(null);
+        setErrorLine(null);
+        setIsValid(true);
+        setViewMode('text');
+      });
     }
   };
 
@@ -588,11 +582,17 @@ export function JsonFormatter() {
 
   const downloadJson = () => {
     if (!output) return;
-    const blob = new Blob([output], { type: 'application/json' });
+    const meta =
+      outputFormat === 'yaml'
+        ? { type: 'application/x-yaml', filename: 'devtoolz_export.yaml' }
+        : outputFormat === 'ts'
+          ? { type: 'text/typescript', filename: 'devtoolz_export.ts' }
+          : { type: 'application/json', filename: 'devtoolz_export.json' };
+    const blob = new Blob([output], { type: meta.type });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'devtoolz_export.json';
+    link.download = meta.filename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -683,25 +683,6 @@ export function JsonFormatter() {
         title={t('json.seoTitle')}
         description={t('json.desc')}
         url={`/${currentLang}/json-formatter`}
-        schema={[
-          {
-            "@type": "SoftwareApplication",
-            "name": t('json.title'),
-            "description": t('json.desc'),
-            "applicationCategory": "DeveloperApplication",
-            "operatingSystem": "All",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-          },
-          {
-            "@type": "HowTo",
-            "name": t('json.help.title'),
-            "step": [
-              { "@type": "HowToStep", "text": t('json.help.1') },
-              { "@type": "HowToStep", "text": t('json.help.2') },
-              { "@type": "HowToStep", "text": t('json.help.3') }
-            ]
-          }
-        ]}
       />
 
       {/* Auto-Fix Dialog Modal */}
@@ -817,18 +798,25 @@ export function JsonFormatter() {
                   <p className="mt-1"><strong>{t('json.toTsBtn')}:</strong> {t('json.tip.toTs')}</p>
                 </div>
               )}
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button
                   onClick={toYaml}
                   title={t('json.tip.toYaml')}
-                  className="flex-1 h-9 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 text-sm font-medium px-3 rounded-lg transition-colors border border-gray-300 dark:border-gray-600 flex items-center justify-center"
+                  className="flex-1 min-w-[90px] h-9 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 text-sm font-medium px-3 rounded-lg transition-colors border border-gray-300 dark:border-gray-600 flex items-center justify-center whitespace-nowrap"
                 >
                   {t('json.toYamlBtn')}
                 </button>
                 <button
+                  onClick={fromYaml}
+                  title={t('json.tip.fromYaml')}
+                  className="flex-1 min-w-[90px] h-9 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 text-sm font-medium px-3 rounded-lg transition-colors border border-gray-300 dark:border-gray-600 flex items-center justify-center whitespace-nowrap"
+                >
+                  {t('json.fromJsonBtn')}
+                </button>
+                <button
                   onClick={toTypeScript}
                   title={t('json.tip.toTs')}
-                  className="flex-1 h-9 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 text-sm font-medium px-3 rounded-lg transition-colors border border-gray-300 dark:border-gray-600 flex items-center justify-center"
+                  className="flex-1 min-w-[90px] h-9 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 text-sm font-medium px-3 rounded-lg transition-colors border border-gray-300 dark:border-gray-600 flex items-center justify-center whitespace-nowrap"
                 >
                   <Braces className="w-3.5 h-3.5 mr-1" />
                   {t('json.toTsBtn')}
@@ -1051,7 +1039,7 @@ export function JsonFormatter() {
                   onClick={copyToClipboard}
                   disabled={!output}
                   title={t('json.tip.copy')}
-                  className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:text-gray-100 flex items-center h-8 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 dark:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                  className="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white flex items-center h-8 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 dark:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
                 >
                   {copied ? <Check className="h-4 w-4 mr-1 text-green-600 dark:text-green-400" /> : <Copy className="h-4 w-4 mr-1" />}
                   {copied ? t('json.copied') : t('json.copy')}
@@ -1060,7 +1048,7 @@ export function JsonFormatter() {
                   onClick={downloadJson}
                   disabled={!output}
                   title={t('json.tip.download')}
-                  className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:text-gray-100 flex items-center h-8 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 dark:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed ml-2 whitespace-nowrap"
+                  className="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white flex items-center h-8 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 dark:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed ml-2 whitespace-nowrap"
                 >
                   <Download className="h-4 w-4 mr-1" />
                   {t('json.downloadBtn')}

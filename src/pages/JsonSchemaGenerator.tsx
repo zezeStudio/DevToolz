@@ -196,7 +196,7 @@ export function JsonSchemaGenerator() {
                 <span className="hidden sm:inline">{t('jsonSchema.uploadFile') || 'Upload JSON'}</span>
                 <input
                   type="file"
-                  accept=".json,.txt,.ts"
+                  accept=".json,.txt"
                   className="hidden"
                   onChange={handleFileUpload}
                 />

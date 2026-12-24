@@ -180,7 +180,7 @@ export const sitePolicies: Record<PolicyLang, SitePoliciesBundle> = {
     about: {
       pageTitle: 'About DevToolz | Mission, Operator & Technical Standards',
       metaDescription:
-        'Learn about DevToolz, operated by ZezeLab: 28 browser-based developer & AI utilities built on verified client-side processing, open web standards, and transparent technical governance.',
+        'Learn about DevToolz by ZezeLab: 28 browser-based developer & AI utilities built on verified client-side processing, open standards, and clear governance.',
       heading: 'About DevToolz',
       subtitle:
         'A clean, client-side engineering workspace operated by ZezeLab to deliver fast, standard-compliant developer and AI prompt utilities without sending payloads to external servers.',
@@ -368,7 +368,7 @@ export const sitePolicies: Record<PolicyLang, SitePoliciesBundle> = {
     privacy: {
       pageTitle: 'Privacy Policy | DevToolz (ZezeLab)',
       metaDescription:
-        'Full disclosure of DevToolz client-side tool input processing, separate consent-gated website analytics/ads (AdSense, Kakao AdFit, GA4, Clarity, Naver), localStorage keys, and opt-in/opt-out controls.',
+        'See how DevToolz processes tool inputs locally, gates ads and analytics (AdSense, AdFit, GA4, Clarity, Naver) behind consent, and manages localStorage keys.',
       heading: 'Privacy Policy',
       subtitle:
         'Clear separation between how DevToolz processes your tool inputs locally and how website visit telemetry or ads operate strictly with your consent.',
@@ -447,7 +447,7 @@ export const sitePolicies: Record<PolicyLang, SitePoliciesBundle> = {
     terms: {
       pageTitle: 'Terms of Service | DevToolz (ZezeLab)',
       metaDescription:
-        'Terms of Service governing access to DevToolz browser utilities, client-side verification responsibilities, technical review standards, and third-party services.',
+        'Terms of Service covering access to DevToolz browser utilities, client-side verification duties, review standards, and third-party service disclaimers.',
       heading: 'Terms of Service',
       subtitle:
         'Service rules, client-side accuracy responsibilities, technical review principles, and third-party terms for using DevToolz.',

@@ -111,7 +111,7 @@ export const aiToolProfilesPart1: ToolProfile[] = [
     relatedArticleIds: ['json-parsing-strategies', 'why-typescript-interfaces-matter'],
     locale: {
       en: {
-        engineBadge: 'Structured Outputs · additionalProperties: false · Recursive Draft-07',
+        engineBadge: 'Structured Outputs · additionalProperties: false · Recursive Inference',
         capabilities: [
           {
             title: 'Strict additionalProperties: false Enforcement',
@@ -135,7 +135,7 @@ export const aiToolProfilesPart1: ToolProfile[] = [
           outputLabel: 'Strict JSON Schema (additionalProperties: false)',
           troubleshootingTitle: 'Fixing LLM Structured Output Rejection Errors',
           troubleshootingSub: 'Resolve missing required properties, omitted additionalProperties: false flags, and heterogeneous array ambiguity.',
-          principlesTitle: 'Constrained Decoding, Draft-07 Inference & OpenAI/Gemini Rules',
+          principlesTitle: 'Constrained Decoding, Recursive Inference & OpenAI/Gemini Rules',
           principlesSub: 'How recursive type inference walks objects and enforces grammar masks during LLM token sampling.',
           securityTitle: 'Sample Privacy, Empty Array Fallback & Optional Field Rules',
           securitySub: 'Replace sensitive production values before pasting and review empty-array fallback defaults manually.',

@@ -63,7 +63,7 @@ const COPY: Record<
   en: {
     pageTitle: 'Verification, Changelog & Known Issues | DevToolz',
     metaDescription:
-      'Operational verification dates, feature updates, resolved runtime bugfixes, known browser limitations, and direct bug-reporting across all 28 DevToolz utilities.',
+      'Verification dates, feature updates, resolved bugfixes, known browser limits, and bug reporting across all 28 DevToolz developer utilities.',
     heading: 'Operations, Verification & Release Changelog',
     subtitle:
       'Every utility on DevToolz tracks its last functional verification date, technical documentation review date, recent code changes, and known browser or cryptographic boundaries.',
@@ -337,15 +337,19 @@ export function Changelog() {
                 {release.affectedTools.length > 0 && (
                   <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                     <span className="font-medium">{copy.affectedToolsLabel}:</span>
-                    {release.affectedTools.map((toolId) => (
-                      <Link
-                        key={toolId}
-                        to={`${langPrefix}/${toolId}/`}
-                        className="font-mono text-emerald-700 dark:text-emerald-400 hover:underline"
-                      >
-                        /{toolId}/
-                      </Link>
-                    ))}
+                    {release.affectedTools.map((toolId) => {
+                      const targetHref = toolId === 'home' ? `${langPrefix}/` : `${langPrefix}/${toolId}/`;
+                      const label = toolId === 'home' ? '/' : `/${toolId}/`;
+                      return (
+                        <Link
+                          key={toolId}
+                          to={targetHref}
+                          className="font-mono text-emerald-700 dark:text-emerald-400 hover:underline"
+                        >
+                          {label}
+                        </Link>
+                      );
+                    })}
                   </div>
                 )}
               </div>

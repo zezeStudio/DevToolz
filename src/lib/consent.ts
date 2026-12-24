@@ -39,7 +39,7 @@ export function getConsentStatus(): ConsentStatus {
 
 function clearNonEssentialAnalyticsCookies() {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
-  const knownPrefixes = ['_ga', '_gid', '_gat', '_clck', '_clsk', '_gcl_au', 'wcs'];
+  const knownPrefixes = ['_ga', '_gid', '_gat', '_clck', '_clsk', '_gcl_au', '__gads', '__gpi', '__eoi', 'wcs'];
   const existingCookies = document.cookie ? document.cookie.split(';') : [];
   const hostname = window.location.hostname;
   const domainParts = hostname.split('.');
@@ -193,10 +193,15 @@ export function consumePendingCookieSettingsOpen(): boolean {
 export function subscribeConsentChange(callback: (status: ConsentStatus) => void): () => void {
   if (typeof window === 'undefined') return () => {};
   const handler = () => callback(getConsentStatus());
+  const storageHandler = (event: StorageEvent) => {
+    if (event.key === null || event.key === COOKIE_CONSENT_KEY) {
+      callback(getConsentStatus());
+    }
+  };
   window.addEventListener(CONSENT_CHANGED_EVENT, handler);
-  window.addEventListener('storage', handler);
+  window.addEventListener('storage', storageHandler);
   return () => {
     window.removeEventListener(CONSENT_CHANGED_EVENT, handler);
-    window.removeEventListener('storage', handler);
+    window.removeEventListener('storage', storageHandler);
   };
 }
