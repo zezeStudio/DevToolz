@@ -62,7 +62,7 @@ export const aiTools: ToolContentData[] = [
     },
     example: {
       input: 'You are an expert full-stack engineer. Please review the following code and output suggestions.',
-      output: 'Character Count: 92 | Word Count: 14\nGPT-4o Tokens: ~17 tokens (Est. Cost: $0.00004)\nClaude 3.5 Sonnet: ~16 tokens\nGemini 1.5 Pro: ~16 tokens'
+      output: 'Character Count: 95 | Word Count: 14\nTokens (o200k_base): 17 tokens\nGPT-4o Input Est.: $0.000085 ($5.00 / 1M)\nClaude 3.5 Sonnet / Gemini 1.5 Pro: ~17 tokens (approx)'
     },
     faq: {
       en: [
@@ -717,59 +717,59 @@ export const aiTools: ToolContentData[] = [
         ja: 'LLMパラメータシミュレーター - Temperature, Top-P, ペナルティの可視化'
       },
       description: {
-        en: 'Interactive visual simulator for LLM generation parameters: Temperature, Top-P nucleus sampling, Top-K, and frequency or presence penalties.',
-        ko: '거대언어모델의 핵심 생성 파라미터인 Temperature(온도), Top-P, Top-K, 빈도/존재 페널티가 토큰 확률 분포에 미치는 영향을 직관적인 인터랙티브 차트로 시각화합니다.',
-        ja: 'Temperature、Top-P（核サンプリング）、Top-K、頻度/存在ペナルティがトークン確率分布に与える影響を視覚的にシミュレーション。'
+        en: 'Interactive guide for LLM generation parameters: adjust Temperature, Top-P, Frequency Penalty, and Presence Penalty sliders to inspect behavioral effects.',
+        ko: 'Temperature, Top-P, Frequency Penalty, Presence Penalty 슬라이더를 조절하며 각 생성 파라미터의 동작 특성과 권장 범위를 확인하는 인터랙티브 가이드입니다.',
+        ja: 'Temperature・Top-P・Frequency Penalty・Presence Penaltyの4つのスライダーを動かし、生成挙動の違いと推奨設定を確認できるインタラクティブガイド。'
       }
     },
     overview: {
-      en: 'Tuning LLM API calls requires more than just good prompt copywriting; it requires mastering generation hyper-parameters. What exactly does Temperature=0.2 do mathematically versus Temperature=1.2? How does Top-P truncate the cumulative probability tail? This educational simulator visualizes how next-token softmax probability curves shift in real time as you adjust sampling parameters.',
-      ko: '고품질 AI 애플리케이션을 만들려면 프롬프트 작성뿐만 아니라 API 호출 파라미터의 수학적 원리를 이해해야 합니다. Temperature를 0.2로 낮출 때와 1.2로 올릴 때 다음 토큰(Next Token) 예측 확률 분포는 어떻게 왜곡될까요? Top-P는 어떻게 꼬리 확률을 잘라낼까요? 본 시뮬레이터는 소프트맥스(Softmax) 확률 분포 그래프를 실시간으로 렌더링하여 파라미터의 작동 원리를 직관적으로 체득하도록 돕습니다.',
-      ja: 'LLMを使いこなすには、プロンプトだけでなく生成ハイパーパラメータの理解が不可欠です。Temperatureの調整で次の単語予測の確率分布がどう変化するのか、Top-Pがどのように低確率トークンを足切りするのかを、リアルタイムなグラフ描画で視覚的に体験・学習できます。'
+      en: 'Tuning LLM API calls requires more than just good prompt copywriting; it requires understanding core generation parameters. Adjust Temperature (0.0–2.0), Top-P (0.0–1.0), Frequency Penalty, and Presence Penalty sliders to read instant behavioral diagnostics and recommended tuning guidelines for coding, chat, and creative writing tasks.',
+      ko: '고품질 AI 애플리케이션을 만들려면 프롬프트 작성뿐만 아니라 생성 파라미터의 역할을 정확히 이해해야 합니다. 본 플레이그라운드는 Temperature(0.0~2.0), Top-P(0.0~1.0), Frequency Penalty, Presence Penalty 4가지 슬라이더 조작에 따라 출력 특성 진단과 실무 권장 가이드를 즉시 보여줍니다.',
+      ja: 'LLMを使いこなすにはプロンプトだけでなく生成パラメータの理解が不可欠です。本ツールはTemperature（0.0〜2.0）、Top-P（0.0〜1.0）、Frequency Penalty、Presence Penaltyの4つのスライダー操作に応じて、出力傾向の解説と推奨設定ガイドを即座に表示します。'
     },
     whenToUse: {
       en: [
         { title: 'Deterministic vs Creative Tuning', desc: 'Configure optimal temperature for deterministic JSON/coding tasks (0.0 - 0.2) vs creative marketing copy (0.7 - 1.0).' },
         { title: 'Repetition Loop Prevention', desc: 'Tune Frequency and Presence penalties to prevent infinite loop chatter in open-ended chat agents.' },
-        { title: 'Nucleus Sampling (Top-P) Mastery', desc: 'Understand why combining high temperature with low Top-P maintains coherence while introducing novelty.' },
-        { title: 'AI Engineering Education', desc: 'Visually explain LLM probabilistic generation mechanics to junior developers and product managers.' }
+        { title: 'Nucleus Sampling (Top-P) Guidance', desc: 'Understand why adjusting either Temperature or Top-P independently yields more predictable outputs.' },
+        { title: 'AI Engineering Education', desc: 'Walk teammates through the practical trade-offs of each OpenAI-style decoding parameter.' }
       ],
       ko: [
         { title: '결정론적 작업 vs 창의적 글쓰기 분기', desc: 'JSON 추출/코딩용 엄격한 설정(0.0~0.2)과 마케팅/스토리텔링용 창의적 설정(0.7~1.0)의 차이를 이해합니다.' },
         { title: '동일 문장 무한 반복 루프 차단', desc: 'Frequency 및 Presence 페널티를 조절하여 모델이 같은 말을 앵무새처럼 되풀이하는 현상을 억제합니다.' },
-        { title: '핵 샘플링(Top-P)의 동작 원리 파악', desc: '상위 누적 확률 P%만 남기고 하위 비논리적 토큰을 동적으로 잘라내는 원리를 시각적으로 확인합니다.' },
-        { title: '팀 내 AI 엔지니어링 개념 교육', desc: '동료 개발자나 기획자에게 LLM이 단어를 확률적으로 선택하는 메커니즘을 시각 자료로 명쾌하게 설명합니다.' }
+        { title: '핵 샘플링(Top-P) 설정 가이드', desc: 'Temperature와 Top-P 중 하나를 우선 조절하는 실무 원칙을 확인합니다.' },
+        { title: '팀 내 AI 엔지니어링 개념 교육', desc: '동료 개발자나 기획자에게 LLM 생성 파라미터의 트레이드오프를 쉽게 설명합니다.' }
       ],
       ja: [
-        { title: '正確性重視 vs 創造性重視の使い分け', desc: 'コード生成やJSON出力（0.0〜0.2）と、クリエイティブライティング（0.7〜1.0）の最適値を体得します。' },
+        { title: '正確性重視 vs 創造性重視の使い分け', desc: 'コード生成やJSON出力（0.0〜0.2）と、クリエイティブライティング（0.7〜1.0）の最適値を把握します。' },
         { title: '同一単語ループの防止', desc: 'Frequency / Presenceペナルティを調整し、チャットボットが同じ言葉を繰り返す不具合を防ぎます。' },
-        { title: 'Top-P（核サンプリング）の挙動理解', desc: '累積確率の上位P%のみを動的に選択肢に残すメカニズムをグラフで直感把握します。' },
-        { title: 'AIエンジニアリングの社内教育', desc: 'LLMが次のトークンを確率的に選択する数理的背景を視覚的に解説できます。' }
+        { title: 'Top-P（核サンプリング）の運用指針', desc: 'TemperatureとTop-Pを同時に極端に変更せず片方ずつ調整する実践原則を確認します。' },
+        { title: 'AIエンジニアリングの社内教育', desc: 'LLM生成パラメータの役割と実務上の注意点をわかりやすく共有できます。' }
       ]
     },
     howToUse: {
       en: [
-        { step: 1, title: 'Inspect Candidate Tokens', desc: 'View candidate next tokens (e.g. "developer", "engineer", "designer", "scientist") and raw logits.' },
-        { step: 2, title: 'Adjust Temperature', desc: 'Slide Temperature from 0.0 to 2.0 to see the softmax probability distribution flatten or sharpen.' },
-        { step: 3, title: 'Tune Top-P & Top-K', desc: 'Slide Top-P to see cutoff thresholds dynamically eliminate improbable tail tokens.' },
-        { step: 4, title: 'Observe Sampling Effects', desc: 'Review the simulated choice selection highlighting likely vs forbidden tokens.' }
+        { step: 1, title: 'Set Temperature', desc: 'Move the Temperature slider (0.0–2.0) to inspect deterministic vs creative output diagnostics.' },
+        { step: 2, title: 'Adjust Top-P', desc: 'Slide Top-P (0.0–1.0) to review how nucleus sampling restricts candidate vocabulary.' },
+        { step: 3, title: 'Tune Frequency & Presence Penalties', desc: 'Adjust repetition penalties to see when phrasing diversity turns into awkward paraphrasing.' },
+        { step: 4, title: 'Apply Recommended Settings', desc: 'Copy the balanced parameter combination into your LLM API request config.' }
       ],
       ko: [
-        { step: 1, title: '후보 토큰 및 로짓 확인', desc: '다음 단어로 올 수 있는 여러 후보 단어들과 모델 내부의 기본 로짓(Logit) 점수를 확인합니다.' },
-        { step: 2, title: 'Temperature 슬라이더 조절', desc: '온도를 0.0(최댓값 독점)에서 2.0(모든 토큰 균등화)으로 움직이며 확률 막대 그래프의 변화를 관찰합니다.' },
-        { step: 3, title: 'Top-P 및 Top-K 컷오프 적용', desc: 'Top-P 슬라이더를 줄여 하위 비정상 후보들이 회색으로 비활성화(탈락)되는 모습을 확인합니다.' },
-        { step: 4, title: '최종 파라미터 조합 도출', desc: '목표 태스크(코딩, 챗봇, 소설 등)에 최적화된 API 파라미터 설정값을 복사하여 코드에 적용합니다.' }
+        { step: 1, title: 'Temperature 슬라이더 조절', desc: '0.0~2.0 범위에서 온도를 조절하며 결정론적 출력과 창의적 출력의 특성 설명을 확인합니다.' },
+        { step: 2, title: 'Top-P 범위 조정', desc: '0.0~1.0 범위에서 핵 샘플링(Top-P)이 어휘 다양성에 미치는 영향을 진단합니다.' },
+        { step: 3, title: 'Frequency · Presence 페널티 점검', desc: '두 페널티 값을 변경하며 반복 억제 효과와 과도 설정 시의 문장 훼손 경고를 확인합니다.' },
+        { step: 4, title: '권장 파라미터 조합 적용', desc: '목적(코딩, 챗봇, 글쓰기 등)에 맞는 파라미터 값을 실제 API 요청에 반영합니다.' }
       ],
       ja: [
-        { step: 1, title: '候補トークンとロジットの確認', desc: '次に予測される単語の候補一覧と、モデル内部の未加工スコア（ロジット）を確認します。' },
-        { step: 2, title: 'Temperatureの操作', desc: '0.0（最も確実な単語のみ）から2.0（ランダム性増大）へスライダーを動かし、確率変化を観察します。' },
-        { step: 3, title: 'Top-PとTop-Kの足切り', desc: '累積確率フィルターにより、非現実的な単語候補がグレーアウトして除外される様子を確認します。' },
+        { step: 1, title: 'Temperatureの操作', desc: '0.0〜2.0の範囲で動かし、決定的出力から創造的出力までの診断コメントを確認します。' },
+        { step: 2, title: 'Top-Pの調整', desc: '0.0〜1.0の範囲で核サンプリングが語彙の多様性に与える影響を確認します。' },
+        { step: 3, title: 'Frequency・Presenceペナルティの確認', desc: '反復抑制の強さと過度なペナルティによる文法崩壊リスクを確認します。' },
         { step: 4, title: '推奨値の適用', desc: '目的（コード生成、会話ボット等）に合致したパラメータ数値をAPIリクエストへ反映させます。' }
       ]
     },
     example: {
-      input: 'Base Tokens: ["code" (45%), "software" (30%), "system" (15%), "banana" (1%)]',
-      output: 'Temp=0.1: "code" becomes 99.8%\nTemp=1.5: "banana" probability jumps from 1% to 14% (Hallucination danger)'
+      input: 'Temperature: 0.20 | Top-P: 0.90 | Frequency Penalty: 0.00 | Presence Penalty: 0.00',
+      output: 'Temperature (0.20): Deterministic, safe output recommended for coding & JSON extraction.\nTop-P (0.90): Filters low-probability tail words while keeping natural vocabulary.\nPenalties (0.00 / 0.00): No repetition penalty applied.'
     },
     faq: {
       en: [
@@ -790,16 +790,16 @@ export const aiTools: ToolContentData[] = [
     },
     notes: {
       en: [
-        'Implements authentic Softmax with temperature scaling formulas used across modern deep learning runtimes.',
-        'Runs purely in browser client-side canvas/SVG without external network calls.'
+        'Demonstrates parameter effects using curated local scenario examples (dog, novel, TypeScript code) and threshold-based diagnostic explanations rather than live LLM inference.',
+        'Runs purely in the browser without external API calls or billing.'
       ],
       ko: [
-        '실제 딥러닝 추론 런타임에서 사용되는 Temperature 스케일링 소프트맥스 수식을 충실히 구현하였습니다.',
-        '외부 서버 통신 없이 브라우저 내에서 즉각적이고 부드러운 반응형 차트를 제공합니다.'
+        '실제 LLM API 추론 대신 3가지 시나리오 예시(단문·소설·TypeScript 코드)와 구간별 진단 해설로 파라미터의 동작 특성을 설명합니다.',
+        '외부 서버 통신이나 API 비용 없이 브라우저에서 즉시 체험할 수 있습니다.'
       ],
       ja: [
-        'ディープラーニングの推論エンジンで実際に使用されている温度付きSoftmax数式を完全再現しています。',
-        '通信なしのブラウザローカル環境で滑らかなインタラクティブ操作が可能です。'
+        '実際のLLM API推論ではなく、3つのシナリオ例（短文・小説・TypeScriptコード）と閾値別の診断解説でパラメータの挙動を示します。',
+        '外部通信やAPI課金なしでブラウザ上から即座に確認できます。'
       ]
     },
     relatedTools: [

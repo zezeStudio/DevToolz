@@ -216,15 +216,15 @@ export const securityAndUtilityProfiles: ToolProfile[] = [
     relatedArticleIds: ['regex-mastery-for-developers', 'regex-performance-backtracking'],
     locale: {
       en: {
-        engineBadge: 'TextEncoder UTF-8 Bytes · Keyword Density · Find & Replace · Read Time',
+        engineBadge: 'Blob UTF-8 Bytes · Keyword Density · Find & Replace · Read Time',
         capabilities: [
           {
             title: 'Multi-Metric Character, Word, Line & Paragraph Counter',
             desc: 'Measures characters with/without spaces, word count, sentence/paragraph counts, and estimated reading/speaking duration live.'
           },
           {
-            title: 'Accurate UTF-8 vs Legacy EUC-KR Byte Size Calculation',
-            desc: 'Computes exact UTF-8 byte length (3 bytes per CJK syllable) alongside legacy 2-byte character estimates for form limits.'
+            title: 'Exact UTF-8 Byte Size Calculation',
+            desc: 'Computes exact UTF-8 byte length via Blob([text]).size (3 bytes per CJK character, 4 bytes per emoji) for strict database and form limits.'
           },
           {
             title: 'Find & Replace With Undo History & Top Keyword Density',
@@ -240,7 +240,7 @@ export const securityAndUtilityProfiles: ToolProfile[] = [
           outputLabel: 'Calculated Character, Word & Byte Report',
           troubleshootingTitle: 'Solving UTF-8 Byte Rejections, ZWJ Emojis & Whitespace Splits',
           troubleshootingSub: 'Diagnose why Korean/Japanese text fails strict 2000-byte limits or why .length counts emoji clusters.',
-          principlesTitle: 'TextEncoder Byte Math, Segmenter Rules & Localization Specs',
+          principlesTitle: 'Blob UTF-8 Byte Math, Segmenter Rules & Localization Specs',
           principlesSub: 'How UTF-8 multi-byte encoding works across SQL VARCHAR, HR portals, and social limits.',
           securityTitle: 'Offline Draft Privacy & Zero-Persistence Boundaries',
           securitySub: 'Draft essays, resumes, and copy stay purely inside browser memory with zero remote storage.',
@@ -249,15 +249,15 @@ export const securityAndUtilityProfiles: ToolProfile[] = [
         }
       },
       ko: {
-        engineBadge: 'UTF-8 · EUC-KR 바이트 계산 · 키워드 밀도 · 찾기/바꾸기 및 실행취소',
+        engineBadge: 'Blob UTF-8 바이트 · Intl.Segmenter · 키워드 밀도 · 찾기/바꾸기',
         capabilities: [
           {
             title: '공백 포함/제외 글자수·단어·문장·문단·읽기 시간 실시간 측정',
-            desc: '자기소개서, 블로그 원고, SNS 포스트의 분량과 예상 읽기·발표 시간을 입력 즉시 산출합니다.'
+            desc: '자기소개서, 블로그 원고, SNS 포스트의 분량과 예상 읽기 시간을 입력 즉시 산출합니다.'
           },
           {
-            title: 'UTF-8 및 EUC-KR 바이트 용량 동시 계산',
-            desc: 'TextEncoder 기반 UTF-8(한글 3바이트)과 공공/채용 폼의 구형 EUC-KR(한글 2바이트) 바이트 수 차이를 바로 비교합니다.'
+            title: 'UTF-8 바이트 용량 정확 계산',
+            desc: '브라우저 표준 Blob([text]).size로 한글 3바이트·이모지 4바이트 기준의 정확한 UTF-8 바이트 길이를 바로 확인합니다.'
           },
           {
             title: '상위 빈출 키워드 밀도 분석 및 찾기/바꾸기',
@@ -307,7 +307,7 @@ export const securityAndUtilityProfiles: ToolProfile[] = [
           troubleshootingTitle: 'DBバイト超過・結合絵文字カウント差異の原因解決',
           troubleshootingSub: 'Shift_JIS/UTF-8の文字サイズ違いやZWJ絵文字のUTF-16コード単位挙動を解説します。',
           principlesTitle: 'UTF-8マルチバイト計算原理とテキスト分割仕様',
-          principlesSub: 'TextEncoderを用いたバイト配列変換と文字境界カウントの仕組みを紹介します。',
+          principlesSub: 'Blob([text]).sizeを用いたUTF-8バイト計算とIntl.Segmenterによる文字境界カウントの仕組みを紹介します。',
           securityTitle: '原稿のローカル保護と非保存方針',
           securitySub: '下書きや履歴書データがサーバーへ送信・保存されることはありません。',
           faqTitle: 'テキスト分析ツールよくある質問',

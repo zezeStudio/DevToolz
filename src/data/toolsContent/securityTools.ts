@@ -264,37 +264,37 @@ export const securityTools: ToolContentData[] = [
     },
     example: {
       input: 'DevToolz 2026',
-      output: 'SHA-256: 7d6c6e7a1b48b1d9263fe507c5702bb2b406b2d2a457fcefc8846387d3a2ad07'
+      output: 'SHA-256: 02bcdb7e6a5c280f0ed9342fa20acfa410e2980bd0cc0c5408ab1cf43cbc0237'
     },
     faq: {
       en: [
         { q: 'Can a hash be reversed back to original text?', a: 'No. Cryptographic hashes are strictly one-way mathematical functions. You cannot decrypt a hash. The only way to find the original input is brute-force trial or lookup tables (rainbow tables).' },
         { q: 'Is MD5 still safe to use today?', a: 'No. MD5 and SHA-1 have known collision vulnerabilities where two distinct inputs yield identical hashes. They are acceptable only for non-security checksums. For security-critical applications, always use SHA-256 or SHA-512.' },
-        { q: 'Does this tool send my hashed data to a server?', a: 'No. All calculations are executed locally via the browser Web Crypto API (SubtleCrypto.digest) for complete privacy and instantaneous performance.' }
+        { q: 'Does this tool send my hashed data to a server?', a: 'No. All calculations are executed locally in your browser via CryptoJS (MD5, SHA-1, SHA-256, SHA-512, SHA-3, RIPEMD-160, and HMAC) without sending inputs to any server.' }
       ],
       ko: [
         { q: '해시값을 다시 원본 텍스트로 되돌릴 수 있나요?', a: '불가능합니다. 암호학적 해시는 단방향 연산이므로 수학적으로 복호화(Decryption)할 수 없습니다. 원문을 찾는 유일한 방법은 무차별 대입이나 미리 계산된 레인보우 테이블을 대조하는 것뿐입니다.' },
         { q: 'MD5와 SHA-1을 아직 보안용으로 써도 되나요?', a: '권장하지 않습니다. MD5와 SHA-1은 서로 다른 입력값이 같은 해시를 만들어내는 충돌 공격(Collision) 취약점이 발견되었습니다. 보안이 중요한 암호화나 인증에는 반드시 SHA-256 이상의 최신 알고리즘을 사용해야 합니다.' },
-        { q: '해시 계산 시 입력한 데이터가 서버로 전송되나요?', a: '전혀 전송되지 않습니다. 브라우저의 표준 Web Crypto API(SubtleCrypto)를 사용하여 기기 내부에서 순수 연산되므로 매우 빠르고 안전합니다.' }
+        { q: '해시 계산 시 입력한 데이터가 서버로 전송되나요?', a: '전혀 전송되지 않습니다. 브라우저 내부에서 CryptoJS 엔진으로 MD5·SHA-1·SHA-256·SHA-512·SHA-3·RIPEMD-160 및 HMAC을 로컬 연산하므로 안전합니다.' }
       ],
       ja: [
         { q: 'ハッシュ値から元のテキストを復元（復号）できますか？', a: 'できません。暗号学的ハッシュは不可逆な一方向関数であり、数学的に復号することは不可能です。特定するには総当たり攻撃による試行しかありません。' },
         { q: 'MD5やSHA-1は現在でもセキュリティ上安全ですか？', a: '推奨されません。衝突攻撃（異なるデータから同じハッシュが生成される現象）の脆弱性が報告されているため、セキュリティ用途には必ずSHA-256やSHA-512を使用してください。' },
-        { q: 'ハッシュ計算時に入力データがサーバーへ送信されますか？', a: '一切送信されません。ブラウザ標準のWeb Crypto APIを用いてクライアント端末内でローカル計算されるため、完全なプライバシーが保たれます。' }
+        { q: 'ハッシュ計算時に入力データがサーバーへ送信されますか？', a: '一切送信されません。ブラウザ内のCryptoJSエンジンでMD5・SHA-1・SHA-256・SHA-512・SHA-3・RIPEMD-160・HMACをローカル計算します。' }
       ]
     },
     notes: {
       en: [
-        'Harnesses the browser native window.crypto.subtle.digest engine for maximum execution speed.',
-        'Properly handles UTF-8 multi-byte characters and edge-case binary inputs.'
+        'Executes locally using CryptoJS for MD5, SHA-1, SHA-256, SHA-512, SHA-3, RIPEMD-160, and keyed HMAC without server uploads.',
+        'Properly handles UTF-8 multi-byte characters and supports local file hashing.'
       ],
       ko: [
-        '브라우저 내장 하드웨어 가속 SubtleCrypto 엔진을 사용하여 밀리초 단위로 신속하게 계산합니다.',
-        '한글 및 다국어 UTF-8 인코딩을 정확하게 바이트 배열로 변환하여 표준 해시 규격을 충족합니다.'
+        'CryptoJS 기반으로 MD5, SHA-1, SHA-256, SHA-512, SHA-3, RIPEMD-160 및 HMAC을 서버 전송 없이 브라우저에서 계산합니다.',
+        '한글 및 다국어 UTF-8 인코딩 문자열과 로컬 파일 해싱을 모두 지원합니다.'
       ],
       ja: [
-        'ブラウザネイティブのSubtleCryptoAPIを使用し、高速かつ安定した計算処理を実現しています。',
-        '日本語を含むUTF-8マルチバイト文字列も正確にバイト変換され、標準的なハッシュ値を出力します。'
+        'CryptoJSでMD5・SHA-1・SHA-256・SHA-512・SHA-3・RIPEMD-160・HMACをサーバー送信なしでローカル計算します。',
+        '日本語を含むUTF-8マルチバイト文字列とローカルファイルのハッシュ計算に対応しています。'
       ]
     },
     relatedTools: [

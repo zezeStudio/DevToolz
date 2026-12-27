@@ -1,5 +1,6 @@
 /en / 301
 /en/ / 301
-/en/* /:splat 301
+/en/*/ /:splat/ 301
+/en/* /:splat/ 301
 /privacy.html /privacy/ 301
 /terms-of-service.html /terms/ 301

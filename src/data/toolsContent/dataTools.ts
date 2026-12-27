@@ -163,7 +163,7 @@ export const dataTools: ToolContentData[] = [
     },
     example: {
       input: 'Hello, DevToolz! 반갑습니다 🚀',
-      output: 'SGVsbG8sIERldlRvb2x6ISDrsJjqsJHsirXri4jrq6Qg8J+agA=='
+      output: 'SGVsbG8sIERldlRvb2x6ISDrsJjqsJHsirXri4jri6Qg8J+agA=='
     },
     faq: {
       en: [
@@ -313,7 +313,7 @@ export const dataTools: ToolContentData[] = [
         ja: 'JSON to TypeScript 変換ツール - 型定義を自動生成'
       },
       description: {
-        en: 'Instantly convert raw JSON payloads into clean, type-safe TypeScript interfaces and types. Supports nested objects, optional fields, and array item typing.',
+        en: 'Instantly convert raw JSON payloads into clean, type-safe TypeScript interfaces and types. Supports nested objects, custom root names, and array item typing.',
         ko: '복잡한 JSON 데이터를 정밀 분석하여 타입 안전한 TypeScript 인터페이스 및 타입 정의 코드로 즉시 변환합니다. 중첩 객체 분리 및 배열 타입 자동 추론 지원.',
         ja: 'JSONデータを解析し、型安全なTypeScriptインターフェース・型定義コードを自動生成。ネストされたオブジェクトや配列の型推論に対応。'
       }

@@ -15,10 +15,20 @@ import {
   History,
 } from 'lucide-react';
 import { SEO } from '../components/SEO';
-import { blogArticles } from './blogData';
-import { blogArticlesKo } from './blogDataKo';
-import { blogArticlesJa } from './blogDataJa';
 import { blogArticlesMetaMap, BlogLang } from '../data/blogMeta';
+
+const loadBlogBundle = async (lang: BlogLang): Promise<Record<string, React.ReactNode>> => {
+  if (lang === 'ko') {
+    const mod = await import('./blogDataKo');
+    return mod.blogArticlesKo;
+  }
+  if (lang === 'ja') {
+    const mod = await import('./blogDataJa');
+    return mod.blogArticlesJa;
+  }
+  const mod = await import('./blogData');
+  return mod.blogArticles;
+};
 
 const uiCopy: Record<BlogLang, {
   backToBlog: string;
@@ -97,23 +107,40 @@ export function BlogPost() {
   const copy = uiCopy[currentLang];
 
   const meta = id ? blogArticlesMetaMap[id] : undefined;
+  const [articleBody, setArticleBody] = React.useState<React.ReactNode | null>(null);
+  const [loadingBody, setLoadingBody] = React.useState<boolean>(Boolean(meta));
 
-  const getArticleContent = (postId: string): React.ReactNode | null => {
-    if (currentLang === 'ko' && blogArticlesKo[postId]) {
-      return blogArticlesKo[postId];
+  React.useEffect(() => {
+    let cancelled = false;
+    if (!meta || !id) {
+      setArticleBody(null);
+      setLoadingBody(false);
+      return;
     }
-    if (currentLang === 'ja' && blogArticlesJa[postId]) {
-      return blogArticlesJa[postId];
-    }
-    if (blogArticles[postId]) {
-      return blogArticles[postId];
-    }
-    return null;
-  };
+    setLoadingBody(true);
+    loadBlogBundle(currentLang)
+      .then(async (bundle) => {
+        if (cancelled) return;
+        if (bundle[id]) {
+          setArticleBody(bundle[id]);
+          return;
+        }
+        if (currentLang !== 'en') {
+          const fallback = await loadBlogBundle('en');
+          if (!cancelled) setArticleBody(fallback[id] ?? null);
+          return;
+        }
+        setArticleBody(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingBody(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentLang, id, meta]);
 
-  const articleBody = getArticleContent(id);
-
-  if (!meta || !articleBody) {
+  if (!meta) {
     return (
       <div className="max-w-3xl mx-auto py-12 text-center space-y-6">
         <SEO
@@ -218,7 +245,16 @@ export function BlogPost() {
       </header>
 
       <article className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-5 sm:p-6 md:p-10 min-w-0">
-        {articleBody}
+        {loadingBody ? (
+          <div className="space-y-4 animate-pulse" aria-busy="true">
+            <div className="h-5 w-2/3 rounded bg-slate-200 dark:bg-slate-700" />
+            <div className="h-4 w-full rounded bg-slate-200 dark:bg-slate-700" />
+            <div className="h-4 w-11/12 rounded bg-slate-200 dark:bg-slate-700" />
+            <div className="h-4 w-4/5 rounded bg-slate-200 dark:bg-slate-700" />
+          </div>
+        ) : (
+          articleBody ?? <p className="text-slate-600 dark:text-slate-400">{copy.notFoundDesc}</p>
+        )}
       </article>
 
       {meta.standards.length > 0 && (

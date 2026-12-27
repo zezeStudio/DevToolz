@@ -23,7 +23,7 @@
 - [System Prompt Generator](https://www.zezelab.xyz/system-prompt/): Craft production system prompts with strict personas, tone rules, JSON output constraints, and safety rules.
 - [Prompt Variable Injector](https://www.zezelab.xyz/prompt-variable-injector/): Interpolate dynamic variables like `{{username}}` or `{{context}}` into prompt templates with real-time preview and batch generation.
 - [Prompt Token Splitter](https://www.zezelab.xyz/prompt-token-splitter/): Split long documents, logs, and codebases into sequential token-safe prompts with continuum headers and overlap.
-- [LLM Parameter Playground](https://www.zezelab.xyz/llm-parameter-playground/): Interactive visual simulator for Temperature, Top-P nucleus sampling, Top-K, and frequency/presence penalties.
+- [LLM Parameter Playground](https://www.zezelab.xyz/llm-parameter-playground/): Interactive behavioral guide and scenario simulator for Temperature, Top-P nucleus sampling, Frequency Penalty, and Presence Penalty.
 - [XML Guardrail Generator](https://www.zezelab.xyz/xml-guardrail-generator/): Generate safety guardrails, refusal triggers, and anti-hallucination XML rules for production LLM deployments.
 - [Few-Shot Prompt Builder](https://www.zezelab.xyz/few-shot-builder/): Build and format Few-Shot input/output example pairs in XML, JSON, or Markdown formats.
 - [Function Calling Builder](https://www.zezelab.xyz/function-calling-builder/): Visually define function parameters and JSON Schemas to generate OpenAI, Anthropic Claude, and Gemini tool calling payloads.

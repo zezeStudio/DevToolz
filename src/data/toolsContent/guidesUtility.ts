@@ -1513,7 +1513,7 @@ Margin: 4 モジュール（クワイエットゾーン確保）
     en: {
       principles: {
         title: 'HTML5 Canvas Re-Encoding & Lossy WebP/JPEG Compression',
-        body: 'Renders images onto an in-browser HTML5 <canvas> at original pixel dimensions using high-quality image smoothing and exports via canvas.toBlob() as WebP (or preserves transparent PNG at quality 100), stripping bloat metadata.',
+        body: 'Renders images onto an in-browser HTML5 <canvas> at original pixel dimensions using high-quality image smoothing and exports via canvas.toDataURL() as WebP (or preserves transparent PNG at quality 100), stripping bloat metadata.',
         points: [
           'Adjusts lossy compression quality interactively while comparing original vs compressed file byte size.',
           'Canvas re-encoding automatically strips hidden EXIF GPS coordinates and camera metadata.'
@@ -1581,7 +1581,7 @@ Contains embedded ICC/EXIF chunks + full lossless RGBA inflation`,
     ko: {
       principles: {
         title: 'HTML5 Canvas 재인코딩과 WebP/PNG 손실·무손실 압축 원리',
-        body: '원본 해상도를 유지한 채 고품질 보간 설정으로 HTML5 <canvas>에 다시 그리고 canvas.toBlob()을 통해 고효율 WebP(품질 100의 PNG는 투명도 보존 PNG)로 변환·압축합니다.',
+        body: '원본 해상도를 유지한 채 고품질 보간 설정으로 HTML5 <canvas>에 다시 그리고 canvas.toDataURL()을 통해 고효율 WebP(품질 100의 PNG는 투명도 보존 PNG)로 변환·압축합니다.',
         points: [
           '품질 슬라이더(Quality)를 조절하며 원본 대비 압축 후 바이트 용량 감소율을 즉시 비교할 수 있습니다.',
           'Canvas 재드로잉 과정에서 숨겨진 EXIF GPS 위치·기기 메타데이터가 자연스럽게 제거됩니다.'
@@ -1649,7 +1649,7 @@ Contains embedded ICC/EXIF chunks + full lossless RGBA inflation`,
     ja: {
       principles: {
         title: 'HTML5 Canvas再エンコードとWebP/PNG圧縮機構',
-        body: '元のピクセル解像度を保ったまま高品質補間でHTML5 <canvas>へ描画し、canvas.toBlob()によって高効率WebP（PNGかつ品質100時は透過PNG維持）へ変換・圧縮します。',
+        body: '元のピクセル解像度を保ったまま高品質補間でHTML5 <canvas>へ描画し、canvas.toDataURL()によって高効率WebP（PNGかつ品質100時は透過PNG維持）へ変換・圧縮します。',
         points: [
           '品質スライダーを調整しながら元ファイルサイズと圧縮後バイト数を即座に比較できます。',
           'Canvas再描画により画像に埋め込まれたEXIF位置情報やカメラ属性も自動的に除去されます。'

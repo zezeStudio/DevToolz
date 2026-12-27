@@ -110,7 +110,7 @@ export function loadConsentedThirdPartyScripts(): void {
       window.dataLayer?.push(args);
     };
   window.gtag('js', new Date());
-  window.gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
+  window.gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true, send_page_view: false });
   appendScript(`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`);
 
   // Microsoft Clarity (loaded only after explicit consent)

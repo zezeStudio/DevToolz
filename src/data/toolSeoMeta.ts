@@ -158,7 +158,7 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ja": "JSON to TypeScript 変換ツール - 型定義を自動生成"
     },
     "description": {
-      "en": "Instantly convert raw JSON payloads into clean, type-safe TypeScript interfaces and types. Supports nested objects, optional fields, and array item typing.",
+      "en": "Instantly convert raw JSON payloads into clean, type-safe TypeScript interfaces and types. Supports nested objects, custom root names, and array item typing.",
       "ko": "복잡한 JSON 데이터를 정밀 분석하여 타입 안전한 TypeScript 인터페이스 및 타입 정의 코드로 즉시 변환합니다. 중첩 객체 분리 및 배열 타입 자동 추론 지원.",
       "ja": "JSONデータを解析し、型安全なTypeScriptインターフェース・型定義コードを自動生成。ネストされたオブジェクトや配列の型推論に対応。"
     },
@@ -445,12 +445,12 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
     "featureList": {
       "en": [
         "Multi-Metric Character, Word, Line & Paragraph Counter",
-        "Accurate UTF-8 vs Legacy EUC-KR Byte Size Calculation",
+        "Exact UTF-8 Byte Size Calculation",
         "Find & Replace With Undo History & Top Keyword Density"
       ],
       "ko": [
         "공백 포함/제외 글자수·단어·문장·문단·읽기 시간 실시간 측정",
-        "UTF-8 및 EUC-KR 바이트 용량 동시 계산",
+        "UTF-8 바이트 용량 정확 계산",
         "상위 빈출 키워드 밀도 분석 및 찾기/바꾸기"
       ],
       "ja": [
@@ -561,7 +561,7 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ja": "画像圧縮ツール - PNG、JPEG、WebP無料オンライン軽量化"
     },
     "description": {
-      "en": "Resize and re-encode JPEG, PNG, and WebP images locally via HTML5 Canvas with adjustable quality (PNG converts to WebP below 100%).",
+      "en": "Re-encode JPEG, PNG, and WebP images locally via HTML5 Canvas with adjustable quality (PNG converts to WebP below 100%).",
       "ko": "HTML5 Canvas로 JPEG·PNG·WebP 이미지를 브라우저 로컬에서 품질 조절 압축합니다(PNG는 품질 100% 미만 시 WebP 변환).",
       "ja": "HTML5 CanvasでJPEG・PNG・WebP画像をブラウザ内で画質調整・再エンコードします（PNGは品質100%未満でWebP変換）。"
     },
@@ -809,9 +809,9 @@ export const toolSeoMetaMap: Record<string, ToolSeoRecord> = {
       "ja": "LLMパラメータシミュレーター - Temperature, Top-P, ペナルティの可視化"
     },
     "description": {
-      "en": "Interactive visual simulator for LLM generation parameters: Temperature, Top-P nucleus sampling, Top-K, and frequency or presence penalties.",
-      "ko": "거대언어모델의 핵심 생성 파라미터인 Temperature(온도), Top-P, Top-K, 빈도/존재 페널티가 토큰 확률 분포에 미치는 영향을 직관적인 인터랙티브 차트로 시각화합니다.",
-      "ja": "Temperature、Top-P（核サンプリング）、Top-K、頻度/存在ペナルティがトークン確率分布に与える影響を視覚的にシミュレーション。"
+      "en": "Interactive guide for LLM generation parameters: adjust Temperature, Top-P, Frequency Penalty, and Presence Penalty sliders to inspect behavioral effects.",
+      "ko": "Temperature, Top-P, Frequency Penalty, Presence Penalty 슬라이더를 조절하며 각 생성 파라미터의 동작 특성과 권장 범위를 확인하는 인터랙티브 가이드입니다.",
+      "ja": "Temperature・Top-P・Frequency Penalty・Presence Penaltyの4つのスライダーを動かし、生成挙動の違いと推奨設定を確認できるインタラクティブガイド。"
     },
     "lastVerified": "2026-12-12",
     "featureList": {

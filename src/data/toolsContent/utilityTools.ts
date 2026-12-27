@@ -365,37 +365,37 @@ export const utilityTools: ToolContentData[] = [
     },
     example: {
       input: 'DevToolz는 개발자를 위한 100% 무료 도구 모음입니다. 빠르고 안전합니다!',
-      output: '글자수 (공백 포함): 44자\n글자수 (공백 제외): 36자\n단어수: 8단어\nUTF-8 바이트: 92 Bytes\n예상 읽기 시간: 약 10초'
+      output: '글자수 (공백 포함): 46자\n글자수 (공백 제외): 38자\n단어수 (Intl.Segmenter): 10단어\n문장수: 2문장\nUTF-8 바이트: 94 Bytes\n예상 읽기 시간: 약 1분'
     },
     faq: {
       en: [
-        { q: 'How is UTF-8 byte size calculated?', a: 'Standard ASCII letters count as 1 byte. Extended Latin and Greek take 2 bytes. CJK characters (Korean, Chinese, Japanese) take 3 bytes. Modern emojis take 4 bytes. This tool uses standard TextEncoder API for exact byte calculations.' },
-        { q: 'What formula is used for reading time?', a: 'Reading time is calculated using an average reading speed of 200 to 250 words per minute for English, and approximately 500 characters per minute for CJK scripts.' },
+        { q: 'How is UTF-8 byte size calculated?', a: 'Standard ASCII letters count as 1 byte. Extended Latin and Greek take 2 bytes. CJK characters (Korean, Chinese, Japanese) take 3 bytes. Modern emojis take 4 bytes. This tool measures exact UTF-8 byte length via new Blob([text]).size.' },
+        { q: 'What formula is used for reading time?', a: 'Reading time is estimated using Math.ceil(words / 200) based on an average speed of 200 words per minute across Intl.Segmenter word tokens.' },
         { q: 'Is my text uploaded to any external server?', a: 'No. All calculations are executed purely in your browser runtime via native JavaScript APIs. Your drafts remain entirely private.' }
       ],
       ko: [
-        { q: 'UTF-8 바이트는 어떻게 계산되나요?', a: '기본 영문/숫자는 1바이트, 한글/한자/일본어는 글자당 3바이트, 이모지(특수문자)는 4바이트를 차지합니다. 본 도구는 TextEncoder 표준 API를 사용하여 시스템과 오차 없는 바이트 크기를 산출합니다.' },
-        { q: '예상 읽기 시간은 어떤 기준으로 측정되나요?', a: '한국어 기준 성인 평균 묵독 속도인 분당 약 500자를 기준으로 계산되어, 블로그나 뉴스레터 독자의 체류 시간을 가늠하는 지표가 됩니다.' },
+        { q: 'UTF-8 바이트는 어떻게 계산되나요?', a: '기본 영문/숫자는 1바이트, 한글/한자/일본어는 글자당 3바이트, 이모지(특수문자)는 4바이트를 차지합니다. 본 도구는 브라우저 표준 new Blob([text]).size로 정확한 UTF-8 바이트 크기를 산출합니다.' },
+        { q: '예상 읽기 시간은 어떤 기준으로 측정되나요?', a: 'Intl.Segmenter로 분리한 단어 수를 기준으로 분당 200단어(Math.ceil(words / 200))를 적용해 예상 읽기 시간을 분 단위로 올림 계산합니다.' },
         { q: '입력한 원고가 외부에 저장되나요?', a: '전혀 저장되지 않습니다. 모든 텍스트 카운팅은 브라우저 내부에서만 수행되므로 미공개 소설, 기획서, 자소서도 안심하고 분석할 수 있습니다.' }
       ],
       ja: [
-        { q: 'UTF-8バイト数はどのように計算されますか？', a: '半角英数字は1バイト、日本語のひらがな・カタカナ・漢字は原則3バイト、絵文字は4バイトで計算されます。ブラウザのTextEncoderを用いて正確なバイト数を返します。' },
-        { q: '読了時間はどのような基準で算出されますか？', a: '一般的な日本語の読書速度（1分あたり約500文字）に基づいて推定読了時間を計算しています。' },
+        { q: 'UTF-8バイト数はどのように計算されますか？', a: '半角英数字は1バイト、日本語のひらがな・カタカナ・漢字は原則3バイト、絵文字は4バイトで計算されます。ブラウザ標準のnew Blob([text]).sizeを用いて正確なバイト数を返します。' },
+        { q: '読了時間はどのような基準で算出されますか？', a: 'Intl.Segmenterで分割した単語数に対し、1分あたり200単語基準（Math.ceil(words / 200)）で切り上げて算出しています。' },
         { q: '入力した文章が外部に保存されることはありますか？', a: '一切ありません。すべてのテキスト分析はブラウザ内でローカルに実行され、完全な機密性が守られます。' }
       ]
     },
     notes: {
       en: [
-        'Utilizes browser TextEncoder and Intl.Segmenter APIs for culturally accurate word and character separation.',
-        'Runs completely offline on your device with zero cloud tracking.'
+        'Uses browser Blob([text]).size for UTF-8 byte counts and Intl.Segmenter for locale-aware word and sentence segmentation.',
+        'Runs completely locally in your browser without uploading text.'
       ],
       ko: [
-        '브라우저 표준 TextEncoder 및 Intl.Segmenter API를 활용하여 한글 조사와 어절을 정확하게 분석합니다.',
-        '완전한 브라우저 오프라인 연산으로 개인 원고의 프라이버시를 철저히 보장합니다.'
+        '브라우저 표준 Blob([text]).size로 UTF-8 바이트를 계산하고 Intl.Segmenter로 단어·문장을 분리합니다.',
+        '브라우저 로컬 연산으로 동작하며 입력한 원고를 외부 서버로 전송하지 않습니다.'
       ],
       ja: [
-        '最新のTextEncoderおよびIntl.SegmenterAPIを活用し、高精度な文字・単語カウントを行います。',
-        '完全なオフライン処理により、未公開原稿などの機密文章も安心して分析できます。'
+        'ブラウザ標準のBlob([text]).sizeでUTF-8バイト数を算出し、Intl.Segmenterで単語・文境界を分割します。',
+        'ローカル処理のみで完結し、入力原稿を外部サーバーへ送信することはありません。'
       ]
     },
     relatedTools: [
@@ -567,7 +567,7 @@ export const utilityTools: ToolContentData[] = [
     },
     example: {
       input: 'HEX: #3B82F6',
-      output: 'RGB: rgb(59, 130, 246)\nHSL: hsl(217, 91%, 60%)\nCMYK: cmyk(76%, 47%, 0%, 4%)\nWCAG Contrast on White: 3.4:1 (Fail)\nWCAG Contrast on Black: 6.2:1 (Pass AA)'
+      output: 'RGB: rgb(59, 130, 246)\nHSL: hsl(217, 91%, 60%)\nCMYK: cmyk(76%, 47%, 0%, 4%)\nWCAG Contrast on White: 3.68:1 (AA Large only; Fail Normal)\nWCAG Contrast on Black: 5.71:1 (Pass AA)'
     },
     faq: {
       en: [
@@ -717,7 +717,7 @@ export const utilityTools: ToolContentData[] = [
         ja: '画像圧縮ツール - PNG、JPEG、WebP無料オンライン軽量化'
       },
       description: {
-        en: 'Resize and re-encode JPEG, PNG, and WebP images locally via HTML5 Canvas with adjustable quality (PNG converts to WebP below 100%).',
+        en: 'Re-encode JPEG, PNG, and WebP images locally via HTML5 Canvas with adjustable quality (PNG converts to WebP below 100%).',
         ko: 'HTML5 Canvas로 JPEG·PNG·WebP 이미지를 브라우저 로컬에서 품질 조절 압축합니다(PNG는 품질 100% 미만 시 WebP 변환).',
         ja: 'HTML5 CanvasでJPEG・PNG・WebP画像をブラウザ内で画質調整・再エンコードします（PNGは品質100%未満でWebP変換）。'
       }
@@ -769,7 +769,7 @@ export const utilityTools: ToolContentData[] = [
     },
     example: {
       input: 'Original: photo_hero.png (4.2 MB, 3840x2160)',
-      output: 'Compressed: photo_hero.webp (640 KB, 85% Size Reduction, Visually Lossless)'
+      output: 'Compressed: photo_hero.webp (estimated output size reduced via quality-controlled WebP re-encoding)'
     },
     faq: {
       en: [

@@ -131,7 +131,7 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
     createdAt: '2026-04-12',
     lastModified: '2026-12-13',
     lastReviewed: '2026-12-13',
-    testedVersion: 'ECMA-262 encodeURIComponent / encodeURI · WHATWG URLSearchParams',
+    testedVersion: 'ECMA-262 encodeURIComponent / encodeURI',
     reviewStatus: 'verified',
     references: [
       {
@@ -263,7 +263,7 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
     createdAt: '2026-04-12',
     lastModified: '2026-12-12',
     lastReviewed: '2026-12-13',
-    testedVersion: 'uuid 13.x · crypto.randomUUID() · RFC 9562 v4',
+    testedVersion: 'uuid 13.x · crypto.randomUUID() · RFC 9562 (v1/v4/v7)',
     reviewStatus: 'verified',
     references: [
       {
@@ -380,7 +380,7 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
     createdAt: '2026-04-12',
     lastModified: '2026-12-12',
     lastReviewed: '2026-12-13',
-    testedVersion: 'ECMA-262 RegExp (g/i/m/s/u/d) · 2,000-Match UI Cap',
+    testedVersion: 'ECMA-262 RegExp (g/i/m/s/u/y) · 2,000-Match UI Cap',
     reviewStatus: 'fixed',
     references: [
       {
@@ -547,7 +547,7 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
     createdAt: '2026-04-12',
     lastModified: '2026-12-12',
     lastReviewed: '2026-12-13',
-    testedVersion: 'W3C Web Crypto SubtleCrypto · crypto-js 4.2.x (SHA-2/SHA-1/MD5/HMAC)',
+    testedVersion: 'crypto-js 4.2.x (MD5 / SHA-1 / SHA-2 / SHA-3 / RIPEMD-160 / HMAC)',
     reviewStatus: 'verified',
     references: [
       {
@@ -613,7 +613,7 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
     createdAt: '2026-04-12',
     lastModified: '2026-12-12',
     lastReviewed: '2026-12-13',
-    testedVersion: 'TextEncoder UTF-8 Bytes · CJK/Latin Word Metrics',
+    testedVersion: 'Blob([text]).size UTF-8 Bytes · CJK/Latin Word Metrics',
     reviewStatus: 'verified',
     references: [
       {
@@ -622,9 +622,9 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
         url: 'https://unicode.org/reports/tr29/',
       },
       {
-        code: 'WHATWG Encoding',
-        title: 'TextEncoder.encode() UTF-8 Byte Length',
-        url: 'https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encode',
+        code: 'MDN Blob.size',
+        title: 'Blob.size UTF-8 Byte Length Measurement',
+        url: 'https://developer.mozilla.org/en-US/docs/Web/API/Blob/size',
       },
     ],
     knownIssues: [],
@@ -633,9 +633,9 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
         date: '2026-12-13',
         type: 'audit',
         summary: {
-          en: 'Verified TextEncoder UTF-8 byte count accuracy for Korean/Japanese/Emoji strings.',
-          ko: '한글·일본어·이모지 혼합 텍스트의 TextEncoder UTF-8 바이트 산출 정확도를 검증했습니다.',
-          ja: '韓・日・絵文字混在文字列のTextEncoder UTF-8バイト計測精度を検証しました。',
+          en: 'Verified UTF-8 byte count accuracy via Blob([text]).size for Korean/Japanese/Emoji strings.',
+          ko: '한글·일본어·이모지 혼합 텍스트의 Blob UTF-8 바이트 산출 정확도를 검증했습니다.',
+          ja: '韓・日・絵文字混在文字列のBlob UTF-8バイト計測精度を検証しました。',
         },
       },
       {
@@ -846,7 +846,7 @@ export const toolGovernanceMap: Record<CanonicalToolId, ToolGovernanceMeta> = {
     createdAt: '2026-04-12',
     lastModified: '2026-12-12',
     lastReviewed: '2026-12-13',
-    testedVersion: 'HTML5 Canvas 2D canvas.toBlob() · WebP / JPEG / PNG',
+    testedVersion: 'HTML5 Canvas 2D canvas.toDataURL() · WebP / JPEG / PNG',
     reviewStatus: 'limitation',
     references: [
       {

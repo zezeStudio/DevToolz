@@ -12,7 +12,6 @@ initI18n().then(() => {
   if (staticContent) {
     staticContent.remove();
   }
-  document.documentElement.classList.remove('js-loading');
 
   const root = createRoot(rootElement);
   root.render(

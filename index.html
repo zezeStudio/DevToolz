@@ -14,14 +14,10 @@
       html.dark .static-seo-container {
         color: #e2e8f0;
       }
-      html.js-loading #static-content {
-        display: none !important;
-      }
     </style>
     <script>
       (function() {
         try {
-          document.documentElement.classList.add('js-loading');
           var storageKey = 'devtoolz-theme';
           var storedTheme = localStorage.getItem(storageKey);
           if (storedTheme === 'dark') {
@@ -58,6 +54,7 @@
     <meta name="twitter:title" content="DevToolz - Essential Dev Tools &amp; AI Prompt Utilities" data-static-seo="true" />
     <meta name="twitter:description" content="Boost your productivity with our suite of free online utilities and AI prompt engineering tools. Format data, compress images, and optimize LLM context." data-static-seo="true" />
     <link rel="manifest" href="/manifest.json" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <meta name="naver-site-verification" content="8d669d3ec5c951e6218334d3d707ad9a2f8ba729" />
     <meta name="google-adsense-account" content="ca-pub-6665469928782647">
 
