@@ -156,8 +156,8 @@ export function Layout({ forceNotFound = false }: LayoutProps) {
               
               <Link
                 to={`${basePath}/donate/`}
-                className="p-2 rounded-md text-pink-500 dark:text-pink-400 hover:bg-pink-50 dark:hover:bg-pink-900/20 focus:outline-none transition-colors flex items-center gap-1.5 font-medium"
-                aria-label="Donate"
+                className="min-w-[40px] min-h-[40px] p-2 rounded-md text-pink-500 dark:text-pink-400 hover:bg-pink-50 dark:hover:bg-pink-900/20 focus:outline-none transition-colors inline-flex items-center justify-center gap-1.5 font-medium"
+                aria-label={t('footer.donate') || 'Donate'}
               >
                 <Heart className="h-5 w-5" />
                 <span className="text-sm hidden sm:inline-block">{t('footer.donate') || 'Donate'}</span>
@@ -175,8 +175,14 @@ export function Layout({ forceNotFound = false }: LayoutProps) {
 
               <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="p-2 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none transition-colors"
-                aria-label="Toggle dark mode"
+                className="min-w-[40px] min-h-[40px] p-2 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none transition-colors inline-flex items-center justify-center"
+                aria-label={
+                  currentLang === 'ko'
+                    ? (theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환')
+                    : currentLang === 'ja'
+                      ? (theme === 'dark' ? 'ライトモードに切替' : 'ダークモードに切替')
+                      : (theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')
+                }
               >
                 {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
               </button>
@@ -194,9 +200,15 @@ export function Layout({ forceNotFound = false }: LayoutProps) {
 
               <button
                 type="button"
-                aria-label={isSidebarOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-label={
+                  currentLang === 'ko'
+                    ? (isSidebarOpen ? '메뉴 닫기' : '메뉴 열기')
+                    : currentLang === 'ja'
+                      ? (isSidebarOpen ? 'メニューを閉じる' : 'メニューを開く')
+                      : (isSidebarOpen ? 'Close navigation menu' : 'Open navigation menu')
+                }
                 aria-expanded={isSidebarOpen}
-                className="md:hidden ml-1 p-2 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none"
+                className="md:hidden ml-1 min-w-[40px] min-h-[40px] p-2 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none inline-flex items-center justify-center"
                 onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               >
                 {isSidebarOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}

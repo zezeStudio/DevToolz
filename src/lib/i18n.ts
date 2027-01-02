@@ -52,11 +52,6 @@ export async function ensureCoreLocale(lang: SupportedLang): Promise<void> {
 export async function ensureFullLocale(lang: SupportedLang): Promise<void> {
   await ensureCoreLocale(lang);
 
-  // Ensure English fallback extra keys exist if non-English page hits a fallback key
-  if (lang !== 'en' && !loadedExtra.has('en')) {
-    void ensureFullLocale('en');
-  }
-
   if (loadedExtra.has(lang)) return;
   const existing = pendingExtra.get(lang);
   if (existing) return existing;

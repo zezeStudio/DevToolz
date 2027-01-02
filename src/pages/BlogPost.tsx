@@ -117,6 +117,7 @@ export function BlogPost() {
       setLoadingBody(false);
       return;
     }
+    setArticleBody(null);
     setLoadingBody(true);
     loadBlogBundle(currentLang)
       .then(async (bundle) => {

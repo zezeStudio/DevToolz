@@ -152,6 +152,10 @@ export function Home() {
     const qParam = new URLSearchParams(location.search).get('q');
     if (qParam !== null) {
       setSearchQuery(qParam);
+      if (qParam.trim().length > 0) {
+        loadSearchIndex();
+        setActiveDiscipline('all');
+      }
     }
   }, [location.search]);
 

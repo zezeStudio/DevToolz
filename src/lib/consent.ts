@@ -10,6 +10,11 @@ const ADSENSE_CLIENT_ID = 'ca-pub-6665469928782647';
 const NAVER_SITE_ID = '17482c5ed82af50';
 
 let thirdPartyScriptsInjected = false;
+let gaConfigured = false;
+let naverInitialLoaded = false;
+let lastSentGaPath: string | null = null;
+let pendingGaPath: string | null = null;
+let pendingGaTitle: string | null = null;
 let pendingCookieSettingsOpen = false;
 
 declare global {
@@ -70,13 +75,33 @@ function removeInjectedConsentScripts() {
   kakaoScripts.forEach((node) => node.remove());
 }
 
+function sendGaPageView(pathname: string, pageTitle?: string): void {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  if (getConsentStatus() !== 'accepted') return;
+  if (lastSentGaPath === pathname) return;
+  const resolvedTitle = pageTitle || pendingGaTitle || document.title;
+  lastSentGaPath = pathname;
+  pendingGaPath = null;
+  pendingGaTitle = null;
+  window.gtag('event', 'page_view', {
+    page_path: pathname,
+    page_location: `${window.location.origin}${pathname}`,
+    page_title: resolvedTitle,
+  });
+}
+
 export function loadConsentedThirdPartyScripts(): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   if (getConsentStatus() !== 'accepted') return;
 
   window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
 
-  if (thirdPartyScriptsInjected) return;
+  if (thirdPartyScriptsInjected) {
+    if (gaConfigured && pendingGaPath) {
+      sendGaPageView(pendingGaPath, pendingGaTitle || undefined);
+    }
+    return;
+  }
   thirdPartyScriptsInjected = true;
 
   const appendScript = (
@@ -111,7 +136,11 @@ export function loadConsentedThirdPartyScripts(): void {
     };
   window.gtag('js', new Date());
   window.gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true, send_page_view: false });
+  gaConfigured = true;
   appendScript(`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`);
+
+  // Flush the queued initial page view (or current location) right after GA4 config
+  sendGaPageView(pendingGaPath || window.location.pathname, pendingGaTitle || undefined);
 
   // Microsoft Clarity (loaded only after explicit consent)
   window.clarity =
@@ -125,7 +154,8 @@ export function loadConsentedThirdPartyScripts(): void {
   window.wcs_add = window.wcs_add || {};
   window.wcs_add.wa = NAVER_SITE_ID;
   appendScript('https://wcs.pstatic.net/wcslog.js', {}, () => {
-    if (typeof window.wcs_do === 'function') {
+    if (!naverInitialLoaded && typeof window.wcs_do === 'function') {
+      naverInitialLoaded = true;
       window.wcs_do();
     }
   });
@@ -147,9 +177,16 @@ export function setConsentStatus(status: 'accepted' | 'declined'): void {
 
   if (status === 'accepted') {
     window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
+    pendingGaPath = window.location.pathname;
+    pendingGaTitle = document.title;
     loadConsentedThirdPartyScripts();
   } else {
     window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+    gaConfigured = false;
+    naverInitialLoaded = false;
+    lastSentGaPath = null;
+    pendingGaPath = null;
+    pendingGaTitle = null;
     clearNonEssentialAnalyticsCookies();
     removeInjectedConsentScripts();
     if (thirdPartyScriptsInjected) {
@@ -164,18 +201,21 @@ export function setConsentStatus(status: 'accepted' | 'declined'): void {
   window.dispatchEvent(new CustomEvent(CONSENT_CHANGED_EVENT, { detail: status }));
 }
 
-export function trackConsentedPageView(pathname: string): void {
+export function trackConsentedPageView(pathname: string, pageTitle?: string): void {
   if (typeof window === 'undefined') return;
   if (getConsentStatus() !== 'accepted') return;
 
-  if (typeof window.wcs === 'object' && window.wcs !== null && typeof window.wcs_do === 'function') {
+  if (!gaConfigured || typeof window.gtag !== 'function') {
+    pendingGaPath = pathname;
+    if (pageTitle) pendingGaTitle = pageTitle;
+    return;
+  }
+
+  if (lastSentGaPath === pathname) return;
+  if (naverInitialLoaded && typeof window.wcs === 'object' && window.wcs !== null && typeof window.wcs_do === 'function') {
     window.wcs_do();
   }
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', 'page_view', {
-      page_path: pathname,
-    });
-  }
+  sendGaPageView(pathname, pageTitle);
 }
 
 export function openCookiePreferences(): void {

@@ -1,10 +1,11 @@
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { CANONICAL_TOOL_CATEGORY_MAP, CANONICAL_TOOL_ID_SET } from '../data/siteRegistry';
 import { TOOL_APPLICATION_CATEGORIES, toolSeoMetaMap } from '../data/toolSeoMeta';
 import { toolGovernanceMap } from '../data/toolsContent/toolGovernance';
+import { trackConsentedPageView } from '../lib/consent';
 
 export type SeoPageType =
   | 'WebPage'
@@ -199,9 +200,7 @@ export function SEO({
             name: authorName,
           }
         : {
-            '@type': 'Organization',
-            name: 'DevToolz Engineering',
-            url: `${baseUrl}/`,
+            '@id': `${baseUrl}/#organization`,
           },
       ...(reviewerName
         ? {
@@ -271,6 +270,11 @@ export function SEO({
       });
     }
   }, [effectiveTitle]);
+
+  useEffect(() => {
+    if (noindex) return;
+    trackConsentedPageView(window.location.pathname, effectiveTitle);
+  }, [fullUrl, effectiveTitle, noindex]);
 
   const ogType =
     resolvedPageType === 'Article' || resolvedPageType === 'BlogPosting'

@@ -12,7 +12,7 @@ import { Layout } from './components/Layout';
 import { ShortcutProvider } from './components/ShortcutProvider';
 import { useTranslation } from 'react-i18next';
 import { ensureCoreLocale, ensureFullLocale, getInitialLanguage, SupportedLang } from './lib/i18n';
-import { getConsentStatus, loadConsentedThirdPartyScripts, trackConsentedPageView } from './lib/consent';
+import { getConsentStatus, loadConsentedThirdPartyScripts } from './lib/consent';
 import { CANONICAL_TOOLS, type CanonicalToolId } from './data/siteRegistry';
 
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
@@ -123,8 +123,6 @@ function LanguageWrapper() {
 
 
 function AnalyticsTracker() {
-  const location = useLocation();
-
   useEffect(() => {
     if (getConsentStatus() !== 'accepted') return;
     if (typeof window.requestIdleCallback === 'function') {
@@ -134,10 +132,6 @@ function AnalyticsTracker() {
     const timer = globalThis.setTimeout(() => loadConsentedThirdPartyScripts(), 200);
     return () => globalThis.clearTimeout(timer);
   }, []);
-
-  useEffect(() => {
-    trackConsentedPageView(location.pathname);
-  }, [location.pathname, location.search]);
 
   return null;
 }

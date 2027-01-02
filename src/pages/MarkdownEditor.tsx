@@ -10,11 +10,11 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { useActiveToolUsage } from '../hooks/useToolUsage';
 
-const DEFAULT_MARKDOWN = `# Welcome to Markdown Editor!
+const DEFAULT_MARKDOWN = `## Welcome to Markdown Editor!
 
 This is a live preview markdown editor. You can type on the left and see the rendered output on the right.
 
-## Features
+### Features
 
 - **Real-time rendering**: See changes instantly
 - **GitHub Flavored Markdown**: Supports tables, strikethrough, task lists

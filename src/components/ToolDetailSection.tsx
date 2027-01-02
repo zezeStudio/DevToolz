@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -42,9 +42,12 @@ import {
   Calendar,
   type LucideIcon
 } from 'lucide-react';
-import { getToolContent, getToolProfile, SupportedLang, ToolGuideBlock } from '../data/toolsContent';
-import { toolMaintenanceMap } from '../data/toolMaintenance';
-import { blogArticlesMetaMap } from '../data/blogMeta';
+import type { SupportedLang, ToolGuideBlock } from '../data/toolsContent/types';
+import {
+  getCachedToolDetail,
+  loadToolDetail,
+  type LoadedToolDetail,
+} from '../data/toolsContent/loadToolDetail';
 
 interface ToolDetailSectionProps {
   toolId: string;
@@ -119,21 +122,50 @@ export function ToolDetailSection({ toolId }: ToolDetailSectionProps) {
           : normalizedI18nLang.startsWith('ja')
             ? 'ja'
             : 'en';
-  const tool = getToolContent(toolId);
+  const [detail, setDetail] = useState<LoadedToolDetail | null>(() => getCachedToolDetail(toolId));
 
-  if (!tool) {
-    return null;
+  useEffect(() => {
+    const cached = getCachedToolDetail(toolId);
+    if (cached) {
+      setDetail(cached);
+      return;
+    }
+    let cancelled = false;
+    setDetail(null);
+    void loadToolDetail(toolId).then((loaded) => {
+      if (!cancelled) {
+        setDetail(loaded);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [toolId]);
+
+  if (!detail) {
+    return (
+      <div
+        className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-700/80 max-w-5xl mx-auto pb-16 px-4 min-h-[280px]"
+        aria-busy="true"
+      >
+        <div className="space-y-4 animate-pulse">
+          <div className="h-3 w-40 rounded bg-slate-200 dark:bg-slate-700/70" />
+          <div className="h-7 w-72 rounded bg-slate-200 dark:bg-slate-700/70" />
+          <div className="h-4 w-full max-w-xl rounded bg-slate-200 dark:bg-slate-700/70" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+            <div className="h-28 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
+            <div className="h-28 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
+            <div className="h-28 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
+          </div>
+        </div>
+      </div>
+    );
   }
 
-  const profile = getToolProfile(toolId)?.locale[lang];
-  const relatedArticleIds = getToolProfile(toolId)?.relatedArticleIds || [];
-  const relatedArticles = relatedArticleIds
-    .map((id) => blogArticlesMetaMap[id])
-    .filter(Boolean);
-
+  const { tool, maintenance, relatedArticles } = detail;
+  const profile = detail.profile?.locale[lang];
   const langPrefix = lang === 'en' ? '' : `/${lang}`;
   const guide = tool.technicalGuide?.[lang];
-  const maintenance = toolMaintenanceMap[toolId];
 
   const labels = {
     en: {
